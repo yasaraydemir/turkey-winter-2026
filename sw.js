@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gezi-app-v2';
+const CACHE_NAME = 'gezi-app-v3';
 const ASSETS = ['./', './index.html', './th.html', './manifest.json', './manifest-th.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -18,6 +18,10 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request).catch(() => caches.match('./index.html')))
+    fetch(e.request).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+      return res;
+    }).catch(() => caches.match(e.request).then((cached) => cached || caches.match('./th.html')))
   );
 });
