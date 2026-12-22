@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gezi Rehberi">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Türkiye Kış Gezisi · Kaptan Navigasyon &amp; Rehber</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --navy: #0f172a;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --walk: #059669;
+    --walk-bg: #ecfdf5;
+    --drive: #2563eb;
+    --drive-bg: #eff6ff;
+    --transit: #7c3aed;
+    --transit-bg: #f5f3ff;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --gold: #b45309;
+    --gold-bg: #fffbeb;
+    --done-bg: #f8fafc;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100%;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top, 0px) + 11px) 14px 0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.22);
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .brand h1 { font-size: 15.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.2; }
+  .brand p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  .pill-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pill-btn:active { opacity: 0.75; }
+  .pill-btn.active { background: var(--red); border-color: var(--red); }
+
+  .tabs-wrap {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 11px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .day-tab {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,0.09);
+    color: #cbd5e1;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 7px 10px;
+    text-align: center;
+    cursor: pointer;
+    min-width: 62px;
+  }
+  .day-tab .dt-date { display: block; font-size: 12px; font-weight: 800; line-height: 1.15; }
+  .day-tab .dt-city { display: block; font-size: 10px; color: #94a3b8; margin-top: 2px; white-space: nowrap; }
+  .day-tab.active { background: #fff; color: var(--navy); border-color: #fff; }
+  .day-tab.active .dt-city { color: #475569; font-weight: 700; }
+  .day-tab.completed:not(.active) { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.16); color: #a7f3d0; }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 13px 13px calc(env(safe-area-inset-bottom, 0px) + 90px);
+  }
+
+  .day-header-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .dh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .dh-title { font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .dh-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .dh-count { background: #f1f5f9; color: var(--navy); font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .progress-track { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #059669, #10b981); border-radius: 999px; transition: width 0.25s ease; }
+
+  /* Next Up Hero */
+  .next-card {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 24px rgba(15,23,42,0.2);
+  }
+  .next-card.critical { background: linear-gradient(145deg, #7f1d1d 0%, #991b1b 100%); }
+  .next-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .next-badge { font-size: 11px; font-weight: 800; background: rgba(245,158,11,0.22); color: #fcd34d; padding: 4px 9px; border-radius: 999px; }
+  .next-card.critical .next-badge { background: rgba(255,255,255,0.2); color: #fff; }
+  .next-time { font-size: 13px; font-weight: 800; }
+  .next-title { font-size: 17.5px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  .next-note { font-size: 12.8px; line-height: 1.45; color: #cbd5e1; margin-bottom: 10px; }
+  .next-card.critical .next-note { color: #fee2e2; }
+  .next-transit { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.11); color: #f8fafc; padding: 6px 10px; border-radius: 10px; margin-bottom: 12px; }
+  .next-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .btn-big {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; border-radius: 12px; font-size: 13px; font-weight: 800;
+    text-decoration: none; border: none; cursor: pointer; padding: 9px 10px; text-align: center;
+  }
+  .btn-big:active { transform: scale(0.98); opacity: 0.88; }
+  .btn-map-walk { background: #10b981; color: #fff; }
+  .btn-map-drive { background: #3b82f6; color: #fff; }
+  .btn-map-transit { background: #8b5cf6; color: #fff; }
+  .btn-done-next { background: #fff; color: var(--navy); }
+  .next-extra-row { display: flex; gap: 7px; margin-top: 9px; flex-wrap: wrap; }
+  .btn-mini-dark {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700;
+    color: #e2e8f0; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 9px; padding: 6px 10px; text-decoration: none; cursor: pointer;
+  }
+
+  .all-done-card {
+    background: linear-gradient(135deg, #065f46, #047857);
+    color: #fff; border-radius: 18px; padding: 18px 15px; margin-bottom: 15px; text-align: center;
+  }
+  .all-done-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+  .all-done-card p { font-size: 13px; color: #d1fae5; margin-bottom: 12px; }
+  .btn-next-day { background: #fff; color: #065f46; border: none; border-radius: 11px; padding: 11px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+  .sec-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px;
+    color: var(--muted); margin: 2px 2px 10px;
+  }
+  .reset-link { background: none; border: none; color: #64748b; font-size: 11.5px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+  /* Step Cards */
+  .steps-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .step-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 12px 12px 10px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .step-card.is-next { border-color: var(--navy); box-shadow: 0 4px 14px rgba(15,23,42,0.09); }
+  .step-card.is-critical:not(.is-done) { border-color: var(--red-border); background: #fffafa; }
+  .step-card.is-done { background: var(--done-bg); opacity: 0.62; }
+
+  .check-btn {
+    flex: 0 0 38px; height: 38px; border-radius: 11px; border: 2px solid #cbd5e1;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; margin-top: 1px; font-size: 18px; font-weight: 900; color: transparent;
+  }
+  .step-card.is-next .check-btn { border-color: var(--navy); }
+  .step-card.is-done .check-btn { background: #059669; border-color: #059669; color: #fff; }
+
+  .step-body { flex: 1; min-width: 0; }
+  .step-clickable { cursor: pointer; }
+
+  .step-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+  .step-time { font-size: 12px; font-weight: 800; color: var(--gold); }
+  .step-card.is-critical:not(.is-done) .step-time { color: var(--red); }
+
+  .mode-chip { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+  .chip-walk { background: var(--walk-bg); color: var(--walk); }
+  .chip-drive { background: var(--drive-bg); color: var(--drive); }
+  .chip-transit { background: var(--transit-bg); color: var(--transit); }
+  .chip-crit { background: var(--red); color: #fff; }
+  .chip-next { background: var(--navy); color: #fff; }
+
+  .step-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .step-title { font-size: 14.5px; font-weight: 800; color: var(--navy); line-height: 1.3; margin-bottom: 4px; }
+  .step-card.is-done .step-title { text-decoration: line-through; color: var(--muted); }
+  .chev { font-size: 12px; color: #94a3b8; font-weight: 800; flex-shrink: 0; padding-top: 2px; }
+
+  .step-desc { font-size: 12.4px; color: #475569; line-height: 1.42; margin-bottom: 7px; }
+
+  /* Expandable Guide Drawer */
+  .guide-drawer {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 11px;
+    margin: 6px 0 9px;
+    display: none;
+  }
+  .step-card.is-open .guide-drawer { display: block; }
+  .gd-item { font-size: 12.3px; line-height: 1.45; color: #334155; margin-bottom: 7px; }
+  .gd-item:last-child { margin-bottom: 0; }
+  .gd-item b { color: var(--navy); display: block; font-size: 11.5px; margin-bottom: 1px; }
+  .gd-eat { background: #fffbeb; border: 1px solid #fde68a; border-radius: 9px; padding: 7px 9px; margin-top: 6px; }
+  .gd-eat b { color: #92400e; }
+
+  .step-route-hint {
+    font-size: 11.5px; font-weight: 700; color: #334155;
+    background: #f1f5f9; padding: 5px 8px; border-radius: 8px; margin-bottom: 8px; display: inline-block;
+  }
+
+  .step-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn-sm {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 35px;
+    padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 800;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn-sm-walk { background: var(--walk); color: #fff; }
+  .btn-sm-drive { background: var(--drive); color: #fff; }
+  .btn-sm-transit { background: var(--transit); color: #fff; }
+  .btn-sm-alt { background: #fff; color: #334155; border-color: #cbd5e1; }
+  .btn-sm-info { background: #f1f5f9; color: var(--navy); border-color: #cbd5e1; }
+  .btn-sm-call { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .btn-sm-wa { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+
+  .crit-panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+  .crit-panel-card h3 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+  .crit-row { padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 12.8px; line-height: 1.4; }
+  .crit-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .crit-row b.dt { color: var(--red); display: inline-block; min-width: 106px; }
+
+  .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f1f5f9; }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-info strong { display: block; font-size: 13.5px; color: var(--navy); }
+  .contact-info span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 9px 14px calc(env(safe-area-inset-bottom, 0px) + 9px);
+    display: flex; justify-content: center;
+  }
+  .bottom-inner { width: 100%; max-width: 640px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bottom-status { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .bottom-status b { color: var(--navy); }
+  .btn-jump { background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 9px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <h1>Türkiye Kış Gezisi · Kaptan</h1>
+      <p>Navigasyon · Anlamı &amp; Ne Yemeli · Canlı Takip</p>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="th.html">🇹🇭 ไทย</a>
+      <button id="btnCritTab" class="pill-btn" onclick="toggleCriticalView()">⚠ Kritik &amp; Tel</button>
+    </div>
+  </div>
+  <nav id="dayTabs" class="tabs-wrap"></nav>
+</header>
+
+<main class="container" id="appMain"></main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="bottom-status" id="bottomStatus">Yükleniyor...</div>
+    <button class="btn-jump" id="btnJumpNext" onclick="scrollToNext()">Sıradakine Git ↓</button>
+  </div>
+</div>
+
+<script>
+const DAYS = [
+  {
+    id: "d1", shortDate: "27 Ara", city: "Kapadokya",
+    title: "Gün 1 · Türkiye’ye Geliş & Kapadokya",
+    subtitle: "IST → Silivri → NAV Uçuş → Uçhisar & Saklı Konak · Otel: Henna Hotel",
+    steps: [
+      {
+        id: "d1-1", time: "05:15", title: "IST İniş → Silivri Aile Evi",
+        desc: "THY TK053 iniş. Büyük valizleri bırak, kışlıkları kabin çantalarına al ve ev kahvaltısı yap.",
+        meaning: "Uzun Bangkok uçuşundan sonra 4 büyük valizle Kapadokya ve Bursa’ya taşınmamak için üs noktası.",
+        todo: "Kışlık mont, eldiven, bere ve kalın çorapları mutlaka kabin çantalarına koy; akşam Kapadokya 0 °C.",
+        route: "Özel Araç · ~60 dk", mode: "driving", mapQuery: "Silivri, Istanbul, Turkey"
+      },
+      {
+        id: "d1-2", time: "11:15", title: "Silivri → İstanbul Havalimanı (IST)",
+        desc: "14:30 Nevşehir uçağı için geç kalmadan hareket.",
+        meaning: "İstanbul Havalimanı iç hatlar yürüyüş ve güvenlik süresi uzun olduğu için 2 saat önce terminalde olmak güvenli.",
+        todo: "Sadece kabin çantalarıyla yola çık, pasaport/kimlikleri kontrol et.",
+        route: "Özel Araç · ~60 dk", mode: "driving", mapQuery: "Istanbul Airport (IST), Arnavutkoy, Istanbul", critical: true
+      },
+      {
+        id: "d1-3", time: "14:30 – 16:00", title: "Uçuş IST → Nevşehir (NAV) & AVIS Araç",
+        desc: "14:30 kalkış, 15:50 iniş. 16:00 AVIS ofisinden Hyundai Bayon otomatik teslim.",
+        meaning: "Nevşehir Havalimanı Göreme’ye Kayseri’den daha yakın (~45 dk), zamandan kazandırır.",
+        todo: "Teslim alırken kış lastiğini gözle kontrol et ve 29 Ara 15:00 iadeyi tekrar hatırlat.",
+        route: "AVIS Kapadokya Havalimanı (NAV)", mode: "driving", mapQuery: "Nevsehir Kapadokya Airport, Tuzkoy, Nevsehir",
+        phone: "03842162230", phoneLabel: "AVIS NAV", critical: true
+      },
+      {
+        id: "d1-4", time: "16:15 – 17:45", title: "Henna Hotel Göreme Check-In",
+        desc: "Odalara yerleşme, kalın giyinme ve ertesi sabah klasik araç teyidi.",
+        meaning: "Göreme merkezdeki taş/mağara mimarili butik otel — tüm vadilere 5–10 dk mesafede.",
+        todo: "Klasik araç şoförünün 06:30 alım saatini ve 28 Ara hava durumunu kontrol et.",
+        route: "Kiralık Araç · ~45 dk", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+      },
+      {
+        id: "d1-5", time: "17:55 – 18:25", title: "Işıklı Uçhisar Kalesi (Gece Fotoğrafı)",
+        desc: "Karanlıkta projektörle aydınlatılmış dev kaya kalesi önünde 15–20 dk fotoğraf.",
+        meaning: "Kapadokya’nın en yüksek doğal kaya kalesi; yüzyıllarca gözetleme ve sığınak olarak kullanıldı.",
+        todo: "Tırmanış yok, soğuk ~0 °C. Telefonu Gece Modu’na alıp kalenin alt meydanından çekin.",
+        route: "Kiralık Araç · ~10 dk", mode: "driving", mapQuery: "Uchisar Castle, Uchisar, Nevsehir"
+      },
+      {
+        id: "d1-6", time: "18:30 – 20:15", title: "Akşam Yemeği: Saklı Konak ✓ ONAYLI",
+        desc: "Michelin rehberinde asırlık taş konak — Uçhisar Kalesi’nden 2 dk yürüyüş.",
+        meaning: "Kapadokya’da turist tuzağı olmayan, yöresel ev reçetelerini koruyan en güvenilir taş konak restoranlarından.",
+        todo: "Sıcak kemerli taş salonda rahat ilk akşam yemeği.",
+        eat: "Testi Kebabı (dana/kuzu seçilebilir), ev yapımı Kayseri mantısı, kuru fasulye/güveç, sıcak mezeler ve yerel şarap/ayran.",
+        route: "Yürüme · 2 dk", mode: "walking", mapQuery: "Sakli Konak Restaurant, Uchisar, Nevsehir",
+        phone: "05305681498", phoneLabel: "Saklı Konak"
+      },
+      {
+        id: "d1-7", time: "20:20", title: "Henna Hotel’e Dönüş & Erken Uyku",
+        desc: "Yarın sabah 06:30 klasik araç kalkışı için erken uyku.",
+        meaning: "Balonlar gün doğmadan kalktığı için sabah erken çıkılacak.",
+        todo: "Fotoğraf kıyafetleri, eldiven ve tam şarjlı powerbank’leri akşamdan hazırla.",
+        route: "Kiralık Araç · ~10 dk", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+      }
+    ]
+  },
+  {
+    id: "d2", shortDate: "28 Ara", city: "Kapadokya",
+    title: "Gün 2 · Klasik Araç, Vadiler & Kaira Rooftop",
+    subtitle: "Göreme · Paşabağ · Çavuşin · Avanos · Aşk Vadisi · Kaira",
+    steps: [
+      {
+        id: "d2-1", time: "06:30 – 09:15", title: "2 Saat Gün Doğumu Klasik Araç Turu & Kahvaltı",
+        desc: "06:30 Henna Hotel’den 4 misafir + şoför tek araç (fotoğrafçısız). 08:30–09:15 otel kahvaltısı.",
+        meaning: "Üstü açık klasik arabayla balonların kalktığı Aşk, Kılıçlar ve Güllüdere vadilerinde gün doğumu çekimi.",
+        todo: "Hava rüzgarlıysa balonlar uçmaz → 29 Ara 06:30’a kayar. Araç içinde battaniye + eldiven şart.",
+        route: "Henna Hotel Kapısı · Alım 06:30", mode: "walking", mapQuery: "Henna Hotel, Goreme, Nevsehir",
+        phone: "05549281915", phoneLabel: "Klasik Araç", critical: true
+      },
+      {
+        id: "d2-2", time: "09:20 – 10:45", title: "Göreme Açık Hava Müzesi (UNESCO)",
+        desc: "Tur otobüsleri dolmadan erken ziyaret (~1 sa 20 dk).",
+        meaning: "4.–13. yüzyıllar arasında kayalara oyulmuş manastır eğitim kompleksi; UNESCO Dünya Mirası.",
+        todo: "Karanlık Kilise (freskleri en canlı korunan), Elmalı Kilise ve Tokalı Kilise’yi mutlaka görün.",
+        route: "Kiralık Araç · ~5 dk", mode: "driving", mapQuery: "Goreme Open Air Museum, Goreme, Nevsehir"
+      },
+      {
+        id: "d2-3", time: "11:00 – 11:45", title: "Paşabağ (Rahipler Vadisi · 45 dk)",
+        desc: "Kapadokya’nın en uzun ve en belirgin mantar başlı peri bacaları.",
+        meaning: "Aziz Simeon’un münzevi yaşam sürdüğü, üç başlı dev mantar peri bacalarının bulunduğu vadi.",
+        todo: "Üst teras patikasına çıkıp peri bacalarının tepesinden geniş açı fotoğraf çekin.",
+        route: "Kiralık Araç · ~12 dk", mode: "driving", mapQuery: "Pasabag Monks Valley, Avanos, Nevsehir"
+      },
+      {
+        id: "d2-4", time: "11:50 – 12:25", title: "Çavuşin Eski Köy (30 dk)",
+        desc: "Kaya yamacına oyulmuş tarihi köy ve kalıntılar.",
+        meaning: "Kapadokya’nın en eski yerleşimlerinden; 1950’lerde kaya düşme riskiyle halk aşağı taşınmış.",
+        todo: "Düz alandan dev kaya cephesini ve Vaftizci Yahya Kilisesi görünümünü fotoğraflayın.",
+        route: "Kiralık Araç · ~3 dk", mode: "driving", mapQuery: "Cavusin Old Village, Avanos, Nevsehir"
+      },
+      {
+        id: "d2-5", time: "12:45 – 14:45", title: "Avanos: Bizim Ev Restaurant & Çömlek Atölyesi",
+        desc: "Öğle yemeği + Kızılırmak kenarında geleneksel çömlek yapımı deneyimi.",
+        meaning: "Avanos, Hititlerden beri Kızılırmak’ın kırmızı kiliyle çömlekçiliğin başkentidir.",
+        todo: "Yemek sonrası çömlek atölyesinde (30 dk) ayakla dönen çarkta canlı çömlek yapımını izleyin / deneyin.",
+        eat: "Avanos usulü ev mantısı, güveçte dana/tavuk testi kebabı, yaprak sarma ve tandır çorbası.",
+        route: "Kiralık Araç · ~8 dk", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
+      },
+      {
+        id: "d2-6", time: "15:00 – 15:25", title: "Devrent (Hayal) Vadisi (15 dk)",
+        desc: "Deve ve hayvan figürlerine benzeyen doğal kaya oluşumları.",
+        meaning: "İnsan eli değmeden rüzgar ve erozyonla şekillenmiş doğal ‘hayal gücü’ vadisi.",
+        todo: "Meşhur Deve Kayası önünde 15 dk hızlı eğlenceli fotoğraf molası.",
+        route: "Kiralık Araç · ~10 dk", mode: "driving", mapQuery: "Devrent Valley, Avanos, Nevsehir"
+      },
+      {
+        id: "d2-7", time: "15:35 – 16:00", title: "Aşk Vadisi (Love Valley) Panoramik Seyir",
+        desc: "Altın saat ışığında dev sütun peri bacalarına tepeden bakış (20 dk).",
+        meaning: "40 metreye ulaşan konik volkanik sütunlarıyla Kapadokya’nın en fotojenik vadilerinden.",
+        todo: "Vadi içine inmeden üst seyir terasından ikindi güneşinde çekim yapın.",
+        route: "Kiralık Araç · ~10 dk", mode: "driving", mapQuery: "Love Valley Viewpoint, Goreme, Nevsehir"
+      },
+      {
+        id: "d2-8", time: "16:05 – 16:35", title: "Henna Hotel 30 dk Dinlenme & Hazırlık",
+        desc: "Akşam yemeği öncesi otele dönüp ısınma ve üst değiştirme.",
+        meaning: "Kaira Rooftop şık bir teras olduğu için kısa tazelenme molası.",
+        todo: "16:40’ta yürüyerek Kaira’ya çıkın (4 dk).",
+        route: "Kiralık Araç · ~5 dk", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+      },
+      {
+        id: "d2-9", time: "16:45 – 20:30", title: "Gün Batımı & Akşam Yemeği: Kaira Rooftop",
+        desc: "Isıtmalı cam teras ön masa, gün batımı, canlı müzik ve akşam yemeği (16+).",
+        meaning: "Göreme kasabası ve peri bacalarının ışıkları yanarken izlenebilen en popüler teras mekanı.",
+        todo: "16:45’te oturup gün batımını yakalayın, ardından canlı müzikle rahat akşam yemeği.",
+        eat: "Izgara et/tavuk çeşitleri, mezeler, fırın yemekleri, kokteyl veya sıcak şarap/çay.",
+        route: "Yürüme · 4 dk", mode: "walking", mapQuery: "Kaira Rooftop Bar Restaurant, Goreme, Nevsehir",
+        phone: "05323802850", phoneLabel: "Kaira Rooftop"
+      }
+    ]
+  },
+  {
+    id: "d3", shortDate: "29 Ara", city: "Kapadokya→Silivri",
+    title: "Gün 3 · Aydın Kırağı, Kızılçukur, Ortahisar & Dönüş",
+    subtitle: "AVIS Teslim 15:00 · Uçuş TK2007 16:45 · Otel: Silivri Park Hotel",
+    steps: [
+      {
+        id: "d3-1", time: "08:00 – 09:00", title: "Henna Hotel Kahvaltı & Check-Out",
+        desc: "06:30 sadece 28 Ara klasik araç iptal olduysa yedek slot. Check-out yapıp valizleri bagaja koy.",
+        meaning: "Kapadokya’daki son gün — saat 14:00’te havalimanı yoluna çıkılacak.",
+        todo: "Odada şarj aleti, pasaport ve kışlık ekipman unutulmadığını kontrol et.",
+        route: "Henna Hotel Göreme", mode: "walking", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+      },
+      {
+        id: "d3-2", time: "09:05 – 09:40", title: "Aydın Kırağı (Göreme Tepesi) & Çarşı Sokakları",
+        desc: "360° ücretsiz Göreme ve peri bacaları seyir tepesi + renkli çarşı vitrinleri.",
+        meaning: "Göreme kasabasını, peri bacalarını ve Uçhisar’ı tek kadrajda veren yüksek seyir sırtı.",
+        todo: "Tepeden 360° manzara çekimi yapın, ardından aşağıda çarşı sokaklarında hızlı dış çekim.",
+        route: "Kiralık Araç · ~3 dk", mode: "driving", mapQuery: "Aydin Kiragi Sunset Point, Goreme, Nevsehir"
+      },
+      {
+        id: "d3-3", time: "09:50 – 10:15", title: "Güvercinlik Vadisi (Pigeon Valley · 20 dk)",
+        desc: "Nazar boncuklu ağaç ve kayalara oyulmuş binlerce güvercin yuvası.",
+        meaning: "Eskiden bağlara doğal gübre toplamak için kayalara binlerce güvercin yuvası oyulmuş.",
+        todo: "Nazar boncuklu ağaç ve arkada Uçhisar Kalesi kadrajıyla 20 dk fotoğraf.",
+        route: "Kiralık Araç · ~6 dk", mode: "driving", mapQuery: "Pigeon Valley Viewpoint, Uchisar, Nevsehir"
+      },
+      {
+        id: "d3-4", time: "10:30 – 11:45", title: "Güllüdere & Kızılçukur Vadisi (★ 4.9)",
+        desc: "Kapadokya’nın en yüksek puanlı doğa harikası — pembe ve kızıl kayalıklar.",
+        meaning: "Volkanik tüf katmanlarının mineraller sayesinde gün ışığında gül pembesi ve kızıla döndüğü vadi.",
+        todo: "Üst seyir patikasından ATV tozundan uzak huzurlu yürüyüş ve vadi fotoğrafları.",
+        route: "Kiralık Araç · ~10 dk", mode: "driving", mapQuery: "Red Valley Viewpoint, Kizilcukur, Nevsehir"
+      },
+      {
+        id: "d3-5", time: "12:00 – 13:50", title: "Ortahisar Kalesi & Öğle Yemeği: Narin Restaurant",
+        desc: "Ortahisar eski taş sokakları + Narin Restaurant’ta (★ 4.8) sıcak kapalı taş salonda öğle yemeği.",
+        meaning: "Ortahisar, Göreme’ye göre daha sakin ve yerel dokusunu koruyan dev kaya kaleli tarihi kasaba.",
+        todo: "Kale önünde fotoğraf çekip 12:15’te masaya oturun; 13:50’de havalimanı için mutlaka kalkın.",
+        eat: "Testi Kebabı, Ballı Mahmudiye, Kuzu İncik, Piliç Topkapı, ev yapımı mantı ve sıcak mezeler.",
+        route: "Kiralık Araç · ~8 dk", mode: "driving", mapQuery: "Narin Restaurant Cappadocia, Ortahisar, Nevsehir",
+        phone: "05405455050", phoneLabel: "Narin Rest."
+      },
+      {
+        id: "d3-6", time: "14:00 – 16:45", title: "NAV Havalimanı · AVIS İade (15:00) & Uçuş TK2007",
+        desc: "14:00 kesin çıkış! 15:00–15:15 AVIS teslim (check-in 16:00 kapanır). 16:45 kalkış → 18:20 IST.",
+        meaning: "Dönüş uçuşu sabit saatli; yakıtı havalimanı öncesi doldurup zamanında teslim etmek kritik.",
+        todo: "Aracı teslim ederken yakıt ibresi ve dış görünüm fotoğrafı çek.",
+        route: "Kiralık Araç · ~43 dk", mode: "driving", mapQuery: "Nevsehir Kapadokya Airport, Tuzkoy, Nevsehir",
+        phone: "03842162230", phoneLabel: "AVIS NAV", critical: true
+      },
+      {
+        id: "d3-7", time: "20:00 – 22:00", title: "Akşam Yemeği: Kilis Kebapçısı (Silivri)",
+        desc: "IST’den Silivri’ye dönüş (~60 dk) sonrası sıcak kömür ızgara kebap.",
+        meaning: "Yol yorgunluğunu atmak için Silivri’nin sevilen klasik ocakbaşı/kebapçısı.",
+        todo: "Çok geçe kalmadan yiyip otele geçin.",
+        eat: "Kilis tava, Adana/Urfa kebap, tavuk şiş, lahmacun ve sıcak mercimek çorbası.",
+        route: "Özel Araç · ~60 dk", mode: "driving", mapQuery: "Kilis Kebapcisi, Silivri, Istanbul"
+      },
+      {
+        id: "d3-8", time: "22:00", title: "Silivri Park Hotel Check-In",
+        desc: "Ertesi sabah 07:30 kahvaltı ve 08:30 Bursa hareketi öncesi uyku.",
+        meaning: "Yarın Bursa’ya çıkarken Uludağ için su geçirmez bot, eldiven ve termal havuz mayoları hazır olmalı.",
+        todo: "Bursa/Uludağ için 1 gecelik kabin çantalarını (bot + eldiven + mayo/bone) hazırla.",
+        route: "Özel Araç · ~5 dk", mode: "driving", mapQuery: "Silivri Park Hotel, Silivri, Istanbul",
+        phone: "02127272800", phoneLabel: "Park Hotel"
+      }
+    ]
+  },
+  {
+    id: "d4", shortDate: "30 Ara", city: "Bursa",
+    title: "Gün 4 · Bursa Şehir Turu, İskender & Termal Spa",
+    subtitle: "6 Kişi (Annenle) · İlk Durak Almira · Termal 22:00’ye Kadar",
+    steps: [
+      {
+        id: "d4-1", time: "07:30 – 11:00", title: "Park Roof Kahvaltı → 08:30 Çıkış → Almira Hotel Bursa",
+        desc: "Kuzey Marmara + Osmangazi (~2,5 sa). İlk durak Almira: annenle buluş, çantaları bırak (check-in 15:00).",
+        meaning: "Osmanlı’nın ilk başkenti Bursa’ya ulaşıyoruz; anneni otelden alıp 6 kişi birlikte gezeceğiz.",
+        todo: "Çantaları emanete/annenin odasına bırakıp 11:30’da şehir turuna çık.",
+        route: "6 Kişilik Araç · ~2,5 saat", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa",
+        phone: "02242502020", phoneLabel: "Almira Hotel"
+      },
+      {
+        id: "d4-2", time: "11:40 – 12:40", title: "Panorama 1326 Bursa Fetih Müzesi (★ 4.8)",
+        desc: "Dünyanın en büyük tam panoramik 360° kapalı kubbe müzesi (60 dk).",
+        meaning: "6 Nisan 1326’da Bursa’nın fethini ve 14. yüzyıl Osmanlı yaşamını 360° dev kubbede canlandırır.",
+        todo: "Üst kubbe katına çıkıp 360° panoramayı gezin; kış soğuğunda sıcacık kapalı alan.",
+        route: "Araçla · ~10 dk", mode: "driving", mapQuery: "Panorama 1326 Bursa Fetih Muzesi, Bursa"
+      },
+      {
+        id: "d4-3", time: "12:50 – 13:45", title: "Öğle Yemeği: Tarihi İdris Pideli Köfte",
+        desc: "Tarihi Kayhan Çarşısı’nda Bursa’nın meşhur pideli köftesi.",
+        meaning: "Bursa mutfağının İskender’den sonraki en ikonik yerel lezzeti.",
+        todo: "Rezervasyonsuz; hızlı servis, 45–50 dk’da biter.",
+        eat: "Tereyağlı & domates soslu Pideli Köfte (yoğurtlu), köz biber ve yanında buz gibi şıra veya ayran.",
+        route: "Araçla · ~5 dk", mode: "driving", mapQuery: "Tarihi Idris Pideli Kofte, Kayhan Carsisi, Bursa"
+      },
+      {
+        id: "d4-4", time: "13:50 – 14:15", title: "Irgandı Çarşılı Köprü (★ 4.4 · 25 dk)",
+        desc: "1442 yapımı, dünyada üzerinde çarşı olan 4 köprüden biri.",
+        meaning: "Floransa’daki Ponte Vecchio benzeri, Gökdere üzerinde el sanatları dükkanlı 15. yüzyıl köprüsü.",
+        todo: "Köprünün yanından ikonik sarı ahşap görünümü fotoğraflayıp üstündeki hat/ebru atölyelerine bakın.",
+        route: "Araçla ~3 dk / Yürüme 8 dk", mode: "driving", mapQuery: "Irgandi Bridge, Bursa"
+      },
+      {
+        id: "d4-5", time: "14:20 – 14:55", title: "Yeşil Türbe & Yeşil Cami (35 dk)",
+        desc: "17:00 kapanmadan turkuaz İznik çinili ikonik türbe ve cami.",
+        meaning: "Çelebi Mehmed tarafından 1421’de yaptırılan erken Osmanlı çini sanatının zirvesi.",
+        todo: "Türbenin sekizgen turkuaz dış cephesi ve içindeki çini mihrabı mutlaka görün.",
+        route: "Araçla ~3 dk / Yürüme 7 dk", mode: "driving", mapQuery: "Green Tomb, Yesil, Bursa"
+      },
+      {
+        id: "d4-6", time: "15:05 – 15:35", title: "Bursa Ulu Cami (30 dk)",
+        desc: "1399 yapımı 20 kubbeli tarihi cami.",
+        meaning: "Yıldırım Bayezid’in 20 cami yerine tek çatı altında 20 kubbeli yaptırdığı, içinde şadırvan olan eşsiz cami.",
+        todo: "İçerideki mermer şadırvanın üstündeki açık kubbe ışığını ve dev hat yazılarını inceleyin (başörtüsü/çorap).",
+        route: "Araçla ~6 dk", mode: "driving", mapQuery: "Bursa Grand Mosque, Ulu Cami, Bursa"
+      },
+      {
+        id: "d4-7", time: "15:35 – 16:15", title: "Koza Han (İpek Çarşısı & Çay · 40 dk)",
+        desc: "Ulu Cami’nin hemen yanında 1491 İpek Yolu kervansarayı.",
+        meaning: "Osmanlı’da ipek kozası ticaretinin kalbi; hâlâ gerçek Bursa ipeği satılan tarihi han.",
+        todo: "Üst katta ipek eşarp/şallara bakın, tarihi avluda sıcak Türk çayı/salep için.",
+        eat: "Tarihi avluda sıcak Türk çayı, Türk kahvesi veya kış salebi (yakında kestane şekeri de alabilirsiniz).",
+        route: "Yürüme · 2 dk", mode: "walking", mapQuery: "Koza Han, Bursa"
+      },
+      {
+        id: "d4-8", time: "16:25 – 16:55", title: "Tophane Saat Kulesi & Osman Gazi Türbesi",
+        desc: "Osmanlı kurucularının türbeleri ve Bursa şehir manzarası (30 dk).",
+        meaning: "Osmanlı İmparatorluğu’nun kurucusu Osman Gazi ve Bursa fatihi Orhan Gazi’nin ebedi istirahatgahı.",
+        todo: "Türbeleri ziyaret edip Saat Kulesi terasından akşamüstü Bursa ovası fotoğrafı çekin.",
+        route: "Araçla ~3 dk / Yürüme 10 dk", mode: "driving", mapQuery: "Tophane Clock Tower, Bursa"
+      },
+      {
+        id: "d4-9", time: "17:10 – 18:30", title: "Akşam Yemeği: Gerçek Bursa İskender",
+        desc: "Kebapçı Hüseyin Usta (gitmeden et teyidi) veya Almira’ya 3 dk yürüme Cemal & Cemil Usta.",
+        meaning: "1867’de Bursa’da doğan orijinal döner kebabı — masada dökülen kızgın tereyağıyla yenir.",
+        todo: "Hüseyin Usta et bitince erken kapatabilir; çıkmadan ara, bittiyse Cemal & Cemil Usta’ya geç.",
+        eat: "Orijinal Bursa İskender (bol tereyağlı & yoğurtlu) + yanında mutlaka Bursa üzüm şırası ve isterseniz kestaneli tatlı.",
+        route: "Araçla · ~8 dk", mode: "driving", mapQuery: "Kebapci Huseyin Usta, Bursa"
+      },
+      {
+        id: "d4-10", time: "18:45 – 22:00", title: "Almira Hotel Kesin Dönüş & Termal Spa",
+        desc: "Odalara yerleşme + ücretsiz kapalı şelaleli termal havuz, hamam & sauna (22:00’ye kadar açık).",
+        meaning: "Bursa antik çağdan beri şifalı doğal sıcak kaplıca sularıyla ünlüdür.",
+        todo: "Yemekten ~45 dk dinlenip 19:30–21:45 arası termal havuza girin (karma havuz + Ladies Spa · mayo & bone!).",
+        route: "Araçla · ~5 dk", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa"
+      }
+    ]
+  },
+  {
+    id: "d5", shortDate: "31 Ara", city: "Uludağ · Yılbaşı",
+    title: "Gün 5 · Uludağ Kar Günü & Yılbaşı",
+    subtitle: "08:00 Çıkış · 14:00 Erken İniş · Akşam Silivri’de 2027 Kutlaması",
+    steps: [
+      {
+        id: "d5-1", time: "08:00 – 08:35", title: "Almira Kahvaltı & Çıkış → Teleferik Teferrüç",
+        desc: "08:00–08:15 çıkış, 08:35 istasyonda ol → 09:00 İLK kabin (sıfır kuyruk).",
+        meaning: "Dünyanın en uzun kesintisiz teleferik hatlarından biriyle (9 km) çam ormanlarının üzerinden Uludağ’a çıkış.",
+        todo: "Rüzgar varsa 444 6 345’ten sor; teleferik kapalıysa kış lastikli + zincirli araçla 08:30’da dağa sür.",
+        route: "6 Kişilik Araç · ~15 dk", mode: "driving", mapQuery: "Bursa Teleferik Teferruc Istasyonu, Bursa",
+        phone: "4446345", phoneLabel: "Teleferik", critical: true
+      },
+      {
+        id: "d5-2", time: "09:00 – 10:10", title: "2. Bölge Kurbağakaya (1.810 m) & BURFAŞ Çay",
+        desc: "Teleferikle zirveye varış, ilk kar fotoğrafları ve sıcak çay.",
+        meaning: "Uludağ’ın en yüksek ve en temiz karlı oteller bölgesi — Taylandlı misafirler için gerçek kış kar deneyimi.",
+        todo: "Güneş gözlüğü (kar parlaması), su geçirmez bot ve eldiven şart.",
+        eat: "BURFAŞ tesisinde manzaraya karşı sıcak salep veya demli çay.",
+        route: "Teleferik · ~25 dk", mode: "walking", mapQuery: "Uludag 2. Gelisim Bolgesi, Kurbagakaya, Bursa"
+      },
+      {
+        id: "d5-3", time: "10:15 – 12:15", title: "1. Bölge Oteller Meydanı — Kızak & Telesiyej",
+        desc: "Kar kızağı, kartopu ve isteyenler için açık hava Karkay Telesiyej.",
+        meaning: "Uludağ’ın en hareketli kar eğlence meydanı.",
+        todo: "Kızak kiralayıp kayın, bol kar fotoğrafı çekin. 12:00’de 2. Bölge’den teleferikle 1 durak aşağı inin.",
+        route: "Dağ Minibüsü / Taksi · ~4 dk", mode: "driving", mapQuery: "Uludag 1. Bolge Oteller Meydani, Bursa"
+      },
+      {
+        id: "d5-4", time: "12:15 – 14:00", title: "Sarıalan Çam Ormanı (1.635 m) & Taşkonak Öğle Yemeği",
+        desc: "Karlı çam ağaçları ve ahşap evler arasında yürüyüş + sıcak ızgara öğle yemeği.",
+        meaning: "Oteller bölgesinden daha sakin, masalsı karlı çam ormanı.",
+        todo: "Yemeği 13:50’de bitirip tam 14:00’te iniş teleferiğine binin.",
+        eat: "Sarıalan Taşkonak’ta kiremitte/mangalda sucuk ekmek, köfte, kuzu pirzola ve sıcak yayla çorbası.",
+        route: "Teleferik (1 durak aşağı) · ~15 dk", mode: "walking", mapQuery: "Sarialan Taskonak Kir Lokantasi, Uludag, Bursa"
+      },
+      {
+        id: "d5-5", time: "14:00 – 18:00", title: "14:00 ERKEN İniş → 14:45 Silivri Dönüş",
+        desc: "Yılbaşı kuyruğu ve trafiğine yakalanmamak için 14:00 iniş, 14:45 Bursa çıkış → ~17:30–18:00 Silivri.",
+        meaning: "31 Aralık 15:00 sonrası hem teleferik inişi hem Osmangazi/İstanbul çıkışı kilitlenir.",
+        todo: "14:00’ü geçirme ki yılbaşı akşamına Silivri’de rahat yetişin.",
+        route: "6 Kişilik Araç · ~2,5–3 saat", mode: "driving", mapQuery: "Silivri Park Hotel, Silivri, Istanbul", critical: true
+      },
+      {
+        id: "d5-6", time: "18:30 – 00:00", title: "Yılbaşı 2027 Kutlaması (Silivri)",
+        desc: "Aileyle birlikte yılbaşı gecesi ve Silivri Park Hotel konaklama.",
+        meaning: "2027’ye iki aile birlikte huzurlu giriş.",
+        todo: "Keyifli yılbaşı gecesi.",
+        route: "Silivri", mode: "driving", mapQuery: "Silivri, Istanbul"
+      }
+    ]
+  },
+  {
+    id: "d6", shortDate: "1 Oca", city: "Silivri",
+    title: "Gün 6 · Yılbaşı Günü & Özel Aile Kutlaması",
+    subtitle: "Villa Kahvaltı · Sahil & Kalepark · Özel Kutlama · Garden Et",
+    steps: [
+      {
+        id: "d6-1", time: "Sabah (~10:00)", title: "Villa Restaurant — Yılbaşı Serpme Kahvaltısı",
+        desc: "Deniz manzaralı, cam kenarı sigarasız kapalı salon (1 Ocak rezerve).",
+        meaning: "Marmara Denizi kıyısında yeni yılın ilk sabahı zengin Türk serpme kahvaltısı.",
+        todo: "Cam kenarı sigarasız masada uzun, rahat yılbaşı kahvaltısı.",
+        eat: "Serpme Türk kahvaltısı: bal-kaymak, menemen, sıcak pişi/simit, yöresel peynirler ve sınırsız çay.",
+        route: "Araçla · ~10 dk", mode: "driving", mapQuery: "Villa Restaurant, Mimarsinan, Silivri, Istanbul",
+        phone: "05326509696", phoneLabel: "Villa Rest."
+      },
+      {
+        id: "d6-2", time: "Öğleden Önce", title: "Silivri Sahil Yürüyüşü & Tarihi Kalepark",
+        desc: "Sahil kordonu yürüyüşü ve falez üzerindeki tarihi kale surları.",
+        meaning: "Bizans ve Osmanlı döneminden kalma tarihi Silivri Kalesi surları üzerinde açık hava taş eserler parkı.",
+        todo: "Sahilde yürüyüp Kalepark tepesinden Marmara Denizi manzaralı aile fotoğrafı çekin.",
+        route: "Araçla · ~10 dk", mode: "driving", mapQuery: "Silivri Kalepark, Silivri, Istanbul"
+      },
+      {
+        id: "d6-3", time: "Öğlen & İkindi", title: "Özel Aile Kutlaması (Silivri)",
+        desc: "Gezinin en özel anı — iki ailenin bir arada gün ışığında kutlaması.",
+        meaning: "İki ailenin bir araya geldiği özel gün.",
+        todo: "En güzel gün ışığında bol hatıra fotoğrafı.",
+        route: "Araçla · ~5–10 dk", mode: "driving", mapQuery: "Silivri, Istanbul"
+      },
+      {
+        id: "d6-4", time: "Akşam (~19:00)", title: "Kutlama Yemeği: Garden Et Lokantası",
+        desc: "Geniş aile masasında kömür ızgara Trakya etleri (1 Ocak rezerve).",
+        meaning: "Silivri’nin köklü, geniş salonlu ve kaliteli Trakya et lokantası.",
+        todo: "Sıcak geniş aile masasında kutlama yemeği.",
+        eat: "Trakya antrikot/bonfile, kuzu pirzola, Arnavut ciğeri, sıcak ara sıcaklar ve közlenmiş mezeler.",
+        route: "Araçla · ~10–15 dk", mode: "driving", mapQuery: "Garden Et Lokantasi, Silivri, Istanbul",
+        phone: "02127236840", phoneLabel: "Garden Et"
+      },
+      {
+        id: "d6-5", time: "Gece", title: "Silivri Park Hotel’e Dönüş",
+        desc: "Yarın 09:00 İstanbul hareketi öncesi dinlenme.",
+        meaning: "Yarın tüm büyük valizlerle İstanbul Taksim’e geçiyoruz.",
+        todo: "Tüm büyük valizleri akşamdan kapatıp hazırla.",
+        route: "Araçla · ~10 dk", mode: "driving", mapQuery: "Silivri Park Hotel, Silivri, Istanbul"
+      }
+    ]
+  },
+  {
+    id: "d7", shortDate: "2 Oca", city: "İstanbul 1",
+    title: "Gün 7 · Pera, Galata, Boğaz Turu & Ortaköy",
+    subtitle: "14:40 Tek Boğaz Turu · Kapalıçarşı · 19:30 Hacı Abdullah",
+    steps: [
+      {
+        id: "d7-1", time: "07:45 – 10:30", title: "09:00 Silivri Çıkış → Elite World Taksim",
+        desc: "07:45 kahvaltı → 09:00 kesin özel van çıkışı. Valizleri otele bırak + Taksim Metro’dan İstanbulkart al.",
+        meaning: "14:40 Boğaz turuna rahat yetişmek için 09:00 çıkışı kritik.",
+        todo: "Taksim Metro gişesinden 1–2 İstanbulkart alıp bakiye yükleyin (5 kişi aynı kartla basabilir veya 2 kart daha seri).",
+        route: "Özel Van · ~1,5 saat", mode: "driving", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu", critical: true
+      },
+      {
+        id: "d7-2", time: "11:00 – 11:40", title: "İstiklal Caddesi & St. Antuan Kilisesi",
+        desc: "Nostaljik tramvaylı tarihi cadde ve İstanbul’un en büyük Katolik kilisesi.",
+        meaning: "19. yüzyıl Beyoğlu/Pera mimarisi ve 1912 yapımı neogotik kırmızı tuğlalı St. Antuan Kilisesi.",
+        todo: "Kilise avlusunda ve iç mekanda ücretsiz ziyaret + İstiklal kırmızı tramvay fotoğrafı.",
+        route: "Yürüme · ~10 dk düz", mode: "walking", mapQuery: "Church of St. Anthony of Padua, Istiklal Caddesi, Beyoglu"
+      },
+      {
+        id: "d7-3", time: "11:45 – 12:40", title: "Öğle Yemeği: Fıccın (Asmalımescit)",
+        desc: "Kallavi Sokak, sıcak iç salonda Çerkes & Anadolu ev yemekleri.",
+        meaning: "Beyoğlu’nun turist tuzağı olmayan en sevilen Çerkes/Anadolu mutfağı klasiği.",
+        todo: "Kallavi Sokak’taki sıcak iç salona geçin.",
+        eat: "Fıccın böreği (etli/peynirli), Çerkes mantısı (Hıngel/Gabın), Çerkes tavuğu, pazı sarma ve taze zeytinyağlılar.",
+        route: "Yürüme · 6 dk düz", mode: "walking", mapQuery: "Ficcin, Kallavi Sokak, Asmalimescit, Beyoglu",
+        phone: "02122933786", phoneLabel: "Fıccın"
+      },
+      {
+        id: "d7-4", time: "12:45 – 13:25", title: "Minoa Pera (Kitabevi & Kahve · 40 dk)",
+        desc: "Tarihi Union Française binasında çok katlı kitabevi & nitelikli kahve.",
+        meaning: "1896 yapımı tarihi Fransız kültür binasının içine kurulmuş, İstanbul’un en fotojenik kitabevi/kafesi.",
+        todo: "Kitap raflı merdivenlerde fotoğraf çekip hızlı bir kahve molası verin.",
+        eat: "Flat white / filtre kahve, Türk kahvesi veya sıcak çay.",
+        route: "Yürüme · 3 dk", mode: "walking", mapQuery: "Minoa Pera, Mesrutiyet Caddesi 99, Beyoglu"
+      },
+      {
+        id: "d7-5", time: "13:30 – 13:45", title: "Galata Kulesi Meydanı (10 dk)",
+        desc: "Yokuş aşağı yürüyüşle 1348 yapımı Ceneviz kulesi önünde fotoğraf.",
+        meaning: "İstanbul siluetinin simgesi 67 metrelik tarihi gözetleme kulesi.",
+        todo: "Kuyruğa girip çıkmadan meydandan ve Büyük Hendek Sokak açısından ikonik kareyi alın.",
+        route: "Yürüme · 5 dk yokuş aşağı", mode: "walking", mapQuery: "Galata Tower, Beyoglu, Istanbul"
+      },
+      {
+        id: "d7-6", time: "13:50 – 14:00", title: "Karaköy Şemsiyeli Sokak (Hoca Tahsin Sok.)",
+        desc: "Galataport arkası renkli şemsiyeli sokakta 10 dk fotoğraf.",
+        meaning: "Karaköy’ün en renkli sokak sanatı ve kafe sokağı.",
+        todo: "Hızlı fotoğraf molası; 14:00’te İstanbul Kitapçısı’na geç.",
+        route: "Yürüme · 5 dk yokuş aşağı", mode: "walking", mapQuery: "Hoca Tahsin Sokak, Kemankes Karamustafapasa, Karakoy, Istanbul"
+      },
+      {
+        id: "d7-7", time: "14:00 – 14:15", title: "İstanbul Kitapçısı – Karaköy İskelesi",
+        desc: "Haliç ve Tarihi Yarımada manzaralı İBB sahil kitapçısı.",
+        meaning: "Deniz sıfır tarihi iskele binasının üst katında kitap & İstanbul temalı hediyelikler.",
+        todo: "Kısa gezip 14:15’te Eminönü gişesine geçin — 14:40 teknesini kaçırmayın!",
+        route: "Yürüme · 4 dk düz", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
+      },
+      {
+        id: "d7-8", time: "14:40 – 16:40", title: "2 Saatlik Boğaz Turu (Şehir Hatları · Eminönü)",
+        desc: "GÜNDE SADECE 1 SEFER! 14:15–14:20 gişede ol (online bilet yok).",
+        meaning: "Avrupa ve Asya kıtalarının arasından geçerek Dolmabahçe, Çırağan, Ortaköy, 2 Köprü, Rumeli Hisarı ve Kız Kulesi’ni denizden görmek.",
+        todo: "Biner binmez üst açık/yarı kapalı güverteye çıkın (atkı/bere şart), çay eşliğinde iki kıyıyı izleyin.",
+        route: "Yürüme 8 dk veya T1 (Bağcılar yönü, 1 durak, 3 dk)", mode: "transit", mapQuery: "Sehir Hatlari Eminonu Bogaz Iskelesi, Fatih, Istanbul", critical: true
+      },
+      {
+        id: "d7-9", time: "16:50 – 17:45", title: "Kapalıçarşı / Beyazıt (55 dk · Pazar Kapalı!)",
+        desc: "Cumartesi tek şans (19:00 kapanış). 4.000 dükkanlı tarihi kapalı çarşı.",
+        meaning: "1461’de Fatih Sultan Mehmet tarafından kurulan dünyanın en eski ve büyük kapalı çarşılarından.",
+        todo: "Kalpakçılar Caddesi ve renkli lamba/baharat/lokum koridorlarını gezin; Pazar kapalı olduğu için tek fırsat.",
+        route: "T1 Tramvay (Bağcılar yönü · 2 durak · 6 dk)", mode: "transit", mapQuery: "Grand Bazaar, Beyazit, Fatih, Istanbul", critical: true
+      },
+      {
+        id: "d7-10", time: "18:20 – 19:00", title: "Ortaköy Camii Gece Fotoğrafı",
+        desc: "Işıklı 15 Temmuz Köprüsü altında altın aydınlatmalı Ortaköy Camii.",
+        meaning: "1854 yapımı Barok tarzı Boğaz’ın en ikonik camisi; akşam LED köprü ışıklarıyla kartpostal görüntüsü verir.",
+        todo: "Telefonu Gece Modu’na alın, yüzleri meydan ışıklarına hafif çevirin; 19:00’da Büyük Taksiyle yemeğe geçin.",
+        route: "T1 Kabataş yönü (20 dk) + 1 Büyük Taksi (10 dk)", mode: "transit", mapQuery: "Buyuk Mecidiye Camii, Ortakoy, Besiktas, Istanbul"
+      },
+      {
+        id: "d7-11", time: "19:30 – 20:50", title: "Akşam Yemeği: Hacı Abdullah Lokantası (1888)",
+        desc: "Ortaköy’den doğrudan yemeğe (otele gir-çık yok). 1888 Osmanlı saray mutfağı.",
+        meaning: "II. Abdülhamid fermanıyla 1888’de açılmış, alkolsüz ve geleneksel Osmanlı tencere mutfağının efsanesi.",
+        todo: "Girişteki cam vitrinden ve menüden yemekleri görerek seçebilirsiniz — Taylandlı misafirler için çok kolay.",
+        eat: "Hünkar Beğendi, Kuzu İncik / Dana Rosto, İç Pilav, Zeytinyağlı Enginar/Sarma, Karışık Osmanlı Kompostosu ve Ayva/Kabak Tatlısı.",
+        route: "1 Büyük Taksi (8+1) · ~18 dk", mode: "driving", mapQuery: "Haci Abdullah Lokantasi, Atif Yilmaz Caddesi, Beyoglu, Istanbul",
+        phone: "02122938561", phoneLabel: "Hacı Abdullah"
+      },
+      {
+        id: "d7-12", time: "21:00", title: "Elite World İstanbul Taksim Check-In",
+        desc: "8 dk düz yürüyüşle otele kesin dönüş ve dinlenme.",
+        meaning: "Yarın 08:00 kahvaltı + 09:00 Topkapı açılışı için dinlenme.",
+        todo: "Yarın müzeler için pasaport/kimlik + cami/galeri için ince eşarp ve çorap hazırla.",
+        route: "Yürüme · 8 dk", mode: "walking", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
+      }
+    ]
+  },
+  {
+    id: "d8", shortDate: "3 Oca", city: "İstanbul 2",
+    title: "Gün 8 · Topkapı, Ayasofya, Seven Hills & Kadıköy",
+    subtitle: "13:20 Sultanahmet Köftecisi · 14:20 Seven Hills Kahve · 20:00 Ali Ocakbaşı",
+    steps: [
+      {
+        id: "d8-1", time: "08:00 – 11:30", title: "Otel Kahvaltı → Topkapı Sarayı & Harem (~2,5 sa)",
+        desc: "08:35 F1 + T1 ile tam 09:00 açılışta sıra beklemeden giriş.",
+        meaning: "400 yıl boyunca Osmanlı padişahlarının yaşadığı ve imparatorluğu yönettiği saray kompleksi.",
+        todo: "4 avluyu, Harem dairesini, Kaşıkçı Elması’nı (Hazine) ve 4. avludan Boğaz/Haliç terasını görün.",
+        route: "F1 Kabataş (2.5 dk) + T1 Bağcılar (7 durak, 18 dk)", mode: "transit", mapQuery: "Topkapi Palace Museum, Fatih, Istanbul"
+      },
+      {
+        id: "d8-2", time: "11:35 – 12:20", title: "Ayasofya-i Kebir Camii — Üst Galeri İçi (45 dk)",
+        desc: "Pazar 09:00–19:30 kesintisiz açık; yabancı ziyaretçi girişinden üst galeri.",
+        meaning: "537 yılında İmparator Justinianus tarafından yaptırılan 1.500 yıllık mimari şaheser (katedral → cami).",
+        todo: "Üst galeriden devasa kubbeyi, altın Bizans mozaiklerini (Deesis) ve aşağıdaki ibadet mekanını görün.",
+        route: "Yürüme · 4 dk düz", mode: "walking", mapQuery: "Hagia Sophia Grand Mosque, Sultanahmet, Fatih, Istanbul"
+      },
+      {
+        id: "d8-3", time: "12:20 – 12:30", title: "Sultanahmet Camii (Dış Meydan Fotoğrafı · 10 dk)",
+        desc: "6 minareli ikonik caminin meydandan dış çekimi (içeri girilmiyor).",
+        meaning: "1616 yapımı 6 minareli ve 20.000’den fazla mavi İznik çinili ‘Blue Mosque’.",
+        todo: "Ayasofya ile Sultanahmet arasındaki fıskiyeli parktan iki camiyi aynı anda kadrajlayın.",
+        route: "Yürüme · 2 dk düz", mode: "walking", mapQuery: "Blue Mosque, Sultanahmet, Fatih, Istanbul"
+      },
+      {
+        id: "d8-4", time: "12:35 – 13:15", title: "Yerebatan Sarnıcı (40 dk)",
+        desc: "336 mermer sütunlu ışıklı yeraltı su sarayı.",
+        meaning: "532 yılında Büyük Saray’a su sağlamak için yapılan dev Bizans yeraltı sarnıcı.",
+        todo: "En dipteki ters ve yan duran Medusa başlarını ve Ağlayan Sütun’u mutlaka bulun.",
+        route: "Yürüme · 3 dk düz", mode: "walking", mapQuery: "Basilica Cistern, Yerebatan Caddesi, Fatih, Istanbul"
+      },
+      {
+        id: "d8-5", time: "13:20 – 14:10", title: "Öğle Yemeği: Tarihi Sultanahmet Köftecisi (1920)",
+        desc: "Yerebatan’dan 2 dk düz yürüyüş — 1920’den beri aynı reçete.",
+        meaning: "İstanbul’un en köklü esnaf/köfte klasiği; hızlı, temiz, kuzu kokusuz ve yokuşsuz.",
+        todo: "Rezervasyonsuz; masa çok hızlı döner, 45 dk’da bitirip Seven Hills’e geçersiniz.",
+        eat: "Izgara Sultanahmet Köfte, tahinli/sirkeli Piyaz, mercimek çorbası, ayran ve sıcak İrmik Helvası.",
+        route: "Yürüme · 2 dk düz", mode: "walking", mapQuery: "Tarihi Sultanahmet Koftecisi Selim Usta, Divanyolu, Fatih, Istanbul"
+      },
+      {
+        id: "d8-6", time: "14:20 – 15:20", title: "Seven Hills Rooftop — SADECE KAHVE & Martı Terası",
+        desc: "Yemek yok, sadece kahve/çay + Ayasofya ve Sultanahmet’e karşı martılı teras fotoğrafı.",
+        meaning: "Ayasofya ve Sultanahmet’i aynı karede tam göz hizasından gören en meşhur teras.",
+        todo: "Garsonların verdiği balık/ekmekle havada uçan martılarla video/fotoğraf çekin (WA teyidini göster).",
+        eat: "Sadece Türk kahvesi, demli çay veya sıcak içecek (yemek söylenmeyecek).",
+        route: "Yürüme · 5 dk düz", mode: "walking", mapQuery: "Seven Hills Restaurant, Tevkifhane Sokak, Sultanahmet, Istanbul",
+        whatsapp: "905345223793", phone: "02125169499", phoneLabel: "Seven Hills"
+      },
+      {
+        id: "d8-7", time: "15:25 – 16:20", title: "16:00 Eminönü → Kadıköy Vapuru",
+        desc: "T1 ile 2 durak Eminönü → 16:00 vapuruyla Avrupa’dan Asya kıtasına geçiş (20 dk).",
+        meaning: "İstanbul’un en güzel ve ucuz deneyimi: Kız Kulesi yanından geçip Asya kıtasına ayak basmak.",
+        todo: "Dış güverteye oturup martılara simit atın, Kız Kulesi ve Haydarpaşa Garı’nı çekin.",
+        route: "T1 Kabataş yönü (2 durak, 5 dk) → 16:00 Vapur", mode: "transit", mapQuery: "Eminonu Kadikoy Vapur Iskelesi, Fatih, Istanbul"
+      },
+      {
+        id: "d8-8", time: "16:25 – 18:45", title: "Kadıköy Çarşı → Story Coffee (Moda) & Bahariye",
+        desc: "Asya yakası lokal sokaklar, nitelikli kahve ve ışıklı Bahariye yürüyüşü.",
+        meaning: "Turistik Sultanahmet’ten tamamen farklı; genç, canlı ve gerçek İstanbulluların yaşadığı mahalle.",
+        todo: "Balıkçılar Çarşısı’ndan yürüyüp Moda’da kahve molası verin, akşam ışıklı Bahariye’de T3 tramvayını görün.",
+        eat: "Story Coffee’de üçüncü nesil kahve veya Fazıl Bey’de sakızlı/klasik Türk kahvesi + lokum.",
+        route: "Yürüme · ~10 dk", mode: "walking", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
+      },
+      {
+        id: "d8-9", time: "19:00", title: "19:00 Kadıköy → Karaköy Dönüş Vapuru (KRİTİK!)",
+        desc: "Hedef 19:00 seferi (20 dk). SON vapurlar: 20:20 Kabataş / ~20:30 Karaköy.",
+        meaning: "Vapur kaçarsa tünel/taksi pahalı ve trafikli olur; 19:00 vapuru 20:00 yemeğine tam oturtur.",
+        todo: "18:45’te Kadıköy Karaköy/Eminönü iskelesinde turnikeden geçin.",
+        route: "Yürüme · İskele 8 dk yokuş aşağı", mode: "walking", mapQuery: "Sehir Hatlari Kadikoy Karakoy Eminonu Iskelesi, Kadikoy, Istanbul", critical: true
+      },
+      {
+        id: "d8-10", time: "20:00 – 22:00", title: "Veda Yemeği: Ali Ocakbaşı Karaköy (Michelin)",
+        desc: "Karaköy İskelesi’nden 3 dk yürüyüş (Grifin Han Kat 4) — Boğaz & Yarımada manzaralı veda.",
+        meaning: "Michelin Bib Gourmand ödüllü, üst kat cam kenarından ışıklandırılmış Tarihi Yarımada’ya bakan modern ocakbaşı.",
+        todo: "Boğaz manzaralı cam kenarı masada Türkiye gezisinin son akşamını kutlayın.",
+        eat: "Şaşlık, Küşleme / Çöp Şiş, Adana Kebap, Tavuk Şiş, Fıstıklı Kebap, Humus, Gavurdağı Salatası, Babagannuş ve Sıcak Künefe/Katmer.",
+        route: "Yürüme · 3 dk düz", mode: "walking", mapQuery: "Ali Ocakbasi Karakoy, Grifin Han, Beyoglu, Istanbul",
+        phone: "02122931011", phoneLabel: "Ali Ocakbaşı"
+      },
+      {
+        id: "d8-11", time: "22:00", title: "Elite World Taksim’e Dönüş",
+        desc: "T1 (Kabataş yönü, 3 durak) + F1 Taksim (~15 dk) veya 1 Büyük Taksi (~10 dk).",
+        meaning: "Son gece — yarın öğlen Bangkok dönüşü var.",
+        todo: "Gece valizleri büyük ölçüde toplayın ki sabah rahat kahvaltı yapın.",
+        route: "T1 Kabataş + F1 Taksim (~15 dk) / 1 Büyük Taksi", mode: "transit", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
+      }
+    ]
+  },
+  {
+    id: "d9", shortDate: "4 Oca", city: "Dönüş",
+    title: "Gün 9 · Son Sabah & Bangkok Dönüşü",
+    subtitle: "Check-Out 11:30–12:00 · 12:15 Van → 16:30 IST–BKK (5 Oca 05:20)",
+    steps: [
+      {
+        id: "d9-1", time: "09:00 – 12:00", title: "Elite World Kahvaltı, Valiz & Check-Out",
+        desc: "Son kahvaltı, tüm valizlerin tartı/kilit kontrolü ve 11:30–12:00 çıkış.",
+        meaning: "Rahat ve stressiz veda sabahı.",
+        todo: "Pasaport, biniş kartı, vergi iadesi (varsa) ve hediyelikleri kontrol et.",
+        route: "Elite World İstanbul Taksim", mode: "walking", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
+      },
+      {
+        id: "d9-2", time: "12:15 – 16:30", title: "12:15 Özel Van → IST & 16:30 IST → BKK Uçuşu",
+        desc: "12:15–12:30 Taksim’den çıkış. 16:30 Bangkok uçuşu (5 Ocak Salı 05:20 BKK varış).",
+        meaning: "Dış hatlar pasaport ve kapı yürüyüşü için 3 saat önce IST’de olmak şart.",
+        todo: "İyi yolculuklar!",
+        route: "Özel Van · ~50 dk", mode: "driving", mapQuery: "Istanbul Airport (IST), International Departures, Arnavutkoy", critical: true
+      }
+    ]
+  }
+];
+
+const CRITICAL_CUTOFFS = [
+  { dt: "27 Ara · 14:30", txt: "IST → NAV Uçuşu (Silivri’den 11:15 çık · 16:00 AVIS teslim)" },
+  { dt: "29 Ara · 15:00", txt: "AVIS NAV İade (14:00 Ortahisar çık · TK2007 16:45, check-in 16:00 kapanır)" },
+  { dt: "31 Ara · 14:00", txt: "Uludağ Erken Teleferik İnişi (08:00–08:15 çıkış · 14:45 Bursa’dan çık)" },
+  { dt: "2 Oca · 09:00", txt: "Silivri → Taksim Kesin Çıkış (14:40 Boğaz turuna yetişmek için)" },
+  { dt: "2 Oca · 14:40", txt: "2 Saat Boğaz Turu (Günde 1 sefer · 14:15–14:20 Eminönü gişede ol)" },
+  { dt: "2 Oca · 19:00", txt: "Kapalıçarşı Kapanış (Pazar kapalı, Cumartesi 16:50–17:45 tek şans)" },
+  { dt: "3 Oca · 14:20", txt: "Seven Hills Rooftop Sadece Kahve (WA yazılı teyit şart)" },
+  { dt: "3 Oca · 19:00", txt: "Kadıköy → Karaköy Dönüş Vapuru (SON: 20:20 Kabataş / ~20:30 Karaköy)" },
+  { dt: "4 Oca · 12:15", txt: "Taksim → IST Transfer (16:30 Bangkok uçağı · 5 Oca 05:20 BKK)" }
+];
+
+const CONTACTS = [
+  { name: "AVIS Nevşehir (NAV)", sub: "Kış lastiği & 29 Ara 15:00 iade", tel: "03842162230" },
+  { name: "Saklı Konak (27 Ara 18:30)", sub: "Uçhisar · ✓ ONAYLI", tel: "05305681498" },
+  { name: "Klasik Araç Göreme (28 Ara 06:30)", sub: "Cappadocia Exclusive Travel (TÜRSAB 9251)", tel: "05549281915" },
+  { name: "Kaira Rooftop (28 Ara 16:45)", sub: "Göreme · Isıtmalı cam teras ön masa", tel: "05323802850" },
+  { name: "Narin Restaurant (29 Ara 12:00)", sub: "Ortahisar · Sıcak kapalı salon", tel: "05405455050" },
+  { name: "Silivri Park Hotel", sub: "29 Ara & 31 Ara – 1 Oca", tel: "02127272800" },
+  { name: "Almira Hotel Bursa (30 Ara)", sub: "Check-in 15:00 · Termal Spa 08:00–22:00", tel: "02242502020" },
+  { name: "Bursa Teleferik (31 Ara)", sub: "09:00 açılış · Rüzgar teyidi", tel: "4446345" },
+  { name: "Villa Restaurant (1 Oca Sabah)", sub: "Silivri · Deniz manzaralı cam kenarı sigarasız", tel: "05326509696" },
+  { name: "Garden Et Lokantası (1 Oca Akşam)", sub: "Silivri · Aile kutlama yemeği", tel: "02127236840" },
+  { name: "Fıccın Asmalımescit (2 Oca 11:45)", sub: "Kallavi Sokak · Sıcak iç salon", tel: "02122933786" },
+  { name: "Hacı Abdullah (2 Oca 19:30)", sub: "Taksim / İstiklal · 1888 Osmanlı Mutfağı", tel: "02122938561" },
+  { name: "Seven Hills Rooftop (3 Oca 14:20)", sub: "Sadece kahve & martı terası (WhatsApp)", wa: "905345223793", tel: "02125169499" },
+  { name: "Ali Ocakbaşı Karaköy (3 Oca 20:00)", sub: "Grifin Han Kat 4 · Üst kat Boğaz manzaralı", tel: "02122931011" }
+];
+
+const STORAGE_KEY = "turkey_trip_done_v1";
+const DAY_KEY = "turkey_trip_active_day_v1";
+
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let openMap = {};
+let activeDayId = localStorage.getItem(DAY_KEY) || "d1";
+let criticalView = false;
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  localStorage.setItem(DAY_KEY, activeDayId);
+}
+
+function mapsUrl(query, mode) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}&travelmode=${mode}`;
+}
+
+function modeMeta(mode) {
+  if (mode === "walking") return { label: "Yürüme", icon: "🚶", btnText: "Yürüme ile Aç", chipClass: "chip-walk", btnBig: "btn-map-walk", btnSm: "btn-sm-walk" };
+  if (mode === "transit") return { label: "Toplu Taşıma", icon: "🚋", btnText: "Toplu Taşıma Aç", chipClass: "chip-transit", btnBig: "btn-map-transit", btnSm: "btn-sm-transit" };
+  return { label: "Araçla", icon: "🚗", btnText: "Araçla Aç", chipClass: "chip-drive", btnBig: "btn-map-drive", btnSm: "btn-sm-drive" };
+}
+
+function getDayStats(day) {
+  const total = day.steps.length;
+  const done = day.steps.filter(s => doneMap[s.id]).length;
+  return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+function renderTabs() {
+  const wrap = document.getElementById("dayTabs");
+  wrap.innerHTML = DAYS.map(d => {
+    const st = getDayStats(d);
+    const isAct = !criticalView && d.id === activeDayId;
+    const isDone = st.done === st.total && st.total > 0;
+    return `
+      <button class="day-tab ${isAct ? "active" : ""} ${isDone ? "completed" : ""}" onclick="selectDay('${d.id}')">
+        <span class="dt-date">${isDone ? "✓ " : ""}${d.shortDate}</span>
+        <span class="dt-city">${d.city}</span>
+      </button>
+    `;
+  }).join("");
+  document.getElementById("btnCritTab").classList.toggle("active", criticalView);
+  const activeBtn = wrap.querySelector(".day-tab.active");
+  if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+
+function renderCriticalView() {
+  const main = document.getElementById("appMain");
+  main.innerHTML = `
+    <div class="crit-panel-card">
+      <h3>⚠ Kaçırılmaması Gereken Sabit Saatler</h3>
+      ${CRITICAL_CUTOFFS.map(c => `<div class="crit-row"><b class="dt">${c.dt}</b>${c.txt}</div>`).join("")}
+    </div>
+    <div class="crit-panel-card">
+      <h3>🚕 5 Kişilik İstanbul Taksi &amp; Hat Özeti</h3>
+      <div class="crit-row"><b>Büyük Taksi (8+1):</b> Normal sarı taksi max 4 kişi alır. <b>BiTaksi</b> veya <b>Uber</b>’den <b>"Büyük Taksi"</b> (Vito) çağır.</div>
+      <div class="crit-row"><b>3 Ana Hat:</b> <b>F1</b> (Taksim ↔ Kabataş 2,5 dk) · <b>T1</b> (Kabataş ↔ Karaköy ↔ Eminönü ↔ Sultanahmet ↔ Beyazıt) · <b>Şehir Hatları Vapur</b>.</div>
+      <div class="crit-row"><b>Gece Yedek (Kadıköy → Taksim):</b> M4 → Marmaray (Yenikapı) → M2 Taksim (00:00’a kadar).</div>
+    </div>
+    <div class="crit-panel-card">
+      <h3>📞 Tek Tıkla Arama &amp; Rezervasyon Listesi</h3>
+      ${CONTACTS.map(c => `
+        <div class="contact-row">
+          <div class="contact-info"><strong>${c.name}</strong><span>${c.sub}</span></div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            ${c.wa ? `<a class="btn-sm btn-sm-wa" href="https://wa.me/${c.wa}" target="_blank">WA</a>` : ""}
+            ${c.tel ? `<a class="btn-sm btn-sm-call" href="tel:${c.tel}">📞 Ara</a>` : ""}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  document.getElementById("bottomStatus").innerHTML = "<b>Kritik Saatler &amp; Telefonlar</b>";
+  const jBtn = document.getElementById("btnJumpNext");
+  jBtn.textContent = "Rotaya Dön";
+  jBtn.onclick = () => { criticalView = false; render(); };
+}
+
+function renderDayView() {
+  const dayIdx = DAYS.findIndex(d => d.id === activeDayId);
+  const day = DAYS[dayIdx] || DAYS[0];
+  const st = getDayStats(day);
+  const nextStep = day.steps.find(s => !doneMap[s.id]);
+  const main = document.getElementById("appMain");
+
+  let heroHtml = "";
+  if (nextStep) {
+    const m = modeMeta(nextStep.mode);
+    const altDriveBtn = nextStep.mode === "transit"
+      ? `<a class="btn-mini-dark" href="${mapsUrl(nextStep.mapQuery, "driving")}" target="_blank" rel="noopener">🚕 Taksi / Araçla Aç</a>` : "";
+    const callBtn = nextStep.phone ? `<a class="btn-mini-dark" href="tel:${nextStep.phone}">📞 ${nextStep.phoneLabel || "Ara"}</a>` : "";
+    const waBtn = nextStep.whatsapp ? `<a class="btn-mini-dark" href="https://wa.me/${nextStep.whatsapp}" target="_blank" rel="noopener">💬 WhatsApp</a>` : "";
+    const detailBtn = `<button class="btn-mini-dark" onclick="openAndScroll('${nextStep.id}')">📖 Anlamı &amp; Ne Yemeli</button>`;
+
+    heroHtml = `
+      <section class="next-card ${nextStep.critical ? "critical" : ""}">
+        <div class="next-eyebrow">
+          <span class="next-badge">${nextStep.critical ? "⚠ KRİTİK SAAT · SIRADAKİ" : "▶ ŞU AN SIRADAKİ ADIM"}</span>
+          <span class="next-time">${nextStep.time}</span>
+        </div>
+        <div class="next-title">${nextStep.title}</div>
+        <div class="next-note">${nextStep.desc}</div>
+        <div class="next-transit">${m.icon} ${nextStep.route}</div>
+        <div class="next-actions">
+          <a class="btn-big ${m.btnBig}" href="${mapsUrl(nextStep.mapQuery, nextStep.mode)}" target="_blank" rel="noopener">${m.icon} ${m.btnText}</a>
+          <button class="btn-big btn-done-next" onclick="markDoneAndNext('${nextStep.id}')">✓ Yaptım, Geç</button>
+        </div>
+        <div class="next-extra-row">${detailBtn}${altDriveBtn}${callBtn}${waBtn}</div>
+      </section>
+    `;
+  } else {
+    const hasNextDay = dayIdx < DAYS.length - 1;
+    const nextDay = hasNextDay ? DAYS[dayIdx + 1] : null;
+    heroHtml = `
+      <section class="all-done-card">
+        <h3>✓ ${day.shortDate} Tamamlandı</h3>
+        <p>Bugünün tüm adımları işaretlendi.</p>
+        ${hasNextDay ? `<button class="btn-next-day" onclick="selectDay('${nextDay.id}')">Yarınki Güne Geç (${nextDay.shortDate} · ${nextDay.city}) →</button>` : ""}
+      </section>
+    `;
+  }
+
+  const stepsHtml = day.steps.map((s, idx) => {
+    const isDone = !!doneMap[s.id];
+    const isNext = nextStep && nextStep.id === s.id;
+    const isOpen = !!openMap[s.id];
+    const m = modeMeta(s.mode);
+    return `
+      <article id="step-${s.id}" class="step-card ${isDone ? "is-done" : ""} ${isNext ? "is-next" : ""} ${s.critical ? "is-critical" : ""} ${isOpen ? "is-open" : ""}">
+        <button class="check-btn" aria-label="Tamamlandı işaretle" onclick="toggleStep('${s.id}')">✓</button>
+        <div class="step-body">
+          <div class="step-clickable" onclick="toggleOpen('${s.id}')">
+            <div class="step-meta">
+              <span class="step-time">${idx + 1}. ${s.time}</span>
+              <span class="mode-chip ${m.chipClass}">${m.icon} ${m.label}</span>
+              ${s.critical ? `<span class="mode-chip chip-crit">KRİTİK</span>` : ""}
+              ${isNext ? `<span class="mode-chip chip-next">SIRADA</span>` : ""}
+            </div>
+            <div class="step-title-row">
+              <div class="step-title">${s.title}</div>
+              <span class="chev">${isOpen ? "▲" : "▼"}</span>
+            </div>
+            <div class="step-desc">${s.desc}</div>
+          </div>
+
+          <div class="guide-drawer">
+            <div class="gd-item"><b>🏛️ Anlamı &amp; Önemi</b>${s.meaning}</div>
+            <div class="gd-item"><b>📸 Ne Yapacağız / İpucu</b>${s.todo}</div>
+            ${s.eat ? `<div class="gd-item gd-eat"><b>🍽️ Ne Yemeli / İmza Lezzetler</b>${s.eat}</div>` : ""}
+          </div>
+
+          <div class="step-route-hint">→ ${s.route}</div>
+          <div class="step-btns">
+            <a class="btn-sm ${m.btnSm}" href="${mapsUrl(s.mapQuery, s.mode)}" target="_blank" rel="noopener">${m.icon} Maps (${m.label})</a>
+            <button class="btn-sm btn-sm-info" onclick="toggleOpen('${s.id}')">${isOpen ? "Detayı Gizle" : "📖 Rehber / Menü"}</button>
+            ${s.mode === "transit" ? `<a class="btn-sm btn-sm-alt" href="${mapsUrl(s.mapQuery, "driving")}" target="_blank" rel="noopener">🚕 Araçla</a>` : ""}
+            ${s.phone ? `<a class="btn-sm btn-sm-call" href="tel:${s.phone}">📞 ${s.phoneLabel || "Ara"}</a>` : ""}
+            ${s.whatsapp ? `<a class="btn-sm btn-sm-wa" href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">💬 WA</a>` : ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  main.innerHTML = `
+    <section class="day-header-card">
+      <div class="dh-top">
+        <div><div class="dh-title">${day.title}</div><div class="dh-sub">${day.subtitle}</div></div>
+        <span class="dh-count">${st.done} / ${st.total}</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${st.pct}%"></div></div>
+    </section>
+    ${heroHtml}
+    <div class="sec-label">
+      <span>Sıralı Adımlar (Detay İçin Üstüne Dokun)</span>
+      ${st.done > 0 ? `<button class="reset-link" onclick="resetDay('${day.id}')">Günü Sıfırla</button>` : ""}
+    </div>
+    <section class="steps-list">${stepsHtml}</section>
+  `;
+
+  const allTotal = DAYS.reduce((a, d) => a + d.steps.length, 0);
+  const allDone = DAYS.reduce((a, d) => a + d.steps.filter(s => doneMap[s.id]).length, 0);
+  document.getElementById("bottomStatus").innerHTML = `Bugün: <b>${st.done}/${st.total}</b> · Toplam: <b>${allDone}/${allTotal}</b>`;
+
+  const jBtn = document.getElementById("btnJumpNext");
+  if (nextStep) { jBtn.textContent = "Sıradakine Git ↓"; jBtn.onclick = scrollToNext; }
+  else if (dayIdx < DAYS.length - 1) { jBtn.textContent = "Sonraki Gün →"; jBtn.onclick = () => selectDay(DAYS[dayIdx + 1].id); }
+  else { jBtn.textContent = "Yukarı Çık ↑"; jBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" }); }
+}
+
+function render() { renderTabs(); if (criticalView) renderCriticalView(); else renderDayView(); }
+function selectDay(id) { criticalView = false; activeDayId = id; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function toggleCriticalView() { criticalView = !criticalView; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function vibrateOk() { if (navigator.vibrate) navigator.vibrate(22); }
+function toggleStep(id) { doneMap[id] = !doneMap[id]; if (!doneMap[id]) delete doneMap[id]; vibrateOk(); saveState(); render(); }
+function toggleOpen(id) { openMap[id] = !openMap[id]; render(); }
+function openAndScroll(id) {
+  openMap[id] = true;
+  render();
+  const el = document.getElementById("step-" + id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function markDoneAndNext(id) { doneMap[id] = true; vibrateOk(); saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function scrollToNext() {
+  const day = DAYS.find(d => d.id === activeDayId);
+  if (!day) return;
+  const nextStep = day.steps.find(s => !doneMap[s.id]);
+  if (!nextStep) return;
+  const el = document.getElementById("step-" + nextStep.id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function resetDay(dayId) {
+  if (!confirm("Bu gündeki tüm tikler sıfırlansın mı?")) return;
+  const day = DAYS.find(d => d.id === dayId);
+  if (!day) return;
+  day.steps.forEach(s => delete doneMap[s.id]);
+  saveState(); render();
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
+render();
+</script>
+</body>
+</html>

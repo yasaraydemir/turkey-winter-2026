@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Turkey Trip">
+<link rel="manifest" href="manifest-th.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>คู่มือเที่ยวตุรกี 2026–2027 · Turkey Winter Guide</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --navy: #14213d;
+    --gold: #b98229;
+    --gold-bg: #fffbeb;
+    --text: #161d29;
+    --muted: #5d6778;
+    --border: #e6dfd2;
+    --walk: #059669;
+    --walk-bg: #ecfdf5;
+    --drive: #2563eb;
+    --drive-bg: #eff6ff;
+    --transit: #7c3aed;
+    --transit-bg: #f5f3ff;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    font-family: "Noto Sans Thai", "Sarabun", "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100%;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    line-height: 1.5;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(135deg, #14213d 0%, #1d2f52 100%);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 0;
+    box-shadow: 0 4px 18px rgba(20, 33, 61, 0.24);
+  }
+
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.25; }
+  .brand p { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+
+  .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .pill-btn {
+    background: rgba(255,255,255,0.13); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    text-decoration: none; white-space: nowrap;
+  }
+  .pill-btn.active { background: #d97706; border-color: #d97706; }
+
+  .tabs-wrap {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 11px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .day-tab {
+    flex: 0 0 auto; background: rgba(255,255,255,0.1); color: #dbe3ef;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+    padding: 7px 10px; text-align: center; cursor: pointer; min-width: 68px;
+  }
+  .day-tab .dt-date { display: block; font-size: 12px; font-weight: 800; }
+  .day-tab .dt-city { display: block; font-size: 10px; color: #cbd5e1; margin-top: 1px; white-space: nowrap; }
+  .day-tab.active { background: #fff; color: var(--navy); border-color: #fff; }
+  .day-tab.active .dt-city { color: var(--gold); font-weight: 700; }
+  .day-tab.completed:not(.active) { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.55); color: #a7f3d0; }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 13px 13px calc(env(safe-area-inset-bottom, 0px) + 86px); }
+
+  .day-header-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 13px 15px; margin-bottom: 12px;
+  }
+  .dh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .dh-title { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .dh-sub { font-size: 12.2px; color: var(--muted); margin-top: 3px; }
+  .dh-count { background: #f4efe6; color: var(--navy); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .progress-track { height: 7px; background: #ece5d8; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #b98229, #d97706); border-radius: 999px; transition: width 0.25s ease; }
+
+  .next-card {
+    background: linear-gradient(145deg, #14213d 0%, #243b6b 100%);
+    color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 15px;
+    box-shadow: 0 10px 24px rgba(20,33,61,0.2);
+  }
+  .next-card.critical { background: linear-gradient(145deg, #7f1d1d 0%, #991b1b 100%); }
+  .next-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .next-badge { font-size: 11px; font-weight: 800; background: rgba(251,191,36,0.22); color: #fde68a; padding: 4px 10px; border-radius: 999px; }
+  .next-card.critical .next-badge { background: rgba(255,255,255,0.22); color: #fff; }
+  .next-time { font-size: 13px; font-weight: 800; }
+  .next-title { font-size: 18px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+  .next-note { font-size: 13px; color: #dbeafe; margin-bottom: 10px; line-height: 1.5; }
+  .next-card.critical .next-note { color: #fee2e2; }
+  .next-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .btn-big {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; border-radius: 12px; font-size: 13px; font-weight: 800;
+    text-decoration: none; border: none; cursor: pointer; padding: 9px 10px; text-align: center;
+  }
+  .btn-read { background: #f59e0b; color: #14213d; }
+  .btn-done { background: #fff; color: var(--navy); }
+  .btn-map-sm-dark {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 9px;
+    font-size: 12px; font-weight: 700; color: #f8fafc;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 9px; padding: 6px 11px; text-decoration: none;
+  }
+
+  .all-done-card {
+    background: linear-gradient(135deg, #065f46, #047857);
+    color: #fff; border-radius: 18px; padding: 18px 15px; margin-bottom: 15px; text-align: center;
+  }
+  .all-done-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+  .all-done-card p { font-size: 13px; color: #d1fae5; margin-bottom: 12px; }
+  .btn-next-day { background: #fff; color: #065f46; border: none; border-radius: 11px; padding: 11px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+  .sec-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 800; color: var(--muted); margin: 4px 2px 10px;
+  }
+  .hint-pill { font-size: 11px; font-weight: 700; color: var(--gold); background: var(--gold-bg); border: 1px solid #fde68a; padding: 2px 8px; border-radius: 999px; }
+
+  .steps-list { display: flex; flex-direction: column; gap: 11px; }
+
+  .step-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 13px 13px 13px 11px;
+    display: flex; gap: 10px; align-items: flex-start;
+    box-shadow: 0 2px 6px rgba(20,33,61,0.03);
+  }
+  .step-card.is-next { border-color: var(--gold); box-shadow: 0 5px 16px rgba(185,130,41,0.14); }
+  .step-card.is-critical:not(.is-done) { border-color: var(--red-border); background: #fffafa; }
+  .step-card.is-done { background: #faf8f5; opacity: 0.64; }
+
+  .check-btn {
+    flex: 0 0 36px; height: 36px; border-radius: 10px; border: 2px solid #d6cdbc;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; margin-top: 2px; font-size: 17px; font-weight: 900; color: transparent;
+  }
+  .step-card.is-next .check-btn { border-color: var(--gold); }
+  .step-card.is-done .check-btn { background: #059669; border-color: #059669; color: #fff; }
+
+  .step-body { flex: 1; min-width: 0; }
+  .step-tap { cursor: pointer; }
+
+  .step-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+  .step-time { font-size: 12.5px; font-weight: 800; color: var(--gold); }
+  .step-card.is-critical:not(.is-done) .step-time { color: var(--red); }
+
+  .tag { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .tag-sight { background: #ecfdf5; color: #047857; }
+  .tag-food { background: #fff7ed; color: #c2410c; }
+  .tag-coffee { background: #f5f3ff; color: #6d28d9; }
+  .tag-imp { background: var(--red); color: #fff; }
+  .tag-next { background: var(--navy); color: #fff; }
+
+  .step-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .step-title { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.32; margin-bottom: 3px; }
+  .step-card.is-done .step-title { text-decoration: line-through; color: var(--muted); }
+  .chev { font-size: 12px; color: #94a3b8; font-weight: 800; flex-shrink: 0; padding-top: 3px; }
+  .step-short { font-size: 12.8px; color: #475569; line-height: 1.48; }
+
+  /* Rich Thai Guide Drawer */
+  .guide-box {
+    display: none;
+    margin-top: 10px;
+    background: #fcfaf6;
+    border: 1px solid #eadfcd;
+    border-radius: 13px;
+    padding: 11px 12px;
+  }
+  .step-card.is-open .guide-box { display: block; }
+
+  .gb-row { font-size: 13px; color: #263142; line-height: 1.55; margin-bottom: 9px; }
+  .gb-row:last-child { margin-bottom: 0; }
+  .gb-row b { display: block; font-size: 12px; color: var(--navy); margin-bottom: 2px; }
+
+  .gb-eat {
+    background: #fff8eb;
+    border: 1px solid #f6d58e;
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-top: 8px;
+  }
+  .gb-eat b { color: #9a3412; }
+
+  .gb-footer {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding-top: 8px;
+    border-top: 1px dashed #e5dac7; align-items: center; justify-content: space-between;
+  }
+  .gb-transit { font-size: 11.8px; font-weight: 700; color: #475569; }
+
+  .btn-map {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+    border-radius: 9px; font-size: 12px; font-weight: 800; text-decoration: none; color: #fff;
+  }
+  .bm-walk { background: var(--walk); }
+  .bm-drive { background: var(--drive); }
+  .bm-transit { background: var(--transit); }
+
+  .tap-hint-bar {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 7px;
+    font-size: 11.5px; font-weight: 700; color: var(--navy);
+    background: #f3efe6; padding: 4px 10px; border-radius: 8px; cursor: pointer; border: none;
+  }
+
+  /* Info Tab */
+  .info-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
+  }
+  .info-card h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+  .info-item { font-size: 13px; color: #334155; padding: 6px 0; border-bottom: 1px dashed #ece5d8; line-height: 1.5; }
+  .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-item b { color: var(--navy); }
+
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    padding: 9px 14px calc(env(safe-area-inset-bottom, 0px) + 9px);
+    display: flex; justify-content: center;
+  }
+  .bottom-inner { width: 100%; max-width: 640px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .bottom-status { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .bottom-status b { color: var(--navy); }
+  .btn-jump { background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <h1>คู่มือเที่ยวตุรกี 2026–2027</h1>
+      <p>แตะแต่ละจุดเพื่ออ่านประวัติ · มุมถ่ายรูป · เมนูแนะนำ</p>
+    </div>
+    <div class="top-actions">
+      <button id="btnInfoTab" class="pill-btn" onclick="toggleInfoView()">✈ เที่ยวบิน &amp; ที่พัก</button>
+    </div>
+  </div>
+  <nav id="dayTabs" class="tabs-wrap"></nav>
+</header>
+
+<main class="container" id="appMain"></main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="bottom-status" id="bottomStatus">กำลังโหลด...</div>
+    <button class="btn-jump" id="btnJumpNext" onclick="scrollToNext()">ไปจุดถัดไป ↓</button>
+  </div>
+</div>
+
+<script>
+const DAYS = [
+  {
+    id: "d1", shortDate: "27 ธ.ค.", city: "คัปปาโดเกีย",
+    title: "วันที่ 1 · ถึงตุรกี & บินสู่คัปปาโดเกีย",
+    subtitle: "IST → ซิลิฟริ (ฝากกระเป๋าใหญ่) → บิน NAV → ปราสาทอุชฮิซาร์ & มื้อค่ำ · พัก Henna Hotel",
+    steps: [
+      {
+        id: "t1-1", time: "05:15", tag: "เดินทาง", tagType: "sight",
+        title: "ถึงสนามบินอิสตันบูล (IST) → แวะบ้านที่ซิลิฟริ",
+        short: "ลงเครื่อง TK053 แวะฝากกระเป๋าใบใหญ่ เปลี่ยนเสื้อหนาว และทานอาหารเช้าแบบโฮมเมด",
+        meaning: "เราฝากกระเป๋าเดินทางใบใหญ่ไว้ที่ซิลิฟริก่อน เพื่อให้เดินทางเที่ยวคัปปาโดเกียและบูร์ซาแบบคล่องตัวด้วยกระเป๋าถือขึ้นเครื่อง (Cabin Bag)",
+        todo: "หยิบเสื้อโค้ทกันหนาว ถุงมือ หมวกไหมพรม และถุงเท้าหนาใส่กระเป๋าใบเล็กไปด้วย เพราะคืนนี้ที่คัปปาโดเกียอุณหภูมิใกล้ 0°C",
+        route: "รถยนต์ส่วนตัว ~60 นาที", mode: "driving", mapQuery: "Silivri, Istanbul, Turkey"
+      },
+      {
+        id: "t1-2", time: "14:30 – 15:50", tag: "เที่ยวบิน", tagType: "imp", critical: true,
+        title: "บินจากอิสตันบูล (IST) → เนฟเชฮีร์ (NAV) · คัปปาโดเกีย",
+        short: "ออกจากซิลิฟริ ~11:15 บิน 14:30 ถึง NAV 15:50 รับรถเช่าแล้วเข้าเช็กอิน Henna Hotel โกเรเม",
+        meaning: "คัปปาโดเกีย (Cappadocia) คือดินแดนหินภูเขาไฟโบราณกลางอานาโตเลีย ขึ้นชื่อเรื่องปล่องนางฟ้า (Fairy Chimneys) และโรงแรมถ้ำ",
+        todo: "เข้าเช็กอินที่ Henna Hotel พักผ่อน ล้างหน้า เตรียมเสื้อกันหนาวจัดเต็มก่อนออกไปถ่ายรูปยามค่ำ",
+        route: "สนามบิน NAV → Henna Hotel ~45 นาที", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+      },
+      {
+        id: "t1-3", time: "17:55 – 18:25", tag: "จุดถ่ายรูป", tagType: "sight",
+        title: "ปราสาทอุชฮิซาร์ยามค่ำคืน (Uçhisar Castle)",
+        short: "แวะถ่ายรูป 15–20 นาทีหน้าป้อมหินธรรมชาติที่ส่องไฟสีทองอร่ามยามค่ำ",
+        meaning: "ป้อมหินภูเขาไฟธรรมชาติที่สูงที่สุดในคัปปาโดเกีย ในอดีตใช้เป็นหอสังเกตการณ์และหลบภัยของชาวเมือง",
+        todo: "ไม่ต้องเดินขึ้นเขา ถ่ายรูปจากลานด้านหน้าในโหมดกลางคืน (Night Mode) จะได้ทั้งตัวปราสาทและแสงไฟหุบเขาสวยมาก",
+        route: "ขับรถ ~10 นาทีจากโรงแรม", mode: "driving", mapQuery: "Uchisar Castle, Uchisar, Nevsehir"
+      },
+      {
+        id: "t1-4", time: "18:30 – 20:15", tag: "มื้อค่ำ · มิชลิน", tagType: "food",
+        title: "มื้อค่ำ: Saklı Konak Restaurant (อุชฮิซาร์)",
+        short: "ร้านอาหารในคฤหาสน์หินเก่าแก่กว่าร้อยปี แนะนำโดย Michelin Guide",
+        meaning: "บ้านหินอานาโตเลียโบราณที่มีเพดานโค้งอบอุ่น ขึ้นชื่อเรื่องอาหารตุรกีสูตรต้นตำรับแท้ๆ ไม่ปรุงแบบทัวร์",
+        todo: "เดินจากจุดถ่ายรูปปราสาทเพียง 2 นาที นั่งพักผ่อนอุ่นๆ หลังเดินทางยาวทั้งวัน แล้วกลับโรงแรมพักผ่อนเร็วสำหรับทัวร์เช้าวันพรุ่งนี้",
+        eat: "Testi Kebab (สตูว์เนื้อ/ไก่ในหม้อดินเผา ทุบเสิร์ฟร้อนๆ ที่โต๊ะ), Mantı (เกี๊ยวตุรกีราดโยเกิร์ตกระเทียม), เมเซ่โฮมเมด และซุปถั่วเลนทิลร้อนๆ",
+        route: "เดิน 2 นาทีจากปราสาท", mode: "walking", mapQuery: "Sakli Konak Restaurant, Uchisar, Nevsehir"
+      }
+    ]
+  },
+  {
+    id: "d2", shortDate: "28 ธ.ค.", city: "คัปปาโดเกีย",
+    title: "วันที่ 2 · รถคลาสสิกชมบอลลูน · หุบเขา & Kaira Rooftop",
+    subtitle: "ทัวร์รถคลาสสิก 2 ชม. · พิพิธภัณฑ์กลางแจ้ง · ปาชาบัก · อะวานอส · Kaira Rooftop",
+    steps: [
+      {
+        id: "t2-1", time: "06:30 – 09:15", tag: "ไฮไลต์เช้า", tagType: "imp", critical: true,
+        title: "ทัวร์รถคลาสสิกเปิดประทุนชมบอลลูน (2 ชม.) & อาหารเช้า",
+        short: "รถคลาสสิกพร้อมคนขับมารับหน้า Henna Hotel 06:30 พาไปจุดชมบอลลูนสวยๆ 2 ชม. แล้วกลับมาทานอาหารเช้า 08:30",
+        meaning: "สัมผัสบรรยากาศบอลลูนนับร้อยลอยเต็มท้องฟ้ายามพระอาทิตย์ขึ้นคู่กับรถเปิดประทุนวินเทจตามหุบเขาดัง (Love Valley / Rose Valley / Sword Valley)",
+        todo: "เตรียมชุดสวย + เสื้อโค้ทหนาและถุงมือ (ลมเช้าหนาวมาก!) หากสภาพอากาศยกเลิกบอลลูน จะย้ายไปเช้าวันที่ 29 ธ.ค. และใช้แผนปกติแทน",
+        route: "รับ-ส่งหน้า Henna Hotel โกเรเม", mode: "walking", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+      },
+      {
+        id: "t2-2", time: "09:20 – 10:45", tag: "มรดกโลก UNESCO", tagType: "sight",
+        title: "พิพิธภัณฑ์กลางแจ้งโกเรเม (Göreme Open Air Museum)",
+        short: "โบสถ์และอารามแกะสลักเข้าไปในหินภูเขาไฟ พร้อมภาพจิตรกรรมฝาผนังยุคไบแซนไทน์",
+        meaning: "มรดกโลก UNESCO ที่เคยเป็นศูนย์กลางชุมชนนักบวชคริสต์ยุคแรกตั้งแต่ศตวรรษที่ 4–13 มีโบสถ์ถ้ำซ่อนอยู่ในโขดหินมากมาย",
+        todo: "ห้ามพลาด Dark Church (โบสถ์มืดที่สีภาพวาดสดชัดที่สุด), Apple Church และวิวจากจุดชมวิวมุมสูง ใช้เวลาเดินสบายๆ ~1 ชม. 20 นาที",
+        route: "ขับรถ ~5 นาทีจากโรงแรม", mode: "driving", mapQuery: "Goreme Open Air Museum, Goreme, Nevsehir"
+      },
+      {
+        id: "t2-3", time: "11:00 – 12:30", tag: "ปล่องนางฟ้า", tagType: "sight",
+        title: "หุบเขาปาชาบัก (Paşabağ) & หมู่บ้านโบราณชาฟูชิน (Çavuşin)",
+        short: "ชมปล่องนางฟ้าทรงเห็ดที่สูงและสมบูรณ์ที่สุด ต่อด้วยหมู่บ้านถ้ำเก่าแก่ชาฟูชิน",
+        meaning: "ปาชาบัก (Monks Valley) คือจุดที่มีหินทรงเห็ด 2–3 หัวเด่นที่สุดในคัปปาโดเกีย ส่วน Çavuşin เป็นหมู่บ้านหินโบราณริมผาที่สวยงามมาก",
+        todo: "เดินขึ้นทางเดินไม้ด้านบนที่ Paşabağ เพื่อถ่ายรูปมุมสูงคู่ปล่องนางฟ้า (45 นาที) แล้วแวะหมู่บ้าน Çavuşin (30 นาที)",
+        route: "ขับรถ ~12 นาที", mode: "driving", mapQuery: "Pasabag Monks Valley, Avanos, Nevsehir"
+      },
+      {
+        id: "t2-4", time: "12:45 – 14:45", tag: "มื้อกลางวัน & เซรามิก", tagType: "food",
+        title: "เมืองอะวานอส: มื้อเที่ยง Bizim Ev & ชมปั้นเครื่องปั้นดินเผา",
+        short: "ทานอาหารพื้นเมืองโฮมเมดและแวะเวิร์กชอปเครื่องปั้นดินเผาริมแม่น้ำแดง",
+        meaning: "เมือง Avanos มีชื่อเสียงด้านการปั้นหม้อดินสีแดงจากแม่น้ำ Kızılırmak สืบทอดมาตั้งแต่ยุคฮิตไทต์กว่า 4,000 ปี",
+        todo: "หลังมื้อกลางวัน แวะสตูดิโอเครื่องปั้นดินเผา 30 นาที ชมช่างปั้นหม้อด้วยแป้นหมุนเท้าแบบดั้งเดิม (ลองปั้นเองได้ด้วย!)",
+        eat: "Avanos Mantı (เกี๊ยวโฮมเมด), Testi Kebab (เลือกเนื้อวัวหรือไก่), ซุปพื้นเมือง และใบองุ่นยัดไส้ (Sarma)",
+        route: "ขับรถ ~8 นาที", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
+      },
+      {
+        id: "t2-5", time: "15:00 – 16:00", tag: "จุดถ่ายรูปแสงเย็น", tagType: "sight",
+        title: "หุบเขาเดฟเรนต์ (Devrent) & จุดชมวิว Love Valley",
+        short: "แวะถ่ายรูปหินรูปอูฐ (15 นาที) และวิวหุบเขาแห่งความรักช่วงแสงบ่ายทอง (20 นาที)",
+        meaning: "Devrent คือหุบเขาแห่งจินตนาการที่หินถูกกัดเซาะคล้ายรูปสัตว์โดยธรรมชาติ ส่วน Love Valley โดดเด่นด้วยเสาหินสูงตระหง่านกลางหุบเขา",
+        todo: "ถ่ายรูปแสง Golden Hour แล้วกลับเข้า Henna Hotel พักแต่งตัว 30 นาที (16:05–16:35) ก่อนออกไปดินเนอร์",
+        route: "ขับรถ ~10 นาที", mode: "driving", mapQuery: "Love Valley Viewpoint, Goreme, Nevsehir"
+      },
+      {
+        id: "t2-6", time: "16:45 – 20:30", tag: "รูฟท็อปดินเนอร์", tagType: "food",
+        title: "ชมพระอาทิตย์ตก & ดินเนอร์: Kaira Rooftop",
+        short: "รูฟท็อปวิวเมืองโกเรเมและปล่องนางฟ้าแบบพาโนรามา พร้อมดนตรีสดและโซนกระจกอุ่น",
+        meaning: "หนึ่งในรูฟท็อปที่วิวสวยและบรรยากาศดีที่สุดในโกเรเม ชมแสงไฟเมืองถ้ำเปิดทีละดวงหลังพระอาทิตย์ตก",
+        todo: "ไปถึง 16:45 เพื่อเก็บแสงพระอาทิตย์ตก นั่งอุ่นๆ ในโซนกระจกพร้อมฟังดนตรีสด",
+        eat: "สเต็กและเมนูย่างตุรกี/นานาชาติ, เมเซ่ทานแชร์กัน, ค็อกเทล ซิกเนเจอร์ หรือไวน์อุ่น/ชาร้อน",
+        route: "เดิน 4 นาทีจาก Henna Hotel", mode: "walking", mapQuery: "Kaira Rooftop Bar Restaurant, Goreme, Nevsehir"
+      }
+    ]
+  },
+  {
+    id: "d3", shortDate: "29 ธ.ค.", city: "คัปปาโดเกีย→ซิลิฟริ",
+    title: "วันที่ 3 · หุบเขากุหลาบ · ออร์ตาฮิซาร์ & บินกลับอิสตันบูล",
+    subtitle: "จุดชมวิวโกเรเม · หุบเขานกพิราบ · หุบเขากุหลาบ · Narin Restaurant · บิน 16:45",
+    steps: [
+      {
+        id: "t3-1", time: "08:00 – 09:40", tag: "วิว 360°", tagType: "sight",
+        title: "อาหารเช้า (08:00) → จุดชมวิว Aydın Kırağı (ยอดเขาโกเรเม)",
+        short: "เช็กเอาต์จาก Henna Hotel แล้วขึ้นยอดเขา Aydın Kırağı ชมวิวเมืองโกเรเมแบบ 360°",
+        meaning: "เนินเขาจุดชมวิวที่มองเห็นเมืองโกเรเม ปล่องนางฟ้า และปราสาทอุชฮิซาร์ได้ครบในเฟรมเดียว (เช้า 06:30 เป็นรอบสำรองรถคลาสสิกเฉพาะกรณีเมื่อวานยกเลิก)",
+        todo: "ถ่ายรูปวิวพาโนรามาเมืองถ้ำยามเช้าและแวะถ่ายรูปตามซอยร้านพรมสีสันสดใสในตัวเมืองโกเรเม",
+        route: "ขับรถ ~3 นาทีจากโรงแรม", mode: "driving", mapQuery: "Aydin Kiragi Sunset Point, Goreme, Nevsehir"
+      },
+      {
+        id: "t3-2", time: "09:50 – 10:15", tag: "จุดถ่ายรูป", tagType: "sight",
+        title: "หุบเขานกพิราบ (Pigeon Valley · 20 นาที)",
+        short: "ชมหน้าผาที่เจาะเป็นรังนกพิราบโบราณนับพัน และต้นไม้ดวงตาปีศาจ (Evil Eye Tree)",
+        meaning: "ชาวคัปปาโดเกียยุคโบราณเจาะรังนกพิราบไว้บนหน้าผาเพื่อเก็บมูลนกมาทำปุ๋ยปลูกองุ่นในหุบเขา",
+        todo: "จุดถ่ายรูปยอดฮิตกับต้นเครื่องราง Evil Eye สีน้ำเงินที่มีปราสาทอุชฮิซาร์เป็นฉากหลัง",
+        route: "ขับรถ ~6 นาที", mode: "driving", mapQuery: "Pigeon Valley Viewpoint, Uchisar, Nevsehir"
+      },
+      {
+        id: "t3-3", time: "10:30 – 11:45", tag: "หุบเขาสวยที่สุด", tagType: "sight",
+        title: "หุบเขากุหลาบ & หุบเขาสีแดง (Rose & Red Valley)",
+        short: "แนวผาหินสีชมพู-แดงสลับชั้น จุดชมธรรมชาติที่ได้คะแนนรีวิวสูงที่สุดในคัปปาโดเกีย (★ 4.9)",
+        meaning: "แร่ธาตุในชั้นหินภูเขาไฟทำให้หน้าผาเปลี่ยนเฉดเป็นสีชมพูกุหลาบและสีแดงเพลิงตามแสงแดด",
+        todo: "เดินชมวิวเส้นทางด้านบนที่เงียบสงบและเห็นแนวผาเป็นคลื่นสีชมพู-แดงชัดเจน",
+        route: "ขับรถ ~10 นาที", mode: "driving", mapQuery: "Red Valley Viewpoint, Kizilcukur, Nevsehir"
+      },
+      {
+        id: "t3-4", time: "12:00 – 13:50", tag: "มื้อกลางวัน", tagType: "food",
+        title: "เมืองเก่าออร์ตาฮิซาร์ & มื้อเที่ยง Narin Restaurant (★ 4.8)",
+        short: "เดินชมซอยหินใต้ปราสาทออร์ตาฮิซาร์ และทานมื้ออำลาคัปปาโดเกียในห้องหินอุ่นๆ",
+        meaning: "Ortahisar เป็นหมู่บ้านดั้งเดิมที่สงบและมีปราสาทหินขนาดมหึมาอยู่กลางเมือง ส่วน Narin เป็นร้านอาหารพื้นเมืองคะแนนรีวิวสูงมาก (4.8)",
+        todo: "ถ่ายรูปปราสาทออร์ตาฮิซาร์แล้วทานมื้อเที่ยงแบบสบายๆ ออกเดินทาง 14:00 ตรงไปสนามบิน",
+        eat: "Testi Kebab, Ballı Mahmudiye (ไก่อบน้ำผึ้ง-อัลมอนด์สูตรออตโตมัน), Kuzu İncik (ขาแกะตุ๋นนุ่ม), Piliç Topkapı และเมเซ่ท้องถิ่น",
+        route: "ขับรถ ~8 นาที", mode: "driving", mapQuery: "Narin Restaurant Cappadocia, Ortahisar, Nevsehir"
+      },
+      {
+        id: "t3-5", time: "16:45 – 18:20", tag: "เที่ยวบินกลับ IST", tagType: "imp", critical: true,
+        title: "บินกลับอิสตันบูล: เนฟเชฮีร์ (NAV) → อิสตันบูล (IST)",
+        short: "คืนรถ 15:00 · เที่ยวบิน TK2007 ออก 16:45 ถึง IST 18:20",
+        meaning: "บินกลับสู่อิสตันบูลเพื่อเตรียมเดินทางไปเมืองบูร์ซาและภูเขาหิมะอูลูดาก์ในวันพรุ่งนี้",
+        todo: "ออกจากออร์ตาฮิซาร์ 14:00 ตรง (เคาน์เตอร์ปิด 16:00)",
+        route: "ออร์ตาฮิซาร์ → สนามบิน NAV ~43 นาที", mode: "driving", mapQuery: "Nevsehir Kapadokya Airport, Tuzkoy, Nevsehir"
+      },
+      {
+        id: "t3-6", time: "20:00 – 22:00", tag: "มื้อค่ำ", tagType: "food",
+        title: "มื้อค่ำ: Kilis Kebapçısı & พัก Silivri Park Hotel",
+        short: "ทานเคบับย่างเตาถ่านร้อนๆ ที่ซิลิฟริ แล้วเข้าพักที่ Silivri Park Hotel",
+        meaning: "มื้ออุ่นๆ สบายท้องก่อนพักผ่อนเต็มอิ่มเตรียมลุยเมืองบูร์ซาวันพรุ่งนี้",
+        todo: "เตรียมชุดกันหนาว รองเท้าลุยหิมะ และชุดว่ายน้ำสำหรับบ่อน้ำพุร้อนที่โรงแรมบูร์ซา",
+        eat: "เคบับย่างถ่าน (Adana / Tavuk Şiş ไก่ย่างเสียบไม้), Lahmacun (พิซซ่าบางตุรกี) และซุปอุ่นๆ",
+        route: "สนามบิน IST → ซิลิฟริ ~60 นาที", mode: "driving", mapQuery: "Silivri Park Hotel, Silivri, Istanbul"
+      }
+    ]
+  },
+  {
+    id: "d4", shortDate: "30 ธ.ค.", city: "บูร์ซา",
+    title: "วันที่ 4 · เมืองหลวงเก่าบูร์ซา · อิสเคนเดอร์ & ออนเซ็นตุรกี",
+    subtitle: "เดินทาง ~2.5 ชม. · พิพิธภัณฑ์โดม 360° · สะพานโบราณ · มัสยิดใหญ่ · บ่อน้ำพุร้อน Almira",
+    steps: [
+      {
+        id: "t4-1", time: "07:30 – 11:30", tag: "เดินทางสู่บูร์ซา", tagType: "sight",
+        title: "อาหารเช้า → ขับรถไปบูร์ซา (~2.5 ชม.) → เจอคุณแม่ที่ Almira Hotel",
+        short: "07:30 อาหารเช้า → 08:30 ออกเดินทางข้ามสะพาน Osmangazi ถึงบูร์ซา 11:00 แวะฝากกระเป๋าที่โรงแรม",
+        meaning: "บูร์ซา (Bursa) คือเมืองหลวงแห่งแรกของจักรวรรดิออตโตมัน ได้สมญานามว่า ‘บูร์ซาสีเขียว’ และขึ้นชื่อเรื่องน้ำพุร้อนธรรมชาติกับผ้าไหม",
+        todo: "พบคุณแม่และฝากกระเป๋าไว้ที่ Almira Hotel ก่อนออกไปเที่ยวเมืองด้วยกัน 6 คน (เช็กอินเข้าห้องหลัง 15:00)",
+        route: "ขับรถ ~2.5 ชม. ผ่านสะพาน Osmangazi", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa"
+      },
+      {
+        id: "t4-2", time: "11:40 – 12:40", tag: "พิพิธภัณฑ์ 360°", tagType: "sight",
+        title: "Panorama 1326 Bursa Conquest Museum (★ 4.8)",
+        short: "พิพิธภัณฑ์โดมพาโนรามา 360 องศาในร่มที่ใหญ่ที่สุดในโลก (60 นาที)",
+        meaning: "จำลองเหตุการณ์ปี ค.ศ. 1326 วันที่บูร์ซากลายเป็นเมืองหลวงออตโตมัน ด้วยภาพวาดรอบโดม 360° เหมือนย้อนเวลากลับไปจริง",
+        todo: "เดินในอาคารอุ่นๆ ชมภาพ 360° และมุมถ่ายรูปวิถีชีวิตชาวออตโตมันยุคแรก",
+        route: "ขับรถ ~10 นาทีจากโรงแรม", mode: "driving", mapQuery: "Panorama 1326 Bursa Fetih Muzesi, Bursa"
+      },
+      {
+        id: "t4-3", time: "12:50 – 13:45", tag: "มื้อกลางวัน", tagType: "food",
+        title: "มื้อเที่ยง: İdris Pideli Köfte (ตลาดเก่า Kayhan)",
+        short: "ลิ้มลอง ‘พิเดลีเคิฟเต’ มีตบอลย่างบนแป้งพิต้าราดซอสมะเขือเทศและเนยร้อน สูตรดังประจำบูร์ซา",
+        meaning: "เมนูซิกเนเจอร์ท้องถิ่นของบูร์ซาที่คนพื้นเมืองกินกันมานาน รสชาติเข้มข้น กินง่ายมาก",
+        todo: "นั่งทานในย่านตลาดประวัติศาสตร์ Kayhan ใช้เวลา ~50 นาที",
+        eat: "Pideli Köfte (มีตบอลย่างบนแป้งพิต้า ราดซอสมะเขือเทศ เนยละลาย ทานคู่โยเกิร์ตสด) และน้ำองุ่น Şıra หรือ Ayran",
+        route: "ขับรถ ~5 นาที", mode: "driving", mapQuery: "Tarihi Idris Pideli Kofte, Kayhan Carsisi, Bursa"
+      },
+      {
+        id: "t4-4", time: "13:50 – 14:15", tag: "สะพานโบราณ", tagType: "sight",
+        title: "สะพานร้านค้า Irgandı (Irgandı Artisan Bridge)",
+        short: "สะพานที่มีร้านงานฝีมืออยู่ด้านบน สร้างปี 1442 — 1 ใน 4 แห่งของโลก",
+        meaning: "สะพานหินโบราณข้ามลำธารที่มีร้านศิลปะตั้งเรียงรายคล้ายสะพาน Ponte Vecchio ที่อิตาลี",
+        todo: "ถ่ายรูปตัวสะพานสีเหลืองจากมุมด้านข้าง และเดินชมร้านงานศิลปะลายหินอ่อน (Ebru) ด้านบน",
+        route: "ขับรถ ~3 นาที", mode: "driving", mapQuery: "Irgandi Bridge, Bursa"
+      },
+      {
+        id: "t4-5", time: "14:20 – 14:55", tag: "สถาปัตยกรรม", tagType: "sight",
+        title: "สุสานสีเขียว & มัสยิดสีเขียว (Yeşil Türbe & Yeşil Cami)",
+        short: "สถาปัตยกรรมกระเบื้องอิซนิกสีฟ้าเทอร์ควอยซ์อันเป็นสัญลักษณ์ของบูร์ซา",
+        meaning: "สร้างขึ้นปี 1421 เป็นผลงานชิ้นเอกของศิลปะกระเบื้องเซรามิกออตโตมันยุคต้น",
+        todo: "ถ่ายรูปหน้าอาคารทรงแปดเหลี่ยมสีฟ้าเทอร์ควอยซ์และชมลวดลายกระเบื้องด้านใน",
+        route: "ขับรถ ~3 นาที", mode: "driving", mapQuery: "Green Tomb, Yesil, Bursa"
+      },
+      {
+        id: "t4-6", time: "15:05 – 16:15", tag: "มัสยิด & ตลาดไหม", tagType: "coffee",
+        title: "มัสยิดใหญ่ Ulu Cami (30 นาที) & ตลาดผ้าไหม Koza Han (40 นาที)",
+        short: "ชมมัสยิด 20 โดมที่มีน้ำพุอยู่กลางอาคาร แล้วเดิน 2 นาทีไปจิบชาร้อนในลานตลาดไหมโบราณ",
+        meaning: "Ulu Cami (1399) มีน้ำพุหินอ่อนใต้ช่องแสงกลางมัสยิด ส่วน Koza Han (1491) คือศูนย์กลางค้าผ้าไหมสายไหมโบราณ",
+        todo: "เดินเลือกผ้าพันคอผ้าไหมแท้ของบูร์ซา และนั่งจิบชาร้อนกลางลานหินประวัติศาสตร์ (เตรียมผ้าคลุมผมสำหรับเข้ามัสยิด)",
+        eat: "ชาร้อนตุรกี (Çay), กาแฟตุรกี หรือเครื่องดื่มนมร้อน Salep ในลาน Koza Han",
+        route: "ขับรถ ~6 นาที · Ulu Cami → Koza Han เดิน 2 นาที", mode: "walking", mapQuery: "Koza Han, Bursa"
+      },
+      {
+        id: "t4-7", time: "16:25 – 16:55", tag: "จุดชมวิวเมือง", tagType: "sight",
+        title: "หอนาฬิกา Tophane & สุสานผู้ก่อตั้งออตโตมัน",
+        short: "ชมสุสานสุลต่าน Osman Gazi และวิวเมืองบูร์ซายามเย็นจากลานป้อมโบราณ",
+        meaning: "จุดชมวิวมุมสูงของเมืองบูร์ซาและที่ตั้งสุสานผู้ก่อตั้งอาณาจักรออตโตมัน",
+        todo: "ถ่ายรูปหอนาฬิกาและวิวเมืองบูร์ซาช่วงแสงเย็น",
+        route: "ขับรถ ~3 นาที", mode: "driving", mapQuery: "Tophane Clock Tower, Bursa"
+      },
+      {
+        id: "t4-8", time: "17:10 – 22:00", tag: "อิสเคนเดอร์ & น้ำพุร้อน", tagType: "food",
+        title: "มื้อค่ำ: อิสเคนเดอร์เคบับแท้ → แช่น้ำพุร้อนที่ Almira Hotel",
+        short: "17:10 ทาน İskender Kebab ต้นตำรับบูร์ซา → 18:45 กลับเข้าห้องและแช่บ่อน้ำพุร้อนฟรีถึง 22:00",
+        meaning: "İskender Kebab ถือกำเนิดที่เมืองบูร์ซาในปี 1867 จากนั้นผ่อนคลายในบ่อน้ำแร่ธรรมชาติอุ่นๆ ในร่มของโรงแรม",
+        todo: "หลังมื้อค่ำพักย่อย ~45 นาทีแล้วลงแช่น้ำพุร้อน ซาวน่า หรือฮัมมัม (มีทั้งสระรวมและ Ladies Spa แยกสำหรับผู้หญิง · อย่าลืมชุดว่ายน้ำและหมวกว่ายน้ำ!)",
+        eat: "Bursa İskender Kebab (เนื้อย่างสไลซ์บางบนแป้งพิต้า ราดซอสมะเขือเทศและเนยร้อนๆ ฉู่ฉ่าที่โต๊ะ ทานคู่โยเกิร์ตสด) + น้ำองุ่น Şıra",
+        route: "ขับรถ ~8 นาที → กลับ Almira Hotel", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa"
+      }
+    ]
+  },
+  {
+    id: "d5", shortDate: "31 ธ.ค.", city: "อูลูดาก์ · ปีใหม่",
+    title: "วันที่ 5 · ภูเขาหิมะอูลูดาก์ & เคานต์ดาวน์ปีใหม่",
+    subtitle: "ออกเช้า 08:00 · ขึ้นกระเช้า 09:00 · เล่นหิมะ · ลงกระเช้าเร็ว 14:00 กลับฉลองปีใหม่",
+    steps: [
+      {
+        id: "t5-1", time: "08:00 – 10:10", tag: "กระเช้าขึ้นภูเขา", tagType: "sight",
+        title: "ออกเช้า → กระเช้า Bursa Teleferik รอบแรก 09:00 สู่โซน 2",
+        short: "ออกโรงแรม 08:00–08:15 ขึ้นกระเช้ารอบแรก 09:00 แบบไม่ต้องต่อคิว สู่ยอดหิมะ 1,810 เมตร",
+        meaning: "กระเช้าลอยฟ้าที่ยาวที่สุดสายหนึ่งของโลก (9 กม.) พาลอยข้ามป่าสนหิมะขึ้นสู่ยอดเขาอูลูดาก์",
+        todo: "แต่งตัวจัดเต็มกันหนาว รองเท้ากันลื่น ถุงมือ แว่นกันแดด (แสงสะท้อนหิมะจ้า) จิบชาร้อนชมหิมะแรกที่โซน 2",
+        route: "ขับรถไปสถานี Teferrüç ~15 นาที", mode: "driving", mapQuery: "Bursa Teleferik Teferruc Istasyonu, Bursa"
+      },
+      {
+        id: "t5-2", time: "10:15 – 12:15", tag: "เล่นหิมะ", tagType: "sight",
+        title: "ลานหิมะโซน 1 (1,860 ม.) — เล่นเลื่อนหิมะ & กระเช้าเปิด Karkay",
+        short: "ลานหิมะสุดคึกคัก เล่นเลื่อนหิมะ ปาหิมะ ถ่ายรูป และนั่ง Chairlift ชมวิว (เลือกได้)",
+        meaning: "ศูนย์กลางลานสกีและกิจกรรมหิมะที่ได้รับความนิยมที่สุดในตุรกี",
+        todo: "สนุกกับหิมะและถ่ายรูปให้เต็มที่ แล้วกลับไปสถานีโซน 2 นั่งกระเช้าลง 1 สถานีสู่ Sarıalan",
+        route: "รถมินิบัส/แท็กซี่ภูเขา ~4 นาที", mode: "driving", mapQuery: "Uludag 1. Bolge Oteller Meydani, Bursa"
+      },
+      {
+        id: "t5-3", time: "12:15 – 14:00", tag: "ป่าสน & มื้อเที่ยง", tagType: "food",
+        title: "ป่าสนหิมะ Sarıalan (1,635 ม.) & มื้อเที่ยงร้าน Taşkonak",
+        short: "เดินเล่นถ่ายรูปท่ามกลางป่าสนปกคลุมหิมะและบ้านไม้แสนสงบ พร้อมมื้อเที่ยงปิ้งย่างอุ่นๆ",
+        meaning: "จุดที่เงียบสงบและโรแมนติกที่สุดบนเขาอูลูดาก์ เต็มไปด้วยต้นสนสูงปกคลุมด้วยหิมะขาว",
+        todo: "ทานมื้อกลางวันอุ่นๆ แล้วเตรียมตัวขึ้นกระเช้าลงเวลา 14:00 ตรง",
+        eat: "เนื้อ/ไก่ย่างเตาถ่าน, มีตบอลย่าง, Sucuk Ekmek (ไส้กรอกตุรกีย่างขนมปัง) และซุปร้อน",
+        route: "กระเช้าลง 1 สถานี ~15 นาที", mode: "walking", mapQuery: "Sarialan Taskonak Kir Lokantasi, Uludag, Bursa"
+      },
+      {
+        id: "t5-4", time: "14:00 – 00:00", tag: "ลงกระเช้าเร็ว · เคานต์ดาวน์", tagType: "imp", critical: true,
+        title: "ลงกระเช้า 14:00 ตรง → กลับซิลิฟริฉลองเคานต์ดาวน์ปีใหม่ 2027",
+        short: "หนีคิวยาวและรถติดวันสิ้นปี ออกบูร์ซา 14:45 ถึงซิลิฟริ ~17:30–18:00 มีเวลาฉลองปีใหม่ด้วยกันเต็มที่",
+        meaning: "เย็นวันที่ 31 ธ.ค. คิวกระเช้าและทางด่วนจะแน่นมาก การลงเร็ว 14:00 ทำให้เรากลับถึงบ้านสบายๆ ก่อนค่ำ",
+        todo: "พักผ่อนและร่วมฉลองคืนส่งท้ายปีเก่าต้อนรับปีใหม่ 2027 กับครอบครัว (พัก Silivri Park Hotel)",
+        route: "ขับรถกลับซิลิฟริ ~2.5–3 ชม.", mode: "driving", mapQuery: "Silivri Park Hotel, Silivri, Istanbul"
+      }
+    ]
+  },
+  {
+    id: "d6", shortDate: "1 ม.ค.", city: "ซิลิฟริ",
+    title: "วันที่ 6 · วันปีใหม่ & งานฉลองพิเศษของทั้งสองครอบครัว",
+    subtitle: "อาหารเช้า Villa · เดินเล่นริมทะเล & Kalepark · งานฉลองครอบครัว · มื้อค่ำ Garden Et",
+    steps: [
+      {
+        id: "t6-1", time: "ช่วงเช้า", tag: "อาหารเช้าปีใหม่", tagType: "food",
+        title: "อาหารเช้าวันปีใหม่: Villa Restaurant (ริมทะเลซิลิฟริ)",
+        short: "เริ่มเช้าแรกของปี 2027 ด้วยชุดอาหารเช้าตุรกีริมทะเลมาร์มารา",
+        meaning: "วัฒนธรรมอาหารเช้าตุรกี (Serpme Kahvaltı) คือการนั่งทานร่วมกันแบบอบอุ่นพร้อมอาหารจานเล็กเต็มโต๊ะ",
+        todo: "นั่งโซนกระจกชมวิวทะเล ทานช้าๆ สบายๆ รับเช้าปีใหม่",
+        eat: "ซิมิทกรอบ, แป้งทอด Pişi, เมเนเมน (ไข่คนมะเขือเทศ), น้ำผึ้ง-ครีม Kaymak, ชีสท้องถิ่น และชาร้อนเติมไม่อั้น",
+        route: "ขับรถ ~10 นาที", mode: "driving", mapQuery: "Villa Restaurant, Mimarsinan, Silivri, Istanbul"
+      },
+      {
+        id: "t6-2", time: "สาย", tag: "ริมทะเล & ป้อมโบราณ", tagType: "sight",
+        title: "เดินเล่นริมทะเลซิลิฟริ & สวนประวัติศาสตร์ Kalepark",
+        short: "เดินรับลมทะเลและขึ้นสวนบนหน้าผากำแพงป้อมโบราณยุคไบแซนไทน์-ออตโตมัน",
+        meaning: "Kalepark ตั้งอยู่บนหน้าผาเหนือทะเลมาร์มารา รายล้อมด้วยซากโบราณสถานและวิวทะเลกว้างไกล",
+        todo: "เดินเล่นย่อยอาหารเช้าและถ่ายรูปครอบครัวกับวิวทะเลมาร์มารา",
+        route: "ขับรถ ~10 นาที", mode: "driving", mapQuery: "Silivri Kalepark, Silivri, Istanbul"
+      },
+      {
+        id: "t6-3", time: "กลางวัน – บ่าย", tag: "วันพิเศษ ❤️", tagType: "imp",
+        title: "งานฉลองพิเศษของทั้งสองครอบครัว",
+        short: "ช่วงเวลาสำคัญที่สุดของทริป รวมตัวฉลองร่วมกันทั้งสองครอบครัวในแสงบ่ายที่สวยงาม",
+        meaning: "โอกาสพิเศษที่ทั้งสองครอบครัวได้พบปะและสร้างความทรงจำอันอบอุ่นร่วมกัน",
+        todo: "เก็บภาพความประทับใจร่วมกันอย่างเต็มที่",
+        route: "ซิลิฟริ", mode: "driving", mapQuery: "Silivri, Istanbul"
+      },
+      {
+        id: "t6-4", time: "ช่วงค่ำ", tag: "มื้อค่ำฉลอง", tagType: "food",
+        title: "มื้อค่ำฉลองปีใหม่: Garden Et Lokantası",
+        short: "ร้านสเต็กและเนื้อย่างเตาถ่านชื่อดังของซิลิฟริ บรรยากาศอบอุ่นสำหรับครอบครัวใหญ่",
+        meaning: "ร้านอาหารเนื้อย่างสไตล์ภูมิภาคเทรซ (Thrace) ที่มีชื่อเสียงเรื่องคุณภาพเนื้อและบรรยากาศครอบครัว",
+        todo: "ปิดท้ายวันพิเศษด้วยมื้อค่ำสุดอบอุ่น แล้วกลับพักผ่อนที่ Silivri Park Hotel",
+        eat: "สเต็กเนื้อย่างถ่าน (Antrikot / Bonfile), ซี่โครงแกะย่าง, ของทานเล่นร้อนๆ และเมเซ่ย่าง",
+        route: "ขับรถ ~10–15 นาที", mode: "driving", mapQuery: "Garden Et Lokantasi, Silivri, Istanbul"
+      }
+    ]
+  },
+  {
+    id: "d7", shortDate: "2 ม.ค.", city: "อิสตันบูล 1",
+    title: "วันที่ 7 · อิสตันบูลวันแรก · เปรา · กาลาตา · ล่องเรือ 2 ชม. & ออร์ตาคอย",
+    subtitle: "Fıccın · Minoa Pera · ซอยร่ม · ล่องเรือ 14:40 · Grand Bazaar · ออร์ตาคอย · Hacı Abdullah",
+    steps: [
+      {
+        id: "t7-1", time: "07:45 – 11:40", tag: "เข้าสู่อิสตันบูล", tagType: "sight",
+        title: "เดินทางสู่ทักซิม → ถนนอิสติกลาล & โบสถ์เซนต์แอนโทนี",
+        short: "ออกซิลิฟริ 09:00 ฝากกระเป๋าที่ Elite World Taksim 10:30 แล้วเดินถนนคนเดินอิสติกลาล & โบสถ์อิฐแดง",
+        meaning: "ถนน İstiklal คือถนนสายประวัติศาสตร์ที่คึกคักที่สุดของอิสตันบูล มีรถรางสีแดงสุดคลาสสิกและโบสถ์คาทอลิกที่ใหญ่ที่สุดในเมือง (St. Anthony)",
+        todo: "เดินทางราบสบายๆ แวะถ่ายรูปหน้าโบสถ์อิฐแดงและรถรางสีแดง",
+        route: "รถตู้ส่วนตัว ~1.5 ชม. → เดินราบ 10 นาที", mode: "walking", mapQuery: "Church of St. Anthony of Padua, Istiklal Caddesi, Beyoglu"
+      },
+      {
+        id: "t7-2", time: "11:45 – 12:40", tag: "มื้อกลางวัน", tagType: "food",
+        title: "มื้อเที่ยง: Fıccın (ย่าน Asmalımescit · 55 นาที)",
+        short: "ร้านอาหารโฮมเมดสไตล์เชอร์เคสเซียนและอานาโตเลียที่คนท้องถิ่นรักมาก",
+        meaning: "ร้านดังในซอยเล็กๆ ที่โดดเด่นเรื่องอาหารทำสดใหม่ทุกวัน รสกลมกล่อมและบรรยากาศอบอุ่น",
+        todo: "นั่งทานในโซนด้านในอุ่นๆ ก่อนเดินต่อย่านเปรา",
+        eat: "Fıccın Böreği (พายอบเนื้อ/ชีสสูตรซิกเนเจอร์), เกี๊ยวเชอร์เคสเซียน (Mantı), ไก่ซอสวอลนัท (Çerkes Tavuğu) และเมเซ่ผักสด",
+        route: "เดินราบ 6 นาที", mode: "walking", mapQuery: "Ficcin, Kallavi Sokak, Asmalimescit, Beyoglu"
+      },
+      {
+        id: "t7-3", time: "12:45 – 13:25", tag: "ร้านหนังสือ & คาเฟ่", tagType: "coffee",
+        title: "Minoa Pera (ร้านหนังสือและคาเฟ่ในอาคารประวัติศาสตร์)",
+        short: "พักจิบกาแฟและถ่ายรูปในร้านหนังสือหลายชั้นสุดคลาสสิก ย่าน Tepebaşı (40 นาที)",
+        meaning: "ตั้งอยู่ในอาคาร Union Française ยุคปี 1896 เป็นหนึ่งในร้านหนังสือและคาเฟ่ที่สวยมีเสน่ห์ที่สุดในอิสตันบูล",
+        todo: "ถ่ายรูปมุมบันไดชั้นหนังสือและจิบกาแฟอุ่นๆ",
+        eat: "กาแฟ Specialty (Latte / Flat White), กาแฟตุรกี หรือชาอุ่นๆ",
+        route: "เดิน 3 นาที", mode: "walking", mapQuery: "Minoa Pera, Mesrutiyet Caddesi 99, Beyoglu"
+      },
+      {
+        id: "t7-4", time: "13:30 – 14:15", tag: "กาลาตา & คาราคอย", tagType: "coffee",
+        title: "หอคอยกาลาตา (10 น.) → ซอยร่ม (10 น.) → İstanbul Kitapçısı (20 น.)",
+        short: "เดินลงเนินผ่านหอคอยกาลาตา แวะซอยร่มหลากสี และร้านหนังสือริมน้ำท่าเรือคาราคอย",
+        meaning: "เส้นทางเดินลงเนินสุดคลาสสิกจากยุคเจนัว (หอคอยกาลาตาปี 1348) ลงสู่ย่านท่าเรือสุดฮิป Karaköy",
+        todo: "ถ่ายรูปหน้าหอคอยกาลาตา → ซอยร่ม Hoca Tahsin → ร้านหนังสือวิวอ่าวโกลเดนฮอร์น (ต้องถึงท่าเรือ Eminönü ภายใน 14:20!)",
+        route: "เดินลงเนินสบายๆ 5 + 5 + 4 นาที", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
+      },
+      {
+        id: "t7-5", time: "14:40 – 16:40", tag: "ล่องเรือ 2 ชม. · รอบเดียว/วัน", tagType: "imp", critical: true,
+        title: "ล่องเรือช่องแคบบอสฟอรัส 2 ชั่วโมง (Şehir Hatları · Eminönü)",
+        short: "ล่องเรือชมสองทวีป (ยุโรป-เอเชีย) ผ่านพระราชวัง สะพานแขวน 2 แห่ง ป้อมโบราณ และหอคอยไมเดน",
+        meaning: "ช่องแคบบอสฟอรัสคือสายน้ำที่แบ่งทวีปยุโรปและเอเชียออกจากกัน ชมพระราชวัง Dolmabahçe, มัสยิด Ortaköy, ป้อม Rumeli และบ้านริมน้ำสุดหรู",
+        todo: "มีแค่วันละ 1 รอบเท่านั้น (14:40) เตรียมเสื้อโค้ท หมวก ผ้าพันคอให้พร้อม ลมบนดาดฟ้าหนาวแต่วิวสวยระดับโลก จิบชาร้อนบนเรือฟินมาก!",
+        route: "เดิน 8 นาที หรือรถราง T1 (1 ป้าย)", mode: "transit", mapQuery: "Sehir Hatlari Eminonu Bogaz Iskelesi, Fatih, Istanbul"
+      },
+      {
+        id: "t7-6", time: "16:50 – 17:45", tag: "ปิดวันอาทิตย์!", tagType: "imp", critical: true,
+        title: "ตลาดแกรนด์บาซาร์ (Grand Bazaar · 55 นาที)",
+        short: "เดินชมตลาดในร่มโบราณอายุกว่า 560 ปี โคมไฟโมเสก เครื่องเทศ และของฝาก",
+        meaning: "ก่อตั้งปี 1461 เป็นหนึ่งในตลาดในร่มที่เก่าแก่และใหญ่ที่สุดในโลก มีร้านค้ากว่า 4,000 ร้านใต้หลังคาโค้ง",
+        todo: "ตลาดปิดทุกวันอาทิตย์ วันเสาร์นี้จึงเป็นโอกาสเดียว เดินชมซอยโคมไฟสีสันสดใสและขนม Turkish Delight",
+        route: "รถราง T1 (ไปทาง Bağcılar · 2 ป้าย · 6 นาที)", mode: "transit", mapQuery: "Grand Bazaar, Beyazit, Fatih, Istanbul"
+      },
+      {
+        id: "t7-7", time: "18:20 – 19:00", tag: "จุดถ่ายรูปห้ามพลาด", tagType: "sight",
+        title: "ถ่ายรูปยามค่ำ: มัสยิดออร์ตาคอย & สะพานบอสฟอรัส (Ortaköy Mosque)",
+        short: "มุมถ่ายรูปสุดไอคอนิกของมัสยิดริมน้ำสีทองใต้แสงไฟสะพานข้ามทวีป",
+        meaning: "มัสยิดสไตล์บาโรกริมช่องแคบสร้างปี 1854 ยามค่ำคืนเมื่อไฟสะพานเปิดสว่างจะสวยเหมือนโปสการ์ด",
+        todo: "เปิดโหมดกลางคืน (Night Mode) ถ่ายให้เห็นทั้งตัวมัสยิดและสะพานไฟหลากสีด้านหลัง",
+        route: "T1 ไป Kabataş (20 น.) + แท็กซี่ใหญ่ 1 คัน (10 น.)", mode: "transit", mapQuery: "Buyuk Mecidiye Camii, Ortakoy, Besiktas, Istanbul"
+      },
+      {
+        id: "t7-8", time: "19:30 – 21:00", tag: "อาหารวังออตโตมัน", tagType: "food",
+        title: "มื้อค่ำ: Hacı Abdullah (1888) → เข้าพัก Elite World Taksim",
+        short: "ตรงจากออร์ตาคอยมาทานอาหารวังออตโตมันดั้งเดิม แล้วเดิน 8 นาทีเข้าพักที่โรงแรม",
+        meaning: "ร้านอาหารประวัติศาสตร์เปิดตั้งแต่ปี 1888 ด้วยพระบรมราชานุญาตของสุลต่าน เสิร์ฟสูตรอาหารชาววังแท้ๆ",
+        todo: "สามารถเดินดูอาหารจากตู้กระจกหน้าร้านแล้วชี้เลือกได้เลย ทานเสร็จเดินกลับโรงแรมแค่ 8 นาที",
+        eat: "Hünkar Beğendi (เนื้อตุ๋นบนมะเขือม่วงบดครีมชีส — ห้ามพลาด!), ขาแกะ/เนื้ออบนุ่ม, ข้าวหมกถั่ว (İç Pilav), ผลไม้เชื่อมคอมโปโต และขนมฟักทอง/ควินซ์",
+        route: "แท็กซี่ใหญ่ ~18 นาที → เดินกลับโรงแรม 8 นาที", mode: "driving", mapQuery: "Haci Abdullah Lokantasi, Atif Yilmaz Caddesi, Beyoglu, Istanbul"
+      }
+    ]
+  },
+  {
+    id: "d8", shortDate: "3 ม.ค.", city: "อิสตันบูล 2",
+    title: "วันที่ 8 · เมืองเก่า · Seven Hills นกนางนวล · ฝั่งเอเชีย & มื้ออำลา",
+    subtitle: "Topkapı · ฮาเกียโซเฟีย · อุโมงค์น้ำ · โกฟเต้ 1920 · Seven Hills · คาดิคอย · Ali Ocakbaşı",
+    steps: [
+      {
+        id: "t8-1", time: "08:00 – 11:30", tag: "พระราชวังออตโตมัน", tagType: "sight",
+        title: "อาหารเช้า → พระราชวังทอปกาปึ & ฮาเร็ม (Topkapı Palace)",
+        short: "นั่งรถรางไปถึงตอนเปิด 09:00 หลีกเลี่ยงคิว ชมลานทั้ง 4 ฮาเร็ม ห้องสมบัติ และวิวบอสฟอรัส",
+        meaning: "พระราชวังหลักที่สุลต่านออตโตมันประทับและปกครองอาณาจักรยาวนานเกือบ 400 ปี",
+        todo: "ห้ามพลาดโซนฮาเร็มที่ตกแต่งกระเบื้องวิจิตร ห้องสมบัติ (เพชร Spoonmaker’s Diamond) และระเบียงวิวช่องแคบในลานที่ 4",
+        route: "F1 Kabataş + รถราง T1 (7 ป้าย · ~22 นาที)", mode: "transit", mapQuery: "Topkapi Palace Museum, Fatih, Istanbul"
+      },
+      {
+        id: "t8-2", time: "11:35 – 12:30", tag: "เข้าชมด้านใน", tagType: "sight",
+        title: "เข้าชมฮาเกียโซเฟีย (ชั้นบน) & ถ่ายรูปด้านนอกมัสยิดสีน้ำเงิน",
+        short: "ขึ้นชมระเบียงชั้นบนของฮาเกียโซเฟีย (45 นาที) และถ่ายรูปด้านนอก Blue Mosque (10 นาที)",
+        meaning: "Hagia Sophia สร้างปี ค.ศ. 537 อายุเกือบ 1,500 ปี เคยเป็นมหาวิหารคริสต์ที่ใหญ่ที่สุดในโลกก่อนเปลี่ยนเป็นมัสยิด ส่วน Blue Mosque โดดเด่นด้วยหออะซาน 6 หอ",
+        todo: "ชมภาพโมเสกทองคำไบแซนไทน์และโดมยักษ์จากชั้นบน จากนั้นเดินออกมาถ่ายรูปคู่กับ Blue Mosque ที่สวนตรงกลาง",
+        route: "เดินราบ 4 นาที", mode: "walking", mapQuery: "Hagia Sophia Grand Mosque, Sultanahmet, Fatih, Istanbul"
+      },
+      {
+        id: "t8-3", time: "12:35 – 13:15", tag: "สิ่งมหัศจรรย์ใต้ดิน", tagType: "sight",
+        title: "อ่างเก็บน้ำใต้ดินเยเรบาตัน (Basilica Cistern · 40 นาที)",
+        short: "เดินชมเสาหินโรมัน 336 ต้นที่ส่องไฟสวยงามและเศียรเมดูซ่าใต้ดิน",
+        meaning: "อ่างเก็บน้ำใต้ดินขนาดมหึมาสร้างปี ค.ศ. 532 เพื่อส่งน้ำเข้าพระราชวังใหญ่ แสงไฟด้านในสวยและอุ่นสบาย",
+        todo: "เดินไปด้านในสุดเพื่อถ่ายรูปกับเสาหินเศียรเมดูซ่ากลับหัวและตะแคง",
+        route: "เดินราบ 3 นาที", mode: "walking", mapQuery: "Basilica Cistern, Yerebatan Caddesi, Fatih, Istanbul"
+      },
+      {
+        id: "t8-4", time: "13:20 – 14:10", tag: "มื้อกลางวัน · 1920", tagType: "food",
+        title: "มื้อเที่ยง: Tarihi Sultanahmet Köftecisi (สูตรเก่าแก่ตั้งแต่ 1920)",
+        short: "ร้านมีตบอลย่างระดับตำนานเปิดมากว่า 100 ปี เดินจากเยเรบาตันเพียง 2 นาที",
+        meaning: "ร้านยอดฮิตของทั้งคนอิสตันบูลและนักท่องเที่ยว รสชาติสะอาด อร่อย รวดเร็ว และอยู่ติดเส้นทางเดินพอดี",
+        todo: "อิ่มอร่อยใน 45 นาที แล้วเดินต่ออีก 5 นาทีไปถ่ายรูปกับนกนางนวล",
+        eat: "Sultanahmet Köfte (มีตบอลเนื้อย่างฉ่ำๆ), Piyaz (สลัดถั่วขาวน้ำสลัดงา-น้ำส้มสายชู), ซุปถั่วเลนทิล และขนมหวาน İrmik Helvası (ขนมเซโมลินาอุ่นๆ)",
+        route: "เดินราบ 2 นาที", mode: "walking", mapQuery: "Tarihi Sultanahmet Koftecisi Selim Usta, Divanyolu, Fatih, Istanbul"
+      },
+      {
+        id: "t8-5", time: "14:20 – 15:20", tag: "กาแฟ & นกนางนวล", tagType: "coffee",
+        title: "Seven Hills Rooftop — จิบกาแฟ & ถ่ายรูปนกนางนวลบนดาดฟ้า",
+        short: "พักจิบชา/กาแฟอย่างเดียว พร้อมจุดถ่ายรูปสุดฮิตกับฝูงนกนางนวล ฉากหลังฮาเกียโซเฟียและมัสยิดสีน้ำเงิน",
+        meaning: "ดาดฟ้า 360° ที่มองเห็นทั้ง Hagia Sophia และ Blue Mosque ในระดับสายตาเดียวกัน",
+        todo: "ขึ้นไปโซนถ่ายรูปดาดฟ้า พนักงานจะคอยโยนอาหารเรียกนกนางนวลให้ถ่ายรูปและวิดีโอสโลว์โมชันสวยๆ",
+        eat: "เฉพาะเครื่องดื่ม: กาแฟตุรกี, ชาร้อนตุรกี หรือลาเต้ (ไม่ทานอาหารหลัก)",
+        route: "เดินราบ 5 นาที", mode: "walking", mapQuery: "Seven Hills Restaurant, Tevkifhane Sokak, Sultanahmet, Istanbul"
+      },
+      {
+        id: "t8-6", time: "16:00 – 18:45", tag: "ข้ามทวีปสู่เอเชีย", tagType: "coffee",
+        title: "เรือเฟอร์รี่สู่ฝั่งเอเชีย คาดิคอย (Kadıköy) & ย่านโมดา (Moda)",
+        short: "นั่งเรือรอบ 16:00 ผ่านหอคอยไมเดน เดินตลาดท้องถิ่น จิบกาแฟย่านโมดา และเดินถนน Bahariye ยามค่ำ",
+        meaning: "Kadıköy & Moda คือฝั่งเอเชียที่ให้ฟีลชีวิตจริงของคนอิสตันบูล เต็มไปด้วยร้านกาแฟเก๋ๆ และร้านอาหารท้องถิ่น",
+        todo: "นั่งดาดฟ้าเรือถ่ายรูป Maiden’s Tower ฝั่งเอเชียแวะ Story Coffee หรือ Fazıl Bey แล้วเดินถนน Bahariye ประดับไฟ",
+        eat: "กาแฟดริป/ลาเต้ที่ Story Coffee หรือกาแฟตุรกีกลิ่นมาสติกที่ร้านเก่าแก่ Fazıl Bey พร้อมขนมเตอร์กิชดีไลต์",
+        route: "T1 ไป Eminönü (5 นาที) → เรือ 16:00 (20 นาที)", mode: "transit", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
+      },
+      {
+        id: "t8-7", time: "19:00 – 22:00", tag: "เรือกลับ & มื้ออำลา · มิชลิน", tagType: "imp", critical: true,
+        title: "เรือกลับ 19:00 → มื้อค่ำอำลา: Ali Ocakbaşı Karaköy",
+        short: "นั่งเรือ 19:00 กลับคาราคอย (20 นาที) เดิน 3 นาทีสู่มื้อค่ำอำลาวิวช่องแคบบอสฟอรัส (Michelin Bib Gourmand)",
+        meaning: "ร้านย่างถ่านระดับ Michelin Bib Gourmand บนชั้น 4 ที่มองเห็นแสงไฟเมืองเก่าและช่องแคบบอสฟอรัสชัดเจน",
+        todo: "ขึ้นเรือรอบ 19:00 ตรง (เรือรอบสุดท้าย 20:20–20:30!) หลังมื้อค่ำกลับโรงแรมด้วย T1+F1 (~15 น.) หรือแท็กซี่ใหญ่ (~10 น.)",
+        eat: "Şaşlık (เนื้อหมักนุ่มย่างเตาถ่าน), Küşleme / Çöp Şiş, ไก่ย่างเสียบไม้, อะดานาเคบับ, ฮัมมูส, สลัด Gavurdağı และปิดท้ายด้วย Künefe ร้อนๆ",
+        route: "เรือ 19:00 → เดินราบ 3 นาทีจากท่าคาราคอย", mode: "walking", mapQuery: "Ali Ocakbasi Karakoy, Grifin Han, Beyoglu, Istanbul"
+      }
+    ]
+  },
+  {
+    id: "d9", shortDate: "4 ม.ค.", city: "เดินทางกลับ",
+    title: "วันที่ 9 · เช้าวันสุดท้าย & เดินทางกลับกรุงเทพฯ",
+    subtitle: "อาหารเช้า & เช็กเอาต์ 11:30–12:00 · ออกสนามบิน 12:15 · บินกลับ 16:30",
+    steps: [
+      {
+        id: "t9-1", time: "09:00 – 12:00", tag: "เช็กเอาต์", tagType: "sight",
+        title: "อาหารเช้า เก็บกระเป๋า & เช็กเอาต์จาก Elite World Taksim",
+        short: "ทานอาหารเช้าแบบสบายๆ จัดกระเป๋าและของฝากให้เรียบร้อย เช็กเอาต์ก่อน 12:00",
+        meaning: "ปิดทริปตุรกีฤดูหนาว 11 วันอย่างเต็มอิ่มและปลอดภัย",
+        todo: "ตรวจเช็กพาสปอร์ต ของฝาก และใบเสร็จ Tax Free (ถ้ามี)",
+        route: "Elite World İstanbul Taksim", mode: "walking", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
+      },
+      {
+        id: "t9-2", time: "12:15 – 16:30", tag: "เที่ยวบินกลับไทย", tagType: "imp", critical: true,
+        title: "รถตู้ส่วนตัว → สนามบินอิสตันบูล (IST) · บิน 16:30 → ถึง BKK 05:20 (5 ม.ค.)",
+        short: "ออกเดินทางจากโรงแรม 12:15–12:30 เผื่อเวลาเช็กอินและชอปปิงดิวตี้ฟรี",
+        meaning: "เดินทางกลับประเทศไทยโดยสวัสดิภาพ",
+        todo: "เดินทางปลอดภัย แล้วพบกันใหม่ครับ!",
+        route: "รถตู้ส่วนตัว ~50 นาที", mode: "driving", mapQuery: "Istanbul Airport (IST), International Departures, Arnavutkoy"
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "turkey_trip_th_done_v1";
+const DAY_KEY = "turkey_trip_th_day_v1";
+
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let openMap = {};
+let activeDayId = localStorage.getItem(DAY_KEY) || "d1";
+let infoView = false;
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  localStorage.setItem(DAY_KEY, activeDayId);
+}
+
+function mapsUrl(query, mode) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}&travelmode=${mode}`;
+}
+
+function mapLabel(mode) {
+  if (mode === "walking") return { cls: "bm-walk", txt: "🚶 นำทางเดินเท้า" };
+  if (mode === "transit") return { cls: "bm-transit", txt: "🚋 รถราง / เรือ" };
+  return { cls: "bm-drive", txt: "🚗 นำทางรถยนต์" };
+}
+
+function getDayStats(day) {
+  const total = day.steps.length;
+  const done = day.steps.filter(s => doneMap[s.id]).length;
+  return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+function renderTabs() {
+  const wrap = document.getElementById("dayTabs");
+  wrap.innerHTML = DAYS.map(d => {
+    const st = getDayStats(d);
+    const isAct = !infoView && d.id === activeDayId;
+    const isDone = st.done === st.total && st.total > 0;
+    return `
+      <button class="day-tab ${isAct ? "active" : ""} ${isDone ? "completed" : ""}" onclick="selectDay('${d.id}')">
+        <span class="dt-date">${isDone ? "✓ " : ""}${d.shortDate}</span>
+        <span class="dt-city">${d.city}</span>
+      </button>
+    `;
+  }).join("");
+  document.getElementById("btnInfoTab").classList.toggle("active", infoView);
+  const activeBtn = wrap.querySelector(".day-tab.active");
+  if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+
+function renderInfoView() {
+  const main = document.getElementById("appMain");
+  main.innerHTML = `
+    <div class="info-card">
+      <h3>✈ ตารางเที่ยวบิน (เวลาท้องถิ่น)</h3>
+      <div class="info-item"><b>ขาไป (TK053):</b> 26 ธ.ค. 22:20 กรุงเทพฯ (BKK) → 27 ธ.ค. 05:15 อิสตันบูล (IST)</div>
+      <div class="info-item"><b>บินในประเทศ:</b> 27 ธ.ค. 14:30 อิสตันบูล (IST) → 15:50 เนฟเชฮีร์ (NAV)</div>
+      <div class="info-item"><b>บินกลับ IST (TK2007):</b> 29 ธ.ค. 16:45 เนฟเชฮีร์ (NAV) → 18:20 อิสตันบูล (IST)</div>
+      <div class="info-item"><b>ขากลับไทย:</b> 4 ม.ค. 16:30 อิสตันบูล (IST) → 5 ม.ค. 05:20 กรุงเทพฯ (BKK)</div>
+    </div>
+
+    <div class="info-card">
+      <h3>🏨 โรงแรมที่พักตลอดทริป</h3>
+      <div class="info-item"><b>27–29 ธ.ค. (2 คืน):</b> Henna Hotel, Göreme (คัปปาโดเกีย)</div>
+      <div class="info-item"><b>29 ธ.ค. &amp; 31 ธ.ค.–1 ม.ค.:</b> Silivri Park Hotel (ซิลิฟริ)</div>
+      <div class="info-item"><b>30 ธ.ค. (1 คืน):</b> Almira Hotel Thermal Spa, Bursa (บูร์ซา · มีบ่อน้ำพุร้อนฟรี!)</div>
+      <div class="info-item"><b>2–4 ม.ค. (2 คืน):</b> Elite World İstanbul Taksim (อิสตันบูล)</div>
+    </div>
+
+    <div class="info-card">
+      <h3>❄ การเตรียมตัวและเสื้อผ้าหน้าหนาว</h3>
+      <div class="info-item"><b>คัปปาโดเกีย (-2°C ถึง 5°C):</b> แยกเสื้อโค้ทหนา ถุงมือ หมวกไหมพรม และถุงเท้าหนาไว้ในกระเป๋าใบเล็กตั้งแต่วันแรก (27 ธ.ค.)</div>
+      <div class="info-item"><b>บูร์ซา &amp; ภูเขาหิมะอูลูดาก์ (30–31 ธ.ค.):</b> เตรียมรองเท้ากันน้ำพื้นกันลื่น ถุงมือหิมะ แว่นกันแดด และ <b>ชุดว่ายน้ำ + หมวกว่ายน้ำ</b> สำหรับบ่อน้ำพุร้อนที่ Almira Hotel</div>
+      <div class="info-item"><b>อิสตันบูล (4°C ถึง 10°C):</b> รองเท้าเดินสบายกันลื่น เสื้อกันหนาวใส่เป็นเลเยอร์ และผ้าพันคอ/ผ้าคลุมผมบางๆ สำหรับเข้ามัสยิด</div>
+      <div class="info-item"><b>อุปกรณ์สำคัญ:</b> แบตสำรอง (อากาศหนาวแบตหมดเร็ว) และลิปบาล์ม/ครีมบำรุงผิว</div>
+    </div>
+  `;
+  document.getElementById("bottomStatus").innerHTML = "<b>ข้อมูลเที่ยวบิน · โรงแรม · เสื้อผ้า</b>";
+  const jBtn = document.getElementById("btnJumpNext");
+  jBtn.textContent = "กลับหน้าแผนเที่ยว";
+  jBtn.onclick = () => { infoView = false; render(); };
+}
+
+function renderDayView() {
+  const dayIdx = DAYS.findIndex(d => d.id === activeDayId);
+  const day = DAYS[dayIdx] || DAYS[0];
+  const st = getDayStats(day);
+  const nextStep = day.steps.find(s => !doneMap[s.id]);
+  const main = document.getElementById("appMain");
+
+  let heroHtml = "";
+  if (nextStep) {
+    const ml = mapLabel(nextStep.mode);
+    heroHtml = `
+      <section class="next-card ${nextStep.critical ? "critical" : ""}">
+        <div class="next-eyebrow">
+          <span class="next-badge">${nextStep.critical ? "⚠ เวลาสำคัญ · จุดถัดไป" : "▶ จุดถัดไปของเรา"}</span>
+          <span class="next-time">${nextStep.time}</span>
+        </div>
+        <div class="next-title">${nextStep.title}</div>
+        <div class="next-note">${nextStep.short}</div>
+        <div class="next-actions">
+          <button class="btn-big btn-read" onclick="openAndScroll('${nextStep.id}')">📖 อ่านรายละเอียด</button>
+          <button class="btn-big btn-done" onclick="markDone('${nextStep.id}')">✓ ไปแล้ว · ถัดไป</button>
+        </div>
+        <a class="btn-map-sm-dark" href="${mapsUrl(nextStep.mapQuery, nextStep.mode)}" target="_blank" rel="noopener">${ml.txt} (${nextStep.route})</a>
+      </section>
+    `;
+  } else {
+    const hasNext = dayIdx < DAYS.length - 1;
+    const nd = hasNext ? DAYS[dayIdx + 1] : null;
+    heroHtml = `
+      <section class="all-done-card">
+        <h3>✓ เที่ยวครบแล้วสำหรับวันที่ ${day.shortDate}</h3>
+        <p>พักผ่อนให้เต็มที่สำหรับวันพรุ่งนี้นะครับ</p>
+        ${hasNext ? `<button class="btn-next-day" onclick="selectDay('${nd.id}')">ดูแผนวันพรุ่งนี้ (${nd.shortDate} · ${nd.city}) →</button>` : ""}
+      </section>
+    `;
+  }
+
+  const stepsHtml = day.steps.map((s, idx) => {
+    const isDone = !!doneMap[s.id];
+    const isNext = nextStep && nextStep.id === s.id;
+    const isOpen = !!openMap[s.id];
+    const ml = mapLabel(s.mode);
+    return `
+      <article id="step-${s.id}" class="step-card ${isDone ? "is-done" : ""} ${isNext ? "is-next" : ""} ${s.critical ? "is-critical" : ""} ${isOpen ? "is-open" : ""}">
+        <button class="check-btn" aria-label="เช็กแล้ว" onclick="toggleStep('${s.id}')">✓</button>
+        <div class="step-body">
+          <div class="step-tap" onclick="toggleOpen('${s.id}')">
+            <div class="step-meta">
+              <span class="step-time">${idx + 1}. ${s.time}</span>
+              <span class="tag tag-${s.tagType}">${s.tag}</span>
+              ${isNext ? `<span class="tag tag-next">ถัดไป</span>` : ""}
+            </div>
+            <div class="step-title-row">
+              <div class="step-title">${s.title}</div>
+              <span class="chev">${isOpen ? "▲" : "▼"}</span>
+            </div>
+            <div class="step-short">${s.short}</div>
+            <button class="tap-hint-bar" type="button">${isOpen ? "▲ ซ่อนรายละเอียด" : (s.eat ? "📖 แตะดูประวัติ & เมนูแนะนำ" : "📖 แตะดูความสำคัญ & มุมถ่ายรูป")}</button>
+          </div>
+
+          <div class="guide-box">
+            <div class="gb-row"><b>✨ ความสำคัญและเรื่องน่ารู้</b>${s.meaning}</div>
+            <div class="gb-row"><b>📸 กิจกรรม &amp; ทริคเที่ยว</b>${s.todo}</div>
+            ${s.eat ? `<div class="gb-row gb-eat"><b>🍽️ เมนูแนะนำห้ามพลาด</b>${s.eat}</div>` : ""}
+            <div class="gb-footer">
+              <span class="gb-transit">→ ${s.route}</span>
+              <a class="btn-map ${ml.cls}" href="${mapsUrl(s.mapQuery, s.mode)}" target="_blank" rel="noopener">${ml.txt}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  main.innerHTML = `
+    <section class="day-header-card">
+      <div class="dh-top">
+        <div><div class="dh-title">${day.title}</div><div class="dh-sub">${day.subtitle}</div></div>
+        <span class="dh-count">${st.done} / ${st.total}</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${st.pct}%"></div></div>
+    </section>
+    ${heroHtml}
+    <div class="sec-label">
+      <span>ลำดับการเดินทางวันนี้</span>
+      <span class="hint-pill">แตะที่การ์ดเพื่ออ่าน</span>
+    </div>
+    <section class="steps-list">${stepsHtml}</section>
+  `;
+
+  document.getElementById("bottomStatus").innerHTML = `วันนี้เช็กแล้ว: <b>${st.done} / ${st.total}</b> จุด`;
+  const jBtn = document.getElementById("btnJumpNext");
+  if (nextStep) { jBtn.textContent = "ไปจุดถัดไป ↓"; jBtn.onclick = scrollToNext; }
+  else if (dayIdx < DAYS.length - 1) { jBtn.textContent = "วันถัดไป →"; jBtn.onclick = () => selectDay(DAYS[dayIdx + 1].id); }
+  else { jBtn.textContent = "ขึ้นด้านบน ↑"; jBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" }); }
+}
+
+function render() { renderTabs(); if (infoView) renderInfoView(); else renderDayView(); }
+function selectDay(id) { infoView = false; activeDayId = id; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function toggleInfoView() { infoView = !infoView; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function toggleStep(id) { doneMap[id] = !doneMap[id]; if (!doneMap[id]) delete doneMap[id]; saveState(); render(); }
+function toggleOpen(id) { openMap[id] = !openMap[id]; render(); }
+function markDone(id) { doneMap[id] = true; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function openAndScroll(id) {
+  openMap[id] = true;
+  render();
+  const el = document.getElementById("step-" + id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function scrollToNext() {
+  const day = DAYS.find(d => d.id === activeDayId);
+  if (!day) return;
+  const nextStep = day.steps.find(s => !doneMap[s.id]);
+  if (!nextStep) return;
+  const el = document.getElementById("step-" + nextStep.id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
+render();
+</script>
+</body>
+</html>

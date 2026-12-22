@@ -1,0 +1,18 @@
+{
+  "name": "Turkey Winter Trip 2026–2027 (คู่มือเที่ยวตุรกี)",
+  "short_name": "Turkey Trip",
+  "description": "คู่มือเที่ยวตุรกี 27 ธ.ค. – 4 ม.ค. พร้อมแผนที่ Google Maps และเมนูแนะนำทุกจุด",
+  "start_url": "./th.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
