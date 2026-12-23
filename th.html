@@ -199,6 +199,8 @@
     margin-top: 8px;
   }
   .gb-eat b { color: #9a3412; }
+  .gb-watch { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 9px 10px; margin-top: 8px; }
+  .gb-watch b { color: #1e40af; }
 
   .gb-footer {
     display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding-top: 8px;
@@ -289,6 +291,7 @@ const UI = {
     tapSight: "📖 แตะดูความสำคัญ & มุมถ่ายรูป",
     hMeaning: "✨ ความสำคัญและเรื่องน่ารู้",
     hTodo: "📸 กิจกรรม & ทริคเที่ยว",
+    hWatch: "🔍 ไฮไลต์ & จุดห้ามพลาดด้านใน",
     hEat: "🍽️ เมนูแนะนำห้ามพลาด",
     mWalk: "🚶 นำทางเดินเท้า",
     mTransit: "🚋 รถราง / เรือ",
@@ -320,6 +323,7 @@ const UI = {
     tapSight: "📖 Anlamı & Fotoğraf İpucu",
     hMeaning: "✨ Anlamı & Kısa Hikâyesi",
     hTodo: "📸 Ne Yapacağız & İpucu",
+    hWatch: "🔍 İçeride Mutlaka Dikkat Et",
     hEat: "🍽️ Ne Yemeli (İmza Lezzetler)",
     mWalk: "🚶 Yürüme ile Aç",
     mTransit: "🚋 Tramvay / Vapur",
@@ -361,7 +365,8 @@ const DATA = {
             id: "t1-3", time: "17:55 – 18:25", tag: "จุดถ่ายรูป", tagType: "sight",
             title: "ปราสาทอุชฮิซาร์ยามค่ำคืน (Uçhisar Castle)",
             short: "แวะถ่ายรูป 15–20 นาทีหน้าป้อมหินธรรมชาติที่ส่องไฟสีทองอร่ามยามค่ำ",
-            meaning: "ป้อมหินภูเขาไฟธรรมชาติที่สูงที่สุดในคัปปาโดเกีย ในอดีตใช้เป็นหอสังเกตการณ์และหลบภัยของชาวเมือง",
+            meaning: "ป้อมหินภูเขาไฟธรรมชาติที่สูงที่สุดในคัปปาโดเกีย (สูง ~60 เมตร และสูงจากระดับน้ำทะเล ~1,350 เมตร) อายุเก่าแก่กว่า 1,500 ปีตั้งแต่ยุคโรมัน–ไบแซนไทน์ ภายในถูกเจาะเป็นห้องและอุโมงค์นับร้อยสำหรับเป็นหอสังเกตการณ์และหลบภัย",
+            watch: "จุดสังเกต: ช่องหน้าต่างและห้องถ้ำเล็กๆ นับร้อยที่เจาะเรียงตัวบนหน้าผาหินสีทองยามต้องแสงไฟกลางคืน",
             todo: "ไม่ต้องเดินขึ้นเขา ถ่ายรูปจากลานด้านหน้าในโหมดกลางคืน (Night Mode) จะได้ทั้งตัวปราสาทและแสงไฟหุบเขาสวยมาก",
             route: "ขับรถ ~10 นาทีจากโรงแรม", mode: "driving", mapQuery: "Uchisar Castle, Uchisar, Nevsehir"
           },
@@ -393,7 +398,8 @@ const DATA = {
             id: "t2-2", time: "09:20 – 10:45", tag: "มรดกโลก UNESCO", tagType: "sight",
             title: "พิพิธภัณฑ์กลางแจ้งโกเรเม (Göreme Open Air Museum)",
             short: "โบสถ์และอารามแกะสลักเข้าไปในหินภูเขาไฟ พร้อมภาพจิตรกรรมฝาผนังยุคไบแซนไทน์",
-            meaning: "มรดกโลก UNESCO ที่เคยเป็นศูนย์กลางชุมชนนักบวชคริสต์ยุคแรกตั้งแต่ศตวรรษที่ 4–13 มีโบสถ์ถ้ำซ่อนอยู่ในโขดหินมากมาย",
+            meaning: "มรดกโลก UNESCO (ขึ้นทะเบียนปี 1985) อายุเก่าแก่กว่า 1,000–1,600 ปี (ศตวรรษที่ 4–13) เคยเป็นศูนย์กลางการศึกษาศาสนาคริสต์และอารามถ้ำยุคแรกที่สำคัญที่สุดแห่งหนึ่งของโลก",
+            watch: "ภาพวาดที่ห้ามพลาดด้านใน: (1) Dark Church (โบสถ์มืด) — ช่องหน้าต่างเล็กมากจนแสงแดดไม่เข้า ทำให้สีน้ำเงินและทองของภาพพระเยซูอายุกว่า 1,000 ปีสดชัดเหมือนเพิ่งวาด! (2) Snake Church — ภาพนักบุญจอร์จปราบมังกร (3) Tokalı Church — โบสถ์ถ้ำใหญ่ที่สุดและมีภาพสีน้ำเงินลาพิสลาซูลีงดงามมาก",
             todo: "ห้ามพลาด Dark Church (โบสถ์มืดที่สีภาพวาดสดชัดที่สุด), Apple Church และวิวจากจุดชมวิวมุมสูง ใช้เวลาเดินสบายๆ ~1 ชม. 20 นาที",
             route: "ขับรถ ~5 นาทีจากโรงแรม", mode: "driving", mapQuery: "Goreme Open Air Museum, Goreme, Nevsehir"
           },
@@ -401,7 +407,8 @@ const DATA = {
             id: "t2-3", time: "11:00 – 12:30", tag: "ปล่องนางฟ้า", tagType: "sight",
             title: "หุบเขาปาชาบัก (Paşabağ) & หมู่บ้านโบราณชาฟูชิน (Çavuşin)",
             short: "ชมปล่องนางฟ้าทรงเห็ดที่สูงและสมบูรณ์ที่สุด ต่อด้วยหมู่บ้านถ้ำเก่าแก่ชาฟูชิน",
-            meaning: "ปาชาบัก (Monks Valley) คือจุดที่มีหินทรงเห็ด 2–3 หัวเด่นที่สุดในคัปปาโดเกีย ส่วน Çavuşin เป็นหมู่บ้านหินโบราณริมผาที่สวยงามมาก",
+            meaning: "เกิดจากลาวาภูเขาไฟเมื่อหลายล้านปีก่อนที่หินบะซอลต์แข็งด้านบนช่วยปกป้องหินเถ้าภูเขาไฟอ่อนด้านล่างจนเกิดเป็น ‘ปล่องนางฟ้าทรงเห็ด’ สูง 15–20 เมตร ส่วนหมู่บ้าน Çavuşin มีโบสถ์นักบุญจอห์นผู้ให้บัพติศมาอายุตั้งแต่ศตวรรษที่ 5 (กว่า 1,500 ปี)",
+            watch: "จุดสังเกต: ปล่องนางฟ้า 3 หัวขนาดยักษ์กลางหุบเขา Paşabağ — ภายในเคยเป็นห้องพัก 3 ชั้นของนักบุญ Simeon ที่ปลีกวิเวกในศตวรรษที่ 5",
             todo: "เดินขึ้นทางเดินไม้ด้านบนที่ Paşabağ เพื่อถ่ายรูปมุมสูงคู่ปล่องนางฟ้า (45 นาที) แล้วแวะหมู่บ้าน Çavuşin (30 นาที)",
             route: "ขับรถ ~12 นาที", mode: "driving", mapQuery: "Pasabag Monks Valley, Avanos, Nevsehir"
           },
@@ -409,7 +416,8 @@ const DATA = {
             id: "t2-4", time: "12:45 – 14:45", tag: "มื้อกลางวัน & เซรามิก", tagType: "food",
             title: "เมืองอะวานอส: มื้อเที่ยง Bizim Ev & ชมปั้นเครื่องปั้นดินเผา",
             short: "ทานอาหารพื้นเมืองโฮมเมดและแวะเวิร์กชอปเครื่องปั้นดินเผาริมแม่น้ำแดง",
-            meaning: "เมือง Avanos มีชื่อเสียงด้านการปั้นหม้อดินสีแดงจากแม่น้ำ Kızılırmak สืบทอดมาตั้งแต่ยุคฮิตไทต์กว่า 4,000 ปี",
+            meaning: "เมือง Avanos สืบทอดศิลปะการปั้นเครื่องปั้นดินเผาต่อเนื่องยาวนานถึง 4,000 ปี ตั้งแต่ยุคจักรวรรดิฮิตไทต์ (2,000 ปีก่อนคริสตกาล) โดยใช้ดินเหนียวสีแดงอุดมแร่เหล็กจากแม่น้ำ Kızılırmak แม่น้ำที่ยาวที่สุดในตุรกี",
+            watch: "จุดสังเกต: แป้นหมุนปั้นหม้อแบบใช้ ‘เท้าถีบ’ ดั้งเดิมที่ไม่ใช้ไฟฟ้า และหม้อดินสำหรับทำ Testi Kebab",
             todo: "หลังมื้อกลางวัน แวะสตูดิโอเครื่องปั้นดินเผา 30 นาที ชมช่างปั้นหม้อด้วยแป้นหมุนเท้าแบบดั้งเดิม (ลองปั้นเองได้ด้วย!)",
             eat: "Avanos Mantı (เกี๊ยวโฮมเมด), Testi Kebab (เลือกเนื้อวัวหรือไก่), ซุปพื้นเมือง และใบองุ่นยัดไส้ (Sarma)",
             route: "ขับรถ ~8 นาที", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
@@ -450,7 +458,8 @@ const DATA = {
             id: "t3-2", time: "09:50 – 10:15", tag: "จุดถ่ายรูป", tagType: "sight",
             title: "หุบเขานกพิราบ (Pigeon Valley · 20 นาที)",
             short: "ชมหน้าผาที่เจาะเป็นรังนกพิราบโบราณนับพัน และต้นไม้ดวงตาปีศาจ (Evil Eye Tree)",
-            meaning: "ชาวคัปปาโดเกียยุคโบราณเจาะรังนกพิราบไว้บนหน้าผาเพื่อเก็บมูลนกมาทำปุ๋ยปลูกองุ่นในหุบเขา",
+            meaning: "หุบเขาอายุหลายศตวรรษที่ชาวเมืองเจาะรังนกพิราบนับพันช่องไว้บนหน้าผา ไม่ใช่แค่เพื่อเก็บมูลนกมาทำปุ๋ยปลูกองุ่น แต่ยังนำ ‘ไข่ขาวนกพิราบ’ มาผสมสีเพื่อให้ภาพวาดในโบสถ์ถ้ำติดทนนานนับพันปี!",
+            watch: "จุดสังเกต: ช่องรังนกพิราบเล็กๆ ที่ทาสีขาวรอบปากช่องเพื่อล่อนก + ต้นไม้เครื่องรางดวงตาปีศาจ (Evil Eye) โดยมีปราสาทอุชฮิซาร์เป็นฉากหลัง",
             todo: "จุดถ่ายรูปยอดฮิตกับต้นเครื่องราง Evil Eye สีน้ำเงินที่มีปราสาทอุชฮิซาร์เป็นฉากหลัง",
             route: "ขับรถ ~6 นาที", mode: "driving", mapQuery: "Pigeon Valley Viewpoint, Uchisar, Nevsehir"
           },
@@ -458,7 +467,8 @@ const DATA = {
             id: "t3-3", time: "10:30 – 11:45", tag: "หุบเขาสวยที่สุด", tagType: "sight",
             title: "หุบเขากุหลาบ & หุบเขาสีแดง (Rose & Red Valley)",
             short: "แนวผาหินสีชมพู-แดงสลับชั้น จุดชมธรรมชาติที่ได้คะแนนรีวิวสูงที่สุดในคัปปาโดเกีย (★ 4.9)",
-            meaning: "แร่ธาตุในชั้นหินภูเขาไฟทำให้หน้าผาเปลี่ยนเฉดเป็นสีชมพูกุหลาบและสีแดงเพลิงตามแสงแดด",
+            meaning: "แนวหน้าผาหินภูเขาไฟอายุกว่า 60 ล้านปี ที่แร่เหล็กและออกไซด์ในชั้นหินเปลี่ยนเฉดจากสีชมพูกุหลาบเป็นสีแดงเพลิงตามมุมแสงแดด ได้รับคะแนนรีวิวสูงที่สุดในคัปปาโดเกีย (★ 4.9)",
+            watch: "จุดสังเกต: ริ้วชั้นหินสีชมพู-แดงสลับคลื่นตามธรรมชาติ และโบสถ์ถ้ำโบราณที่ซ่อนอยู่ในหน้าผา (เช่น Cross Church ที่มีไม้กางเขนขนาดใหญ่แกะสลักติดเพดานหิน)",
             todo: "เดินชมวิวเส้นทางด้านบนที่เงียบสงบและเห็นแนวผาเป็นคลื่นสีชมพู-แดงชัดเจน",
             route: "ขับรถ ~10 นาที", mode: "driving", mapQuery: "Red Valley Viewpoint, Kizilcukur, Nevsehir"
           },
@@ -507,7 +517,8 @@ const DATA = {
             id: "t4-2", time: "11:40 – 12:40", tag: "พิพิธภัณฑ์ 360°", tagType: "sight",
             title: "Panorama 1326 Bursa Conquest Museum (★ 4.8)",
             short: "พิพิธภัณฑ์โดมพาโนรามา 360 องศาในร่มที่ใหญ่ที่สุดในโลก (60 นาที)",
-            meaning: "จำลองเหตุการณ์ปี ค.ศ. 1326 วันที่บูร์ซากลายเป็นเมืองหลวงออตโตมัน ด้วยภาพวาดรอบโดม 360° เหมือนย้อนเวลากลับไปจริง",
+            meaning: "พิพิธภัณฑ์โดมพาโนรามา 360° ในร่มที่ใหญ่ที่สุดในโลก (เส้นผ่านศูนย์กลางโดม 42 เมตร) จำลองเหตุการณ์วันที่ 6 เมษายน ค.ศ. 1326 วันที่สุลต่านออร์ฮานพิชิตเมืองบูร์ซาและสถาปนาเป็นเมืองหลวงแห่งแรกของจักรวรรดิออตโตมัน",
+            watch: "จุดสังเกต: ภาพวาดพาโนรามา 360° ด้านบนที่มีตัวละครกว่า 10,000 คน แสดงตลาด งานฝีมือ และวิถีชีวิตชาวออตโตมันเมื่อ 700 ปีก่อนแบบสมจริง",
             todo: "เดินในอาคารอุ่นๆ ชมภาพ 360° และมุมถ่ายรูปวิถีชีวิตชาวออตโตมันยุคแรก",
             route: "ขับรถ ~10 นาทีจากโรงแรม", mode: "driving", mapQuery: "Panorama 1326 Bursa Fetih Muzesi, Bursa"
           },
@@ -524,7 +535,8 @@ const DATA = {
             id: "t4-4", time: "13:50 – 14:15", tag: "สะพานโบราณ", tagType: "sight",
             title: "สะพานร้านค้า Irgandı (Irgandı Artisan Bridge)",
             short: "สะพานที่มีร้านงานฝีมืออยู่ด้านบน สร้างปี 1442 — 1 ใน 4 แห่งของโลก",
-            meaning: "สะพานหินโบราณข้ามลำธารที่มีร้านศิลปะตั้งเรียงรายคล้ายสะพาน Ponte Vecchio ที่อิตาลี",
+            meaning: "สร้างขึ้นในปี ค.ศ. 1442 (อายุกว่า 584 ปี!) ในสมัยสุลต่านมูราดที่ 2 เป็นหนึ่งในเพียง 4 สะพานร้านค้าโบราณที่หลงเหลืออยู่ในโลก (คู่กับ Ponte Vecchio ฟลอเรนซ์, Rialto เวนิส และ Lovech บัลแกเรีย)",
+            watch: "จุดสังเกต: ตัวสะพานโค้งหินพร้อมเรือนร้านค้าไม้สีเหลืองด้านบน และห้องทำงานศิลปะการวาดลวดลายบนผิวน้ำ (Ebru) กับงานเขียนอักษรวิจิตร",
             todo: "ถ่ายรูปตัวสะพานสีเหลืองจากมุมด้านข้าง และเดินชมร้านงานศิลปะลายหินอ่อน (Ebru) ด้านบน",
             route: "ขับรถ ~3 นาที", mode: "driving", mapQuery: "Irgandi Bridge, Bursa"
           },
@@ -532,7 +544,8 @@ const DATA = {
             id: "t4-5", time: "14:20 – 14:55", tag: "สถาปัตยกรรม", tagType: "sight",
             title: "สุสานสีเขียว & มัสยิดสีเขียว (Yeşil Türbe & Yeşil Cami)",
             short: "สถาปัตยกรรมกระเบื้องอิซนิกสีฟ้าเทอร์ควอยซ์อันเป็นสัญลักษณ์ของบูร์ซา",
-            meaning: "สร้างขึ้นปี 1421 เป็นผลงานชิ้นเอกของศิลปะกระเบื้องเซรามิกออตโตมันยุคต้น",
+            meaning: "สร้างเสร็จปี ค.ศ. 1421 (อายุกว่า 605 ปี) โดยสุลต่านเมห์เหม็ดที่ 1 เป็นผลงานระดับมาสเตอร์พีซของกระเบื้องเซรามิกอิซนิกยุคออตโตมันตอนต้นที่งดงามที่สุดแห่งหนึ่งในตุรกี",
+            watch: "จุดสังเกต: ผนังแปดเหลี่ยมปูกระเบื้องสีฟ้าเทอร์ควอยซ์ทั้งหลัง และซุ้มมิห์รอบ (Mihrab) กระเบื้องเคลือบสูงกว่า 10 เมตรด้านใน",
             todo: "ถ่ายรูปหน้าอาคารทรงแปดเหลี่ยมสีฟ้าเทอร์ควอยซ์และชมลวดลายกระเบื้องด้านใน",
             route: "ขับรถ ~3 นาที", mode: "driving", mapQuery: "Green Tomb, Yesil, Bursa"
           },
@@ -540,7 +553,8 @@ const DATA = {
             id: "t4-6", time: "15:05 – 16:15", tag: "มัสยิด & ตลาดไหม", tagType: "coffee",
             title: "มัสยิดใหญ่ Ulu Cami (30 นาที) & ตลาดผ้าไหม Koza Han (40 นาที)",
             short: "ชมมัสยิด 20 โดมที่มีน้ำพุอยู่กลางอาคาร แล้วเดิน 2 นาทีไปจิบชาร้อนในลานตลาดไหมโบราณ",
-            meaning: "Ulu Cami (1399) มีน้ำพุหินอ่อนใต้ช่องแสงกลางมัสยิด ส่วน Koza Han (1491) คือศูนย์กลางค้าผ้าไหมสายไหมโบราณ",
+            meaning: "มัสยิดใหญ่ Ulu Cami สร้างปี ค.ศ. 1399 (อายุ 627 ปี) จากคำสัญญาของสุลต่านบาเยซิดที่ 1 ที่จะสร้าง 20 มัสยิดแต่รวบเป็น 20 โดมใต้หลังคาเดียว ส่วน Koza Han สร้างปี 1491 (อายุ 535 ปี) เป็นตลาดค้าไหมสายไหมโบราณ 95 ห้อง (สมเด็จพระราชินีนาถเอลิซาเบธที่ 2 เคยเสด็จมาเลือกซื้อผ้าไหมที่นี่ในปี 2008!)",
+            watch: "3 จุดห้ามพลาดใน Ulu Cami: (1) น้ำพุหินอ่อนกลางมัสยิดใต้โดมเปิดรับแสงธรรมชาติ (หาดูยากมากในโลก!) (2) ป้ายอักษรวิจิตรขนาดยักษ์ 192 ชิ้นบนเสาและผนัง (3) ธรรมาสน์ไม้สัก/วอลนัท (Minber) ปี 1399 ประกอบจากไม้กว่า 6,666 ชิ้น ‘โดยไม่ใช้ตะปูหรือกาวแม้แต่ตัวเดียว’ และด้านข้างแกะสลักลวดลายคล้ายระบบสุริยะและดาวเคราะห์!",
             todo: "เดินเลือกผ้าพันคอผ้าไหมแท้ของบูร์ซา และนั่งจิบชาร้อนกลางลานหินประวัติศาสตร์ (เตรียมผ้าคลุมผมสำหรับเข้ามัสยิด)",
             eat: "ชาร้อนตุรกี (Çay), กาแฟตุรกี หรือเครื่องดื่มนมร้อน Salep ในลาน Koza Han",
             route: "ขับรถ ~6 นาที · Ulu Cami → Koza Han เดิน 2 นาที", mode: "walking", mapQuery: "Koza Han, Bursa"
@@ -549,7 +563,8 @@ const DATA = {
             id: "t4-7", time: "16:25 – 16:55", tag: "จุดชมวิวเมือง", tagType: "sight",
             title: "หอนาฬิกา Tophane & สุสานผู้ก่อตั้งออตโตมัน",
             short: "ชมสุสานสุลต่าน Osman Gazi และวิวเมืองบูร์ซายามเย็นจากลานป้อมโบราณ",
-            meaning: "จุดชมวิวมุมสูงของเมืองบูร์ซาและที่ตั้งสุสานผู้ก่อตั้งอาณาจักรออตโตมัน",
+            meaning: "ที่ประทับสุสานของสุลต่าน Osman Gazi ผู้ก่อตั้งจักรวรรดิออตโตมันอันยิ่งใหญ่ยาวนาน 600 ปี และสุลต่าน Orhan Gazi ผู้พิชิตบูร์ซา (ตั้งบนพื้นที่อารามไบแซนไทน์โบราณ) ข้างกันคือหอนาฬิกา Tophane สูง 6 ชั้น สร้างปี 1905",
+            watch: "จุดสังเกต: โลงพระศพประดับผ้าคลุมปักดิ้นทองของสุลต่านผู้ก่อตั้ง และระเบียงป้อมหินที่มองเห็นวิวเมืองบูร์ซาได้กว้างที่สุด",
             todo: "ถ่ายรูปหอนาฬิกาและวิวเมืองบูร์ซาช่วงแสงเย็น",
             route: "ขับรถ ~3 นาที", mode: "driving", mapQuery: "Tophane Clock Tower, Bursa"
           },
@@ -557,7 +572,8 @@ const DATA = {
             id: "t4-8", time: "17:10 – 22:00", tag: "อิสเคนเดอร์ & น้ำพุร้อน", tagType: "food",
             title: "มื้อค่ำ: อิสเคนเดอร์เคบับแท้ → แช่น้ำพุร้อนที่ Almira Hotel",
             short: "17:10 ทาน İskender Kebab ต้นตำรับบูร์ซา → 18:45 กลับเข้าห้องและแช่บ่อน้ำพุร้อนฟรีถึง 22:00",
-            meaning: "İskender Kebab ถือกำเนิดที่เมืองบูร์ซาในปี 1867 จากนั้นผ่อนคลายในบ่อน้ำแร่ธรรมชาติอุ่นๆ ในร่มของโรงแรม",
+            meaning: "İskender Kebab ถือกำเนิดขึ้นที่เมืองบูร์ซาในปี ค.ศ. 1867 (อายุ 159 ปี) เมื่อเชฟ İskender Efendi คิดค้นการย่างเนื้อเสียบเหล็กแนวตั้ง (Döner) เป็นครั้งแรกของโลก จากนั้นแช่น้ำพุร้อนธรรมชาติที่บูร์ซามีชื่อเสียงมาตั้งแต่ยุคโรมัน",
+            watch: "ไฮไลต์: พนักงานจะราด ‘เนยละลายเดือดๆ’ ลงบนเนื้อและแป้งพิต้าให้เห็นตรงหน้าโต๊ะ และช่วงค่ำลงแช่บ่อน้ำแร่ร้อนในร่มฟรีที่ Almira Hotel (เปิดถึง 22:00)",
             todo: "หลังมื้อค่ำพักย่อย ~45 นาทีแล้วลงแช่น้ำพุร้อน ซาวน่า หรือฮัมมัม (มีทั้งสระรวมและ Ladies Spa แยกสำหรับผู้หญิง · อย่าลืมชุดว่ายน้ำและหมวกว่ายน้ำ!)",
             eat: "Bursa İskender Kebab (เนื้อย่างสไลซ์บางบนแป้งพิต้า ราดซอสมะเขือเทศและเนยร้อนๆ ฉู่ฉ่าที่โต๊ะ ทานคู่โยเกิร์ตสด) + น้ำองุ่น Şıra",
             route: "ขับรถ ~8 นาที → กลับ Almira Hotel", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa"
@@ -573,7 +589,8 @@ const DATA = {
             id: "t5-1", time: "08:00 – 10:10", tag: "กระเช้าขึ้นภูเขา", tagType: "sight",
             title: "ออกเช้า → กระเช้า Bursa Teleferik รอบแรก 09:00 สู่โซน 2",
             short: "ออกโรงแรม 08:00–08:15 ขึ้นกระเช้ารอบแรก 09:00 แบบไม่ต้องต่อคิว สู่ยอดหิมะ 1,810 เมตร",
-            meaning: "กระเช้าลอยฟ้าที่ยาวที่สุดสายหนึ่งของโลก (9 กม.) พาลอยข้ามป่าสนหิมะขึ้นสู่ยอดเขาอูลูดาก์",
+            meaning: "ภูเขาอูลูดาก์ (สูง 2,543 ม.) ในสมัยโบราณมีชื่อว่า ‘Mysian Olympus’ ซึ่งตามตำนานกรีกโบราณเชื่อว่าเหล่าเทพเจ้าเฝ้ามองสงครามเมืองทรอยจากยอดเขานี้! ส่วนกระเช้า Bursa Teleferik ยาวถึง 9 กม. ติดอันดับยาวที่สุดในโลก",
+            watch: "จุดสังเกต: วิวเมืองบูร์ซาด้านล่างค่อยๆ เปลี่ยนเป็นป่าสนหิมะขาวโพลนตลอด 25 นาทีบนกระเช้า",
             todo: "แต่งตัวจัดเต็มกันหนาว รองเท้ากันลื่น ถุงมือ แว่นกันแดด (แสงสะท้อนหิมะจ้า) จิบชาร้อนชมหิมะแรกที่โซน 2",
             route: "ขับรถไปสถานี Teferrüç ~15 นาที", mode: "driving", mapQuery: "Bursa Teleferik Teferruc Istasyonu, Bursa"
           },
@@ -622,7 +639,8 @@ const DATA = {
             id: "t6-2", time: "สาย", tag: "ริมทะเล & ป้อมโบราณ", tagType: "sight",
             title: "เดินเล่นริมทะเลซิลิฟริ & สวนประวัติศาสตร์ Kalepark",
             short: "เดินรับลมทะเลและขึ้นสวนบนหน้าผากำแพงป้อมโบราณยุคไบแซนไทน์-ออตโตมัน",
-            meaning: "Kalepark ตั้งอยู่บนหน้าผาเหนือทะเลมาร์มารา รายล้อมด้วยซากโบราณสถานและวิวทะเลกว้างไกล",
+            meaning: "เมืองซิลิฟริมีชื่อโบราณว่า Selymbria ก่อตั้งตั้งแต่ศตวรรษที่ 7 ก่อนคริสตกาล สวน Kalepark ตั้งอยู่บนแนวกำแพงป้อมปราการยุคไบแซนไทน์และออตโตมันอายุกว่า 1,500 ปีริมหน้าผา",
+            watch: "จุดสังเกต: ซากเสาหิน แผ่นจารึกโบราณกลางแจ้ง และวิวทะเลมาร์มาราแบบพาโนรามา",
             todo: "เดินเล่นย่อยอาหารเช้าและถ่ายรูปครอบครัวกับวิวทะเลมาร์มารา",
             route: "ขับรถ ~10 นาที", mode: "driving", mapQuery: "Silivri Kalepark, Silivri, Istanbul"
           },
@@ -654,7 +672,8 @@ const DATA = {
             id: "t7-1", time: "07:45 – 11:40", tag: "เข้าสู่อิสตันบูล", tagType: "sight",
             title: "เดินทางสู่ทักซิม → ถนนอิสติกลาล & โบสถ์เซนต์แอนโทนี",
             short: "ออกซิลิฟริ 09:00 ฝากกระเป๋าที่ Elite World Taksim 10:30 แล้วเดินถนนคนเดินอิสติกลาล & โบสถ์อิฐแดง",
-            meaning: "ถนน İstiklal คือถนนสายประวัติศาสตร์ที่คึกคักที่สุดของอิสตันบูล มีรถรางสีแดงสุดคลาสสิกและโบสถ์คาทอลิกที่ใหญ่ที่สุดในเมือง (St. Anthony)",
+            meaning: "โบสถ์เซนต์แอนโทนี (St. Anthony of Padua) สร้างเสร็จปี ค.ศ. 1912 (อายุ 114 ปี) เป็นโบสถ์คาทอลิกที่ใหญ่ที่สุดในอิสตันบูล ออกแบบสไตล์เวนิสนีโอโกธิกด้วยอิฐสีแดง — พระสันตะปาปาจอห์นที่ 23 เคยเทศนาที่นี่นานถึง 10 ปี!",
+            watch: "จุดสังเกต: ลานด้านหน้าอิฐแดงทรงโค้ง กระจกสี และบรรยากาศสงบใจกลางถนนอิสติกลาลที่คึกคัก",
             todo: "เดินทางราบสบายๆ แวะถ่ายรูปหน้าโบสถ์อิฐแดงและรถรางสีแดง",
             route: "รถตู้ส่วนตัว ~1.5 ชม. → เดินราบ 10 นาที", mode: "walking", mapQuery: "Church of St. Anthony of Padua, Istiklal Caddesi, Beyoglu"
           },
@@ -680,7 +699,8 @@ const DATA = {
             id: "t7-4", time: "13:30 – 14:15", tag: "กาลาตา & คาราคอย", tagType: "coffee",
             title: "หอคอยกาลาตา (10 น.) → ซอยร่ม (10 น.) → İstanbul Kitapçısı (20 น.)",
             short: "เดินลงเนินผ่านหอคอยกาลาตา แวะซอยร่มหลากสี และร้านหนังสือริมน้ำท่าเรือคาราคอย",
-            meaning: "เส้นทางเดินลงเนินสุดคลาสสิกจากยุคเจนัว (หอคอยกาลาตาปี 1348) ลงสู่ย่านท่าเรือสุดฮิป Karaköy",
+            meaning: "หอคอยกาลาตา (Galata Tower) สร้างปี ค.ศ. 1348 (อายุ 678 ปี) สูง 67 เมตร โดยชาวเจนัวในชื่อ ‘หอคอยแห่งพระคริสต์’ ตามตำนานปี 1632 นักประดิษฐ์ Hezarfen Ahmed Çelebi เคยสวมปีกจำลองกระโดดจากยอดหอนี้ร่อนข้ามช่องแคบบอสฟอรัสไปฝั่งเอเชียได้สำเร็จ!",
+            watch: "จุดสังเกต: ยอดหลังคาทรงกรวยของหอคอยกาลาตาจากจัตุรัสหน้าหอ + ซอยร่มสีสันสดใส Hoca Tahsin และวิวอ่าวโกลเดนฮอร์นที่ร้านหนังสือท่าเรือ",
             todo: "ถ่ายรูปหน้าหอคอยกาลาตา → ซอยร่ม Hoca Tahsin → ร้านหนังสือวิวอ่าวโกลเดนฮอร์น (ต้องถึงท่าเรือ Eminönü ภายใน 14:20!)",
             route: "เดินลงเนินสบายๆ 5 + 5 + 4 นาที", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
           },
@@ -688,7 +708,8 @@ const DATA = {
             id: "t7-5", time: "14:40 – 16:40", tag: "ล่องเรือ 2 ชม. · รอบเดียว/วัน", tagType: "imp", critical: true,
             title: "ล่องเรือช่องแคบบอสฟอรัส 2 ชั่วโมง (Şehir Hatları · Eminönü)",
             short: "ล่องเรือชมสองทวีป (ยุโรป-เอเชีย) ผ่านพระราชวัง สะพานแขวน 2 แห่ง ป้อมโบราณ และหอคอยไมเดน",
-            meaning: "ช่องแคบบอสฟอรัสคือสายน้ำที่แบ่งทวีปยุโรปและเอเชียออกจากกัน ชมพระราชวัง Dolmabahçe, มัสยิด Ortaköy, ป้อม Rumeli และบ้านริมน้ำสุดหรู",
+            meaning: "ช่องแคบบอสฟอรัสยาว ~30 กม. เป็นเส้นแบ่งธรรมชาติระหว่างทวีปยุโรปและทวีปเอเชีย ตลอด 2 ชม. จะผ่านแลนด์มาร์กสำคัญทางประวัติศาสตร์นับพันปีทั้งสองฝั่งน้ำ",
+            watch: "จุดที่ต้องมอง 2 ฝั่งเรือ: พระราชวัง Dolmabahçe (วังหรูยุคปลายออตโตมัน), มัสยิด Ortaköy, สะพานข้ามทวีป 2 แห่ง, ป้อม Rumeli (สร้างปี 1452 ในเวลาแค่ 4 เดือนก่อนยึดคอนสแตนติโนเปิล!), พระราชวัง Beylerbeyi และหอคอย Maiden’s Tower",
             todo: "มีแค่วันละ 1 รอบเท่านั้น (14:40) เตรียมเสื้อโค้ท หมวก ผ้าพันคอให้พร้อม ลมบนดาดฟ้าหนาวแต่วิวสวยระดับโลก จิบชาร้อนบนเรือฟินมาก!",
             route: "เดิน 8 นาที หรือรถราง T1 (1 ป้าย)", mode: "transit", mapQuery: "Sehir Hatlari Eminonu Bogaz Iskelesi, Fatih, Istanbul"
           },
@@ -696,7 +717,8 @@ const DATA = {
             id: "t7-6", time: "16:50 – 17:45", tag: "ปิดวันอาทิตย์!", tagType: "imp", critical: true,
             title: "ตลาดแกรนด์บาซาร์ (Grand Bazaar · 55 นาที)",
             short: "เดินชมตลาดในร่มโบราณอายุกว่า 560 ปี โคมไฟโมเสก เครื่องเทศ และของฝาก",
-            meaning: "ก่อตั้งปี 1461 เป็นหนึ่งในตลาดในร่มที่เก่าแก่และใหญ่ที่สุดในโลก มีร้านค้ากว่า 4,000 ร้านใต้หลังคาโค้ง",
+            meaning: "ก่อตั้งในปี ค.ศ. 1461 (อายุ 565 ปี!) โดยสุลต่านเมห์เหม็ดผู้พิชิต เป็นหนึ่งในศูนย์การค้าในร่มที่เก่าแก่และใหญ่ที่สุดในโลก ครอบคลุม 61 ซอย มีประตูเข้า-ออก 22 ประตู และร้านค้ากว่า 4,000 ร้าน",
+            watch: "จุดสังเกต: เพดานโค้งเพนต์ลวดลายออตโตมันบนถนนสายหลัก Kalpakçılar และซอยโคมไฟโมเสกสีสันละลานตา",
             todo: "ตลาดปิดทุกวันอาทิตย์ วันเสาร์นี้จึงเป็นโอกาสเดียว เดินชมซอยโคมไฟสีสันสดใสและขนม Turkish Delight",
             route: "รถราง T1 (ไปทาง Bağcılar · 2 ป้าย · 6 นาที)", mode: "transit", mapQuery: "Grand Bazaar, Beyazit, Fatih, Istanbul"
           },
@@ -704,7 +726,8 @@ const DATA = {
             id: "t7-7", time: "18:20 – 19:00", tag: "จุดถ่ายรูปห้ามพลาด", tagType: "sight",
             title: "ถ่ายรูปยามค่ำ: มัสยิดออร์ตาคอย & สะพานบอสฟอรัส (Ortaköy Mosque)",
             short: "มุมถ่ายรูปสุดไอคอนิกของมัสยิดริมน้ำสีทองใต้แสงไฟสะพานข้ามทวีป",
-            meaning: "มัสยิดสไตล์บาโรกริมช่องแคบสร้างปี 1854 ยามค่ำคืนเมื่อไฟสะพานเปิดสว่างจะสวยเหมือนโปสการ์ด",
+            meaning: "มัสยิดออร์ตาคอย (Büyük Mecidiye Camii) สร้างปี ค.ศ. 1854 (อายุ 172 ปี) โดยสถาปนิกชาวอาร์เมเนีย Nigoğos Balyan ในสไตล์นีโอบาโรก ออกแบบหน้าต่างสูงโปร่งเป็นพิเศษเพื่อรับแสงสะท้อนจากผืนน้ำบอสฟอรัส",
+            watch: "จุดสังเกต: ลวดลายหินแกะสลักละเอียดอ่อนสีทองตัดกับแสงไฟ LED หลากสีของสะพาน 15 July Martyrs Bridge ด้านหลัง",
             todo: "เปิดโหมดกลางคืน (Night Mode) ถ่ายให้เห็นทั้งตัวมัสยิดและสะพานไฟหลากสีด้านหลัง",
             route: "T1 ไป Kabataş (20 น.) + แท็กซี่ใหญ่ 1 คัน (10 น.)", mode: "transit", mapQuery: "Buyuk Mecidiye Camii, Ortakoy, Besiktas, Istanbul"
           },
@@ -712,7 +735,8 @@ const DATA = {
             id: "t7-8", time: "19:30 – 21:00", tag: "อาหารวังออตโตมัน", tagType: "food",
             title: "มื้อค่ำ: Hacı Abdullah (1888) → เข้าพัก Elite World Taksim",
             short: "ตรงจากออร์ตาคอยมาทานอาหารวังออตโตมันดั้งเดิม แล้วเดิน 8 นาทีเข้าพักที่โรงแรม",
-            meaning: "ร้านอาหารประวัติศาสตร์เปิดตั้งแต่ปี 1888 ด้วยพระบรมราชานุญาตของสุลต่าน เสิร์ฟสูตรอาหารชาววังแท้ๆ",
+            meaning: "Hacı Abdullah ก่อตั้งในปี ค.ศ. 1888 (อายุ 138 ปี) ด้วยใบอนุญาตอย่างเป็นทางการจากสุลต่านอับดุลฮามิดที่ 2 เป็นร้านอาหารตำรับชาววังออตโตมันที่เก่าแก่และน่าเชื่อถือที่สุดแห่งหนึ่งของอิสตันบูล",
+            watch: "จุดสังเกต: โหลผลไม้เชื่อมดอง (Komposto) หลากสีเรียงเต็มชั้นและตู้โชว์อาหารตุ๋นชาววังที่เดินชี้เลือกได้ทันที",
             todo: "สามารถเดินดูอาหารจากตู้กระจกหน้าร้านแล้วชี้เลือกได้เลย ทานเสร็จเดินกลับโรงแรมแค่ 8 นาที",
             eat: "Hünkar Beğendi (เนื้อตุ๋นบนมะเขือม่วงบดครีมชีส — ห้ามพลาด!), ขาแกะ/เนื้ออบนุ่ม, ข้าวหมกถั่ว (İç Pilav), ผลไม้เชื่อมคอมโปโต และขนมฟักทอง/ควินซ์",
             route: "แท็กซี่ใหญ่ ~18 นาที → เดินกลับโรงแรม 8 นาที", mode: "driving", mapQuery: "Haci Abdullah Lokantasi, Atif Yilmaz Caddesi, Beyoglu, Istanbul"
@@ -728,7 +752,8 @@ const DATA = {
             id: "t8-1", time: "08:00 – 11:30", tag: "พระราชวังออตโตมัน", tagType: "sight",
             title: "อาหารเช้า → พระราชวังทอปกาปึ & ฮาเร็ม (Topkapı Palace)",
             short: "นั่งรถรางไปถึงตอนเปิด 09:00 หลีกเลี่ยงคิว ชมลานทั้ง 4 ฮาเร็ม ห้องสมบัติ และวิวบอสฟอรัส",
-            meaning: "พระราชวังหลักที่สุลต่านออตโตมันประทับและปกครองอาณาจักรยาวนานเกือบ 400 ปี",
+            meaning: "พระราชวังทอปกาปึสร้างปี ค.ศ. 1460–1478 (อายุ ~550 ปี) เป็นที่ประทับหลักและศูนย์กลางปกครองของสุลต่านออตโตมัน 25 พระองค์ยาวนานเกือบ 400 ปี ประกอบด้วย 4 ลานกว้างและห้องหับหลายร้อยห้อง",
+            watch: "4 จุดห้ามพลาดด้านใน: (1) โซนฮาเร็ม (กว่า 300 ห้อง — ชม ‘ถนนทองคำ’ และห้องโถงสุลต่านปูกระเบื้องอิซนิก) (2) ห้องสมบัติ — เพชร Spoonmaker’s Diamond ขนาด 86 กะรัต และกริชประดับมรกต Topkapı Dagger (3) ห้องพระบรมสารีริกธาตุและของศักดิ์สิทธิ์ (4) ศาลารับลมสีทอง (İftariye) ในลานที่ 4 วิวช่องแคบสวยที่สุด!",
             todo: "ห้ามพลาดโซนฮาเร็มที่ตกแต่งกระเบื้องวิจิตร ห้องสมบัติ (เพชร Spoonmaker’s Diamond) และระเบียงวิวช่องแคบในลานที่ 4",
             route: "F1 Kabataş + รถราง T1 (7 ป้าย · ~22 นาที)", mode: "transit", mapQuery: "Topkapi Palace Museum, Fatih, Istanbul"
           },
@@ -736,7 +761,8 @@ const DATA = {
             id: "t8-2", time: "11:35 – 12:30", tag: "เข้าชมด้านใน", tagType: "sight",
             title: "เข้าชมฮาเกียโซเฟีย (ชั้นบน) & ถ่ายรูปด้านนอกมัสยิดสีน้ำเงิน",
             short: "ขึ้นชมระเบียงชั้นบนของฮาเกียโซเฟีย (45 นาที) และถ่ายรูปด้านนอก Blue Mosque (10 นาที)",
-            meaning: "Hagia Sophia สร้างปี ค.ศ. 537 อายุเกือบ 1,500 ปี เคยเป็นมหาวิหารคริสต์ที่ใหญ่ที่สุดในโลกก่อนเปลี่ยนเป็นมัสยิด ส่วน Blue Mosque โดดเด่นด้วยหออะซาน 6 หอ",
+            meaning: "ฮาเกียโซเฟีย (Hagia Sophia) สร้างเสร็จปี ค.ศ. 537 (อายุ 1,489 ปี!) โดยจักรพรรดิจัสติเนียน ใช้คนงาน 10,000 คนสร้างเสร็จในเวลาเพียง 5 ปี เป็นมหาวิหารที่ใหญ่และศักดิ์สิทธิ์ที่สุดของโลกคริสต์ยาวนานเกือบ 1,000 ปี ก่อนเปลี่ยนเป็นมัสยิดในปี 1453 โดมยักษ์สูง 56 ม. ยืนหยัดผ่านแผ่นดินไหวมานับพันปี! ส่วน Blue Mosque สร้างปี 1616 (อายุ 410 ปี) เป็นมัสยิดแรกที่มีหออะซาน 6 หอ และตกแต่งด้วยกระเบื้องสีน้ำเงินกว่า 20,000 แผ่น",
+            watch: "5 สมบัติห้ามพลาดบน ‘ระเบียงชั้นบน’ ของฮาเกียโซเฟีย: (1) โมเสก Deësis (ปี 1261) — ภาพพระเยซูที่สีหน้าสมจริงเปี่ยมอารมณ์ที่สุดชิ้นหนึ่งของโลกศิลปะ (2) โมเสกจักรพรรดินี Zoe (ศตวรรษที่ 11) — สังเกตใบหน้าพระสวามีที่ถูกเปลี่ยนถึง 3 ครั้งตามสามีใหม่! (3) โมเสก Komnenos (ปี 1122) — พระแม่มารีกับพระกุมารเยซู (4) รอยสลักไวกิ้ง ‘Halfdan’ อายุ 1,100 ปีบนราวหินอ่อน (ทหารรับจ้างไวกิ้งของจักรพรรดิแอบสลักชื่อไว้!) (5) แผ่นป้ายอักษรอาหรับกลมยักษ์เส้นผ่านศูนย์กลาง 7.5 ม. และภาพเทวทูต Seraphim 4 องค์ใต้โดม",
             todo: "ชมภาพโมเสกทองคำไบแซนไทน์และโดมยักษ์จากชั้นบน จากนั้นเดินออกมาถ่ายรูปคู่กับ Blue Mosque ที่สวนตรงกลาง",
             route: "เดินราบ 4 นาที", mode: "walking", mapQuery: "Hagia Sophia Grand Mosque, Sultanahmet, Fatih, Istanbul"
           },
@@ -744,7 +770,8 @@ const DATA = {
             id: "t8-3", time: "12:35 – 13:15", tag: "สิ่งมหัศจรรย์ใต้ดิน", tagType: "sight",
             title: "อ่างเก็บน้ำใต้ดินเยเรบาตัน (Basilica Cistern · 40 นาที)",
             short: "เดินชมเสาหินโรมัน 336 ต้นที่ส่องไฟสวยงามและเศียรเมดูซ่าใต้ดิน",
-            meaning: "อ่างเก็บน้ำใต้ดินขนาดมหึมาสร้างปี ค.ศ. 532 เพื่อส่งน้ำเข้าพระราชวังใหญ่ แสงไฟด้านในสวยและอุ่นสบาย",
+            meaning: "อ่างเก็บน้ำใต้ดินเยเรบาตัน (Basilica Cistern) สร้างปี ค.ศ. 532 (อายุ 1,494 ปี!) โดยจักรพรรดิจัสติเนียนเพื่อเก็บน้ำจืดได้มากถึง 80,000 ตันส่งเข้าสู่พระราชวังใหญ่ มีเสาหินอ่อนโรมันสูง 9 เมตรเรียงรายถึง 336 ต้น",
+            watch: "2 จุดห้ามพลาดด้านใน: (1) เศียรเมดูซ่า (Medusa Heads) ขนาดยักษ์ 2 ชิ้นที่มุมลึกสุด — ช่างโบราณวาง ‘กลับหัว’ และ ‘ตะแคง’ เพื่อปรับระดับความสูงเสาและเชื่อว่าเพื่อสะกดคำสาปสายตาเมดูซ่า (2) เสาเจ้าน้ำตา (Weeping Column) — มีลายหยดน้ำตาและชื้นตลอดเวลา เชื่อว่าสร้างเพื่อรำลึกถึงแรงงานที่เสียชีวิตระหว่างการก่อสร้าง",
             todo: "เดินไปด้านในสุดเพื่อถ่ายรูปกับเสาหินเศียรเมดูซ่ากลับหัวและตะแคง",
             route: "เดินราบ 3 นาที", mode: "walking", mapQuery: "Basilica Cistern, Yerebatan Caddesi, Fatih, Istanbul"
           },
@@ -752,7 +779,8 @@ const DATA = {
             id: "t8-4", time: "13:20 – 14:10", tag: "มื้อกลางวัน · 1920", tagType: "food",
             title: "มื้อเที่ยง: Tarihi Sultanahmet Köftecisi (สูตรเก่าแก่ตั้งแต่ 1920)",
             short: "ร้านมีตบอลย่างระดับตำนานเปิดมากว่า 100 ปี เดินจากเยเรบาตันเพียง 2 นาที",
-            meaning: "ร้านยอดฮิตของทั้งคนอิสตันบูลและนักท่องเที่ยว รสชาติสะอาด อร่อย รวดเร็ว และอยู่ติดเส้นทางเดินพอดี",
+            meaning: "เปิดให้บริการตั้งแต่ปี ค.ศ. 1920 (อายุ 106 ปี!) สืบทอดสูตรมีตบอลย่างดั้งเดิมมาแล้ว 4 รุ่นในครอบครัวเดียวกัน เป็นร้านประวัติศาสตร์คู่ย่านสุลต่านอาห์เมต",
+            watch: "จุดสังเกต: ตกแต่งเรียบง่ายคลาสสิกและเสิร์ฟเร็วมาก ทานคู่พริกบดซอสเผ็ดประจำร้าน (Acı Sos) จะยิ่งอร่อย",
             todo: "อิ่มอร่อยใน 45 นาที แล้วเดินต่ออีก 5 นาทีไปถ่ายรูปกับนกนางนวล",
             eat: "Sultanahmet Köfte (มีตบอลเนื้อย่างฉ่ำๆ), Piyaz (สลัดถั่วขาวน้ำสลัดงา-น้ำส้มสายชู), ซุปถั่วเลนทิล และขนมหวาน İrmik Helvası (ขนมเซโมลินาอุ่นๆ)",
             route: "เดินราบ 2 นาที", mode: "walking", mapQuery: "Tarihi Sultanahmet Koftecisi Selim Usta, Divanyolu, Fatih, Istanbul"
@@ -770,7 +798,8 @@ const DATA = {
             id: "t8-6", time: "16:00 – 18:45", tag: "ข้ามทวีปสู่เอเชีย", tagType: "coffee",
             title: "เรือเฟอร์รี่สู่ฝั่งเอเชีย คาดิคอย (Kadıköy) & ย่านโมดา (Moda)",
             short: "นั่งเรือรอบ 16:00 ผ่านหอคอยไมเดน เดินตลาดท้องถิ่น จิบกาแฟย่านโมดา และเดินถนน Bahariye ยามค่ำ",
-            meaning: "Kadıköy & Moda คือฝั่งเอเชียที่ให้ฟีลชีวิตจริงของคนอิสตันบูล เต็มไปด้วยร้านกาแฟเก๋ๆ และร้านอาหารท้องถิ่น",
+            meaning: "ระหว่างล่องเรือข้ามจากยุโรปสู่เอเชียจะผ่าน ‘หอคอยไมเดน’ (Maiden’s Tower) เกาะเล็กกลางน้ำที่มีประวัติศาสตร์ยาวนานกว่า 2,500 ปี (ตั้งแต่ 410 ปีก่อนคริสตกาล) พร้อมตำนานเจ้าหญิงที่ถูกซ่อนในหอคอยเพื่อหนีคำทำนายงูกัด",
+            watch: "จุดสังเกต: ถ่ายรูปหอคอยไมเดนจากกาบเรือฝั่งซ้าย และอาคารสถานีรถไฟโบราณ Haydarpaşa สไตล์เยอรมันเมื่อเรือเข้าเทียบท่า Kadıköy",
             todo: "นั่งดาดฟ้าเรือถ่ายรูป Maiden’s Tower ฝั่งเอเชียแวะ Story Coffee หรือ Fazıl Bey แล้วเดินถนน Bahariye ประดับไฟ",
             eat: "กาแฟดริป/ลาเต้ที่ Story Coffee หรือกาแฟตุรกีกลิ่นมาสติกที่ร้านเก่าแก่ Fazıl Bey พร้อมขนมเตอร์กิชดีไลต์",
             route: "T1 ไป Eminönü (5 นาที) → เรือ 16:00 (20 นาที)", mode: "transit", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
@@ -861,7 +890,8 @@ const DATA = {
             id: "t1-3", time: "17:55 – 18:25", tag: "Fotoğraf Durağı", tagType: "sight",
             title: "Gece Işıklı Uçhisar Kalesi (Uçhisar Castle)",
             short: "Gece altın ışıklarıyla aydınlatılan doğal kaya kalesi önünde 15–20 dk fotoğraf",
-            meaning: "Kapadokya’nın en yüksek doğal kaya kalesi; tarihte gözetleme kulesi ve sığınak olarak kullanıldı.",
+            meaning: "Kapadokya’nın en yüksek doğal kaya kalesi (~60 m yükseklik, denizden ~1.350 m). Roma–Bizans döneminden kalma 1.500+ yıllık gözetleme kalesi; içinde yüzlerce oyma oda ve tünel bulunur.",
+            watch: "Dikkat edilecek detay: Gece projektörleriyle aydınlanan dev kaya cephesindeki yüzlerce oyma pencere ve altındaki vadi ışıkları.",
             todo: "Tırmanış yok; ön meydandan telefonun Gece Modu’nda hem kale hem vadi ışıklarını harika çekebilirsiniz.",
             route: "Otelden araçla ~10 dk", mode: "driving", mapQuery: "Uchisar Castle, Uchisar, Nevsehir"
           },
@@ -893,7 +923,8 @@ const DATA = {
             id: "t2-2", time: "09:20 – 10:45", tag: "UNESCO", tagType: "sight",
             title: "Göreme Açık Hava Müzesi",
             short: "Volkanik kayalara oyulmuş tarihi manastırlar, kiliseler ve Bizans freskleri",
-            meaning: "4.–13. yüzyıllar arasında ilk Hristiyan rahiplerin eğitim merkezi olmuş UNESCO Dünya Mirası.",
+            meaning: "UNESCO Dünya Mirası (1985), 1.000–1.600 yıllık (4.–13. yy) erken Hristiyanlık manastır eğitim kompleksi — Aziz Basil’in manastır sistemini başlattığı yer.",
+            watch: "İçeride mutlaka dikkat edilecek çizimler: (1) Karanlık Kilise — penceresi çok küçük olduğu için güneş girmemiş, 1.000 yıllık mavi ve altın Hz. İsa freskleri ilk günkü gibi canlı! (2) Yılanlı Kilise — ejderhayı öldüren Aziz George freski. (3) Tokalı Kilise — en büyük kaya kilisesi ve lapis lazuli mavisi freskler.",
             todo: "Karanlık Kilise (freskleri en canlı olan), Elmalı Kilise ve üst seyir terasını mutlaka görün (~1 sa 20 dk).",
             route: "Otelden araçla ~5 dk", mode: "driving", mapQuery: "Goreme Open Air Museum, Goreme, Nevsehir"
           },
@@ -901,7 +932,8 @@ const DATA = {
             id: "t2-3", time: "11:00 – 12:30", tag: "Peri Bacaları", tagType: "sight",
             title: "Paşabağ (Rahipler Vadisi) & Çavuşin Eski Köy",
             short: "En uzun mantar başlı peri bacaları (45 dk) ve kayalara oyulmuş tarihi Çavuşin köyü (30 dk)",
-            meaning: "Paşabağ iki-üç başlı dev mantar peri bacalarıyla ünlü; Çavuşin ise yamaca oyulmuş eski mağara evleriyle çok fotojenik.",
+            meaning: "Milyonlarca yıl önce üstteki sert bazalt şapkaların alttaki yumuşak volkanik tüfü korumasıyla oluşmuş 15–20 metrelik mantar peri bacaları. Çavuşin ise 5. yüzyıldan (1.500+ yıllık) Vaftizci Yahya Kilisesi’ne sahip eski kaya köyü.",
+            watch: "Dikkat edilecek detay: Paşabağ ortasındaki üç başlı dev peri bacasının içinde 5. yy’da münzevi yaşam süren Aziz Simeon’un 3 katlı kaya hücresi bulunur.",
             todo: "Paşabağ’da üst ahşap yola çıkıp peri bacalarına tepeden fotoğraf çekin.",
             route: "Araçla ~12 dk", mode: "driving", mapQuery: "Pasabag Monks Valley, Avanos, Nevsehir"
           },
@@ -909,7 +941,8 @@ const DATA = {
             id: "t2-4", time: "12:45 – 14:45", tag: "Öğle & Çömlek", tagType: "food",
             title: "Avanos: Bizim Ev Öğle Yemeği & Çömlek Atölyesi",
             short: "Ev yapımı yöresel yemekler ve Kızılırmak kenarında geleneksel çömlek yapımı",
-            meaning: "Avanos, Hititlerden beri 4.000 yıldır Kızılırmak’ın kırmızı kiliyle çömlekçiliğin merkezi.",
+            meaning: "Avanos, MÖ 2000 Hitit döneminden beri tam 4.000 yıldır kesintisiz çömlekçilik merkezi. Türkiye’nin en uzun nehri Kızılırmak’ın demir oksitli kırmızı kili kullanılır.",
+            watch: "Dikkat edilecek detay: Elektrikli değil, ustaların ayakla çevirdiği geleneksel çarkta canlı çömlek şekillendirmesi ve testi kebabı çömlekleri.",
             todo: "Yemekten sonra 30 dk çömlek atölyesinde ayakla dönen çarkta canlı çömlek yapımını izleyin (isteyen deneyebilir!).",
             eat: "Avanos Mantısı, Testi Kebabı (dana veya tavuk), yöresel çorba ve yaprak sarma",
             route: "Araçla ~8 dk", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
@@ -950,7 +983,8 @@ const DATA = {
             id: "t3-2", time: "09:50 – 10:15", tag: "Fotoğraf", tagType: "sight",
             title: "Güvercinlik Vadisi (Pigeon Valley · 20 dk)",
             short: "Kayalara oyulmuş binlerce güvercin yuvası ve meşhur nazar boncuklu ağaç",
-            meaning: "Eskiden bağlara doğal gübre toplamak için kayalara binlerce güvercin yuvası oyulmuş.",
+            meaning: "Yüzyıllarca kayalara oyulmuş binlerce güvercin yuvası — güvercin gübresi Kapadokya bağları için doğal gübre, yumurta akı ise kilise fresklerinin boyasını bin yıl koruyan sabitleyici olarak kullanılırdı!",
+            watch: "Dikkat edilecek detay: Güvercinleri çekmek için beyaz kireçle boyanmış yuva ağızları + nazar boncuklu ağaç ve arkada Uçhisar Kalesi kadrajı.",
             todo: "Mavi nazar boncuklu ağaç ve arkada Uçhisar Kalesi kadrajıyla fotoğraf çekin.",
             route: "Araçla ~6 dk", mode: "driving", mapQuery: "Pigeon Valley Viewpoint, Uchisar, Nevsehir"
           },
@@ -958,7 +992,8 @@ const DATA = {
             id: "t3-3", time: "10:30 – 11:45", tag: "En Güzel Vadi", tagType: "sight",
             title: "Güllüdere & Kızılçukur Vadisi (Rose & Red Valley)",
             short: "Kapadokya’nın en yüksek puanlı doğa harikası (★ 4.9) — pembe ve kızıl kayalıklar",
-            meaning: "Volkanik kaya katmanlarındaki mineraller sayesinde gün ışığında gül pembesi ve kızıla dönen vadi.",
+            meaning: "60 milyon yıllık volkanik tüf katmanlarındaki demir ve mineral oksitlenmesi sayesinde güneş açısına göre gül pembesinden kızıla dönen, Kapadokya’nın en yüksek puanlı doğa harikası (★ 4.9).",
+            watch: "Dikkat edilecek detay: Dalga şeklindeki pembe-kızıl kaya tabakaları ve kayalara gizlenmiş eski kiliseler (tavanına dev haç oyulmuş Haçlı Kilise).",
             todo: "Üst patikadan sakin yürüyüş yapıp dalgalı pembe-kızıl kayalıkları fotoğraflayın.",
             route: "Araçla ~10 dk", mode: "driving", mapQuery: "Red Valley Viewpoint, Kizilcukur, Nevsehir"
           },
@@ -1007,7 +1042,8 @@ const DATA = {
             id: "t4-2", time: "11:40 – 12:40", tag: "360° Müze", tagType: "sight",
             title: "Panorama 1326 Bursa Fetih Müzesi (★ 4.8)",
             short: "Dünyanın en büyük tam panoramik 360° kapalı kubbe müzesi (60 dk)",
-            meaning: "1326’da Bursa’nın Osmanlı başkenti oluşunu 360° dev kubbede canlı gibi anlatıyor.",
+            meaning: "42 metre çapıyla dünyanın en büyük tam panoramik (360°) kapalı kubbe müzesi. 6 Nisan 1326’da Orhan Gazi’nin Bursa’yı fethettiği günü ve 700 yıl önceki ilk Osmanlı başkentini canlandırır.",
+            watch: "Dikkat edilecek detay: Üst 360° kubbe salonunda yaklaşık 10.000 insan figürüyle 14. yy çarşıları, zanaatkarlar ve Bursa surları.",
             todo: "Sıcak kapalı binada 360° kubbe katını gezip fotoğraf çekin.",
             route: "Otelden araçla ~10 dk", mode: "driving", mapQuery: "Panorama 1326 Bursa Fetih Muzesi, Bursa"
           },
@@ -1024,7 +1060,8 @@ const DATA = {
             id: "t4-4", time: "13:50 – 14:15", tag: "Tarihi Köprü", tagType: "sight",
             title: "Irgandı Çarşılı Köprü (1442)",
             short: "Üzerinde el sanatları dükkanları olan dünyada yalnızca 4 köprüden biri",
-            meaning: "İtalya’daki Ponte Vecchio benzeri, 15. yüzyıl çarşılı taş köprü.",
+            meaning: "1442 yılında (584 yaşında!) II. Murad döneminde yapılmış — dünyada üzerinde çarşı bulunan sadece 4 köprüden biri (Floransa Ponte Vecchio, Venedik Rialto, Bulgaristan Lofça ve Bursa Irgandı).",
+            watch: "Dikkat edilecek detay: Taş kemer üzerindeki sarı ahşap çarşı sırası ve üstteki ebru/hat sanatı atölyeleri.",
             todo: "Sarı ahşap köprüyü yandan fotoğraflayıp üstündeki ebru/sanat dükkanlarına göz atın.",
             route: "Araçla ~3 dk", mode: "driving", mapQuery: "Irgandi Bridge, Bursa"
           },
@@ -1032,7 +1069,8 @@ const DATA = {
             id: "t4-5", time: "14:20 – 14:55", tag: "Mimari", tagType: "sight",
             title: "Yeşil Türbe & Yeşil Cami (1421)",
             short: "Bursa’nın simgesi turkuaz İznik çinili sekizgen türbe ve cami",
-            meaning: "Erken Osmanlı seramik ve çini sanatının başyapıtı.",
+            meaning: "1421 yılında (605 yaşında) Çelebi Mehmed tarafından yaptırılan, erken Osmanlı İznik çini ve seramik sanatının zirvesi.",
+            watch: "Dikkat edilecek detay: Sekizgen turkuaz çini dış cephe ve içerideki 10 metrelik görkemli çini mihrap.",
             todo: "Turkuaz dış cephe önünde fotoğraf çekip içindeki çinileri görün.",
             route: "Araçla ~3 dk", mode: "driving", mapQuery: "Green Tomb, Yesil, Bursa"
           },
@@ -1040,7 +1078,8 @@ const DATA = {
             id: "t4-6", time: "15:05 – 16:15", tag: "Cami & İpek Hanı", tagType: "coffee",
             title: "Ulu Cami (30 dk) & Koza Han İpek Çarşısı (40 dk)",
             short: "İçinde şadırvan olan 20 kubbeli Ulu Cami ve hemen yanında 1491 İpek Yolu hanında çay",
-            meaning: "Ulu Cami (1399) benzersiz 20 kubbesiyle, Koza Han (1491) ise tarihi ipek ticareti avlusuyla ünlü.",
+            meaning: "Ulu Cami 1399 yapımı (627 yaşında): Yıldırım Bayezid ‘20 cami yaptıracağım’ adağını tek çatı altında 20 kubbeyle tutmuştur. Koza Han (1491, 535 yaşında) ise 95 odalı tarihi İpek Yolu hanı (Kraliçe II. Elizabeth 2008’de ipek şalını buradan aldı!).",
+            watch: "Ulu Cami’de mutlaka gör: (1) Caminin tam ortasında açık gökyüzü kubbesi altında mermer şadırvan (dünyada çok nadir!) (2) Duvarlardaki 192 dev hat levhası (3) 1399 yapımı ceviz minber: 6.666 parça ahşap ‘tek çivi ve tutkal olmadan’ geçme tekniğiyle yapılmış, yan yüzünde Güneş Sistemi ve gezegen kabartmaları oyulmuştur!",
             todo: "Gerçek Bursa ipek şallarına bakın ve avluda sıcak çay/salep için (cami için başörtüsü).",
             eat: "Koza Han avlusunda Türk çayı, Türk kahvesi veya sıcak kış salebi",
             route: "Araçla ~6 dk · Ulu Cami → Koza Han yürüyerek 2 dk", mode: "walking", mapQuery: "Koza Han, Bursa"
@@ -1049,7 +1088,8 @@ const DATA = {
             id: "t4-7", time: "16:25 – 16:55", tag: "Şehir Manzarası", tagType: "sight",
             title: "Tophane Saat Kulesi & Osman Gazi Türbesi",
             short: "Osmanlı kurucularının türbeleri ve akşamüstü Bursa panoraması",
-            meaning: "Osmanlı İmparatorluğu’nun kurucusu Osman Gazi’nin türbesi ve şehri gören tarihi sur terası.",
+            meaning: "600 yıllık imparatorluğu kuran Osman Gazi ve Bursa fatihi Orhan Gazi’nin türbeleri (eski Bizans Gümüşlü Kümbet alanı üzerinde). Yanındaki 6 katlı Tophane Saat Kulesi 1905 yapımı.",
+            watch: "Dikkat edilecek detay: Kurucu padişah sandukaları ve sur terasından tüm Bursa ovası panoraması.",
             todo: "Saat Kulesi ve Bursa ovası manzaralı akşamüstü fotoğrafları.",
             route: "Araçla ~3 dk", mode: "driving", mapQuery: "Tophane Clock Tower, Bursa"
           },
@@ -1057,7 +1097,8 @@ const DATA = {
             id: "t4-8", time: "17:10 – 22:00", tag: "İskender & Termal", tagType: "food",
             title: "Akşam: Gerçek Bursa İskender → Almira Hotel Termal Spa",
             short: "17:10 orijinal Bursa İskender → 18:45 otele kesin dönüş & 22:00’ye kadar ücretsiz termal havuz",
-            meaning: "İskender 1867’de Bursa’da doğdu; ardından otelin doğal sıcak termal sularında günün yorgunluğunu atıyoruz.",
+            meaning: "İskender Kebabı 1867’de (159 yıl önce) Bursa’da İskender Efendi’nin yatay kebabı dikey şişe (döner) çevirmesiyle icat edildi. Ardından Roma döneminden beri şifasıyla ünlü Bursa doğal termal suları!",
+            watch: "Dikkat edilecek detay: Masada cızırdayarak dökülen kızgın tereyağı + akşam Almira Hotel’in ücretsiz kapalı termal havuzu, hamamı ve saunası (22:00’ye kadar).",
             todo: "Yemekten ~45 dk dinlenip kapalı termal havuz, sauna veya hamama girin (karma havuz + ayrı Ladies Spa · mayo ve bone unutmayın!).",
             eat: "Orijinal Bursa İskender (pide üstü yaprak döner, domates sos, masada kızgın tereyağı ve taze yoğurt) + üzüm şırası",
             route: "Araçla ~8 dk → Almira Hotel", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa"
@@ -1073,7 +1114,8 @@ const DATA = {
             id: "t5-1", time: "08:00 – 10:10", tag: "Teleferik", tagType: "sight",
             title: "Erken Çıkış → 09:00 İlk Teleferik ile 2. Bölge (1.810 m)",
             short: "08:00–08:15 çıkış, 09:00 ilk kabinle sıfır kuyrukta zirveye çıkış",
-            meaning: "9 km uzunluğundaki kesintisiz teleferikle karlı çam ormanlarının üstünden Uludağ zirvesine yolculuk.",
+            meaning: "Uludağ (2.543 m), antik çağda ‘Mysia Olimposu’ olarak bilinirdi — mitolojide tanrıların Truva Savaşı’nı bu dağdan izlediğine inanılır! Bursa Teleferik ise 9 km uzunluğuyla dünyanın en uzun kesintisiz hatlarından.",
+            watch: "Dikkat edilecek detay: 25 dakikalık kabin yolculuğunda şehir manzarasının bir anda bembeyaz karlı çam ormanına dönüşmesi.",
             todo: "Su geçirmez kaymaz bot, eldiven, güneş gözlüğü (kar parlaması) takın; 2. Bölge’de ilk kar + sıcak çay.",
             route: "Teferrüç İstasyonu’na araçla ~15 dk", mode: "driving", mapQuery: "Bursa Teleferik Teferruc Istasyonu, Bursa"
           },
@@ -1122,7 +1164,8 @@ const DATA = {
             id: "t6-2", time: "Kuşluk", tag: "Sahil & Kalepark", tagType: "sight",
             title: "Silivri Sahil Yürüyüşü & Tarihi Kalepark",
             short: "Sahilde yürüyüş ve falez üzerindeki tarihi Bizans-Osmanlı kale surları parkı",
-            meaning: "Marmara Denizi’ne tepeden bakan tarihi kale duvarları ve açık hava taş eserler parkı.",
+            meaning: "Silivri’nin antik adı Selymbria (MÖ 7. yy). Kalepark, Marmara falezleri üzerinde Bizans ve Osmanlı döneminden kalma 1.500+ yıllık tarihi kale surları üzerinde kuruludur.",
+            watch: "Dikkat edilecek detay: Açık hava antik sütun/taş eserler ve falezden Marmara Denizi manzarası.",
             todo: "Deniz havası alıp manzaralı aile fotoğrafları çekin.",
             route: "Araçla ~10 dk", mode: "driving", mapQuery: "Silivri Kalepark, Silivri, Istanbul"
           },
@@ -1154,7 +1197,8 @@ const DATA = {
             id: "t7-1", time: "07:45 – 11:40", tag: "İstanbul’a Giriş", tagType: "sight",
             title: "Taksim’e Geliş → İstiklal Caddesi & St. Antuan Kilisesi",
             short: "09:00 Silivri çıkış, 10:30 Elite World Taksim valiz bırakma, sonra düz yürüyüşle İstiklal & kırmızı tuğlalı kilise",
-            meaning: "İstiklal Caddesi nostaljik kırmızı tramvayıyla İstanbul’un en canlı tarihi caddesi; St. Antuan şehrin en büyük Katolik kilisesi.",
+            meaning: "St. Antuan Kilisesi 1912 yapımı (114 yaşında), İstanbul’un en büyük Katolik kilisesi. Venedik neogotik kırmızı tuğla mimarisiyle dikkat çeker — Papa XXIII. Ioannes burada 10 yıl vaaz vermiştir!",
+            watch: "Dikkat edilecek detay: Kemerli kırmızı tuğla avlu, vitray pencereler ve İstiklal’in kalabalığı içindeki huzurlu iç mekan.",
             todo: "Düz yürüyüşle kilise avlusunu gezip kırmızı tramvayla fotoğraf çekin.",
             route: "Özel Van ~1,5 sa → Düz yürüme 10 dk", mode: "walking", mapQuery: "Church of St. Anthony of Padua, Istiklal Caddesi, Beyoglu"
           },
@@ -1180,7 +1224,8 @@ const DATA = {
             id: "t7-4", time: "13:30 – 14:15", tag: "Galata & Karaköy", tagType: "coffee",
             title: "Galata Kulesi (10 dk) → Şemsiyeli Sokak (10 dk) → İstanbul Kitapçısı (20 dk)",
             short: "Yokuş aşağı Galata Kulesi, renkli şemsiyeli sokak ve Karaköy iskele kitapçısı",
-            meaning: "1348 yapımı Galata Kulesi’nden Karaköy sahiline inen en keyifli yürüyüş hattı.",
+            meaning: "Galata Kulesi 1348’de (678 yaşında) Cenevizliler tarafından 67 m yüksekliğinde ‘İsa Kulesi’ adıyla yapıldı. 1632’de Hezarfen Ahmed Çelebi’nin kendi yaptığı kanatlarla bu kuleden atlayıp Boğaz’ı uçarak Üsküdar’a geçtiği efsanevi kule!",
+            watch: "Dikkat edilecek detay: Koni çatılı tarihi taş kule + Karaköy Hoca Tahsin renkli şemsiyeli sokak ve Karaköy iskelesinden Haliç manzarası.",
             todo: "Galata meydanı → Hoca Tahsin Şemsiyeli Sokak → Haliç manzaralı kitapçı (14:20’de Eminönü gişesinde olmalıyız!).",
             route: "Yokuş aşağı rahat yürüme 5 + 5 + 4 dk", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
           },
@@ -1188,7 +1233,8 @@ const DATA = {
             id: "t7-5", time: "14:40 – 16:40", tag: "2 Sa Tekne · Günde 1 Sefer", tagType: "imp", critical: true,
             title: "2 Saatlik Boğaz Turu (Şehir Hatları · Eminönü)",
             short: "Avrupa ve Asya kıtaları arasında saraylar, 2 köprü, hisarlar ve Kız Kulesi manzarası",
-            meaning: "İki kıta arasındaki Boğaz’da Dolmabahçe, Ortaköy, Rumeli Hisarı ve yalıları denizden görmek.",
+            meaning: "Avrupa ve Asya kıtalarını ayıran ~30 km’lik İstanbul Boğazı’nda 2 saat boyunca binlerce yıllık tarihe iki kıyıdan tanıklık.",
+            watch: "İki kıyıda mutlaka gör: Dolmabahçe Sarayı, Ortaköy Camii, 2 kıtalararası köprü, 1452’de sadece 4 ayda inşa edilen Rumeli Hisarı, Beylerbeyi Sarayı ve Kız Kulesi.",
             todo: "Günde tek sefer (14:40)! Mont, atkı ve bereyle güvertede sıcak çay eşliğinde izleyin.",
             route: "Yürüme 8 dk veya T1 (1 durak)", mode: "transit", mapQuery: "Sehir Hatlari Eminonu Bogaz Iskelesi, Fatih, Istanbul"
           },
@@ -1196,7 +1242,8 @@ const DATA = {
             id: "t7-6", time: "16:50 – 17:45", tag: "Pazar Kapalı!", tagType: "imp", critical: true,
             title: "Kapalıçarşı (Grand Bazaar · 55 dk)",
             short: "560 yıllık tarihi kapalı çarşıda fenerler, baharatlar ve hediyelikler",
-            meaning: "1461’de kurulan, kubbeli koridorlar altında 4.000 dükkanlı dünyanın en eski alışveriş çarşılarından.",
+            meaning: "1461’de (565 yaşında!) Fatih Sultan Mehmet tarafından kurulan dünyanın en eski ve büyük kapalı alışveriş merkezi — 61 sokak, 22 kapı ve ~4.000 dükkan.",
+            watch: "Dikkat edilecek detay: Ana cadde Kalpakçılar’ın Osmanlı desenli kubbeli tavanları ve rengarenk mozaik lamba koridorları.",
             todo: "Pazar günleri kapalı olduğu için Cumartesi tek fırsat; renkli lamba koridorları ve lokum dükkanlarını gezin.",
             route: "T1 Tramvay (Bağcılar yönü · 2 durak · 6 dk)", mode: "transit", mapQuery: "Grand Bazaar, Beyazit, Fatih, Istanbul"
           },
@@ -1204,7 +1251,8 @@ const DATA = {
             id: "t7-7", time: "18:20 – 19:00", tag: "İkonik Fotoğraf", tagType: "sight",
             title: "Gece Fotoğrafı: Ortaköy Camii & Boğaz Köprüsü",
             short: "Işıklı Boğaz Köprüsü altında altın aydınlatmalı Ortaköy Camii kartpostalı",
-            meaning: "1854 Barok tarzı sahil camisi; akşam LED köprü ışıklarıyla en ikonik İstanbul karesini verir.",
+            meaning: "Büyük Mecidiye (Ortaköy) Camii 1854 yapımı (172 yaşında), Ermeni mimar Nigoğos Balyan’ın Barok şaheseri. Dev pencereleri Boğaz’ın suyundaki ışığı içeri yansıtmak için özel tasarlandı.",
+            watch: "Dikkat edilecek detay: İnce Barok taş oymalar ve arkada renkli LED ışıklı 15 Temmuz Şehitler Köprüsü’nün suya yansıması.",
             todo: "Gece Modu’nda cami ve renkli köprü ışıklarını aynı kadraja alın.",
             route: "T1 Kabataş (20 dk) + 1 Büyük Taksi (10 dk)", mode: "transit", mapQuery: "Buyuk Mecidiye Camii, Ortakoy, Besiktas, Istanbul"
           },
@@ -1212,7 +1260,8 @@ const DATA = {
             id: "t7-8", time: "19:30 – 21:00", tag: "Osmanlı Saray Mutfağı", tagType: "food",
             title: "Akşam: Hacı Abdullah (1888) → Elite World Taksim Check-In",
             short: "Ortaköy’den doğrudan 1888 Osmanlı saray mutfağına, sonra yürüyerek 8 dk otele geçiş",
-            meaning: "1888’de padişah fermanıyla açılmış, geleneksel Osmanlı tencere yemeklerinin efsane adresi.",
+            meaning: "1888’de (138 yaşında) II. Abdülhamid’in bizzat verdiği ruhsatla açılan İstanbul’un en eski ve köklü Osmanlı saray mutfağı lokantası.",
+            watch: "Dikkat edilecek detay: Girişteki rengarenk Osmanlı komposto kavanozları ve tencere yemeklerini görerek seçebileceğiniz cam vitrin.",
             todo: "Girişteki cam vitrinden yemekleri görerek seçebilirsiniz; yemek sonrası yürüyerek 8 dk otele dönüyoruz.",
             eat: "Hünkar Beğendi (köz patlıcan yatağında et — mutlaka!), Kuzu İncik/Dana Rosto, İç Pilav, Osmanlı Kompostosu ve Ayva/Kabak Tatlısı",
             route: "Büyük Taksi ~18 dk → Otele yürüme 8 dk", mode: "driving", mapQuery: "Haci Abdullah Lokantasi, Atif Yilmaz Caddesi, Beyoglu, Istanbul"
@@ -1228,7 +1277,8 @@ const DATA = {
             id: "t8-1", time: "08:00 – 11:30", tag: "Osmanlı Sarayı", tagType: "sight",
             title: "Kahvaltı → Topkapı Sarayı & Harem",
             short: "09:00 açılışında kuyruksuz giriş: 4 avlu, Harem, Hazine ve Boğaz terası",
-            meaning: "Osmanlı padişahlarının yaklaşık 400 yıl yaşayıp imparatorluğu yönettiği ana saray.",
+            meaning: "1460–1478 yapımı (~550 yaşında) Topkapı Sarayı, neredeyse 400 yıl boyunca 25 Osmanlı padişahının yaşadığı ve imparatorluğu yönettiği ana saray.",
+            watch: "İçeride mutlaka gör (4 başyapıt): (1) Harem (300+ oda — Altın Yol ve İznik çinili Hünkar Sofası) (2) Hazine Dairesi — 86 karatlık Kaşıkçı Elması ve zümrütlü Topkapı Hançeri (3) Kutsal Emanetler (4) 4. Avlu’daki altın çatılı İftariye Kameriyesi’nden Boğaz panoraması!",
             todo: "Çinili Harem dairesi, Hazine (Kaşıkçı Elması) ve 4. avludan Boğaz manzarasını kaçırmayın.",
             route: "F1 Kabataş + T1 Tramvay (7 durak · ~22 dk)", mode: "transit", mapQuery: "Topkapi Palace Museum, Fatih, Istanbul"
           },
@@ -1236,7 +1286,8 @@ const DATA = {
             id: "t8-2", time: "11:35 – 12:30", tag: "İç Ziyaret", tagType: "sight",
             title: "Ayasofya İçi (Üst Galeri) & Sultanahmet Camii Dışı",
             short: "Ayasofya üst galerisinde 45 dk ziyaret ve Sultanahmet Camii’nin dıştan fotoğraflanması (10 dk)",
-            meaning: "537 yapımı 1.500 yıllık Ayasofya (dev kubbe & Bizans mozaikleri) ve 6 minareli Sultanahmet Camii.",
+            meaning: "Ayasofya MS 537’de tamamlandı (1.489 yaşında!). İmparator Justinianus tarafından 10.000 işçiyle sadece 5 yılda yaptırıldı; ~1.000 yıl boyunca Hristiyan dünyasının en büyük ve en kutsal katedrali oldu, 1453’te camiye çevrildi. 56 m yüksekliğindeki dev kubbesi 1.500 yıldır depremlere dayanıyor. Sultanahmet Camii (1616, 410 yaşında) ise ilk 6 minareli Osmanlı camisi ve içinde 20.000+ mavi İznik çinisi var.",
+            watch: "Üst Galeride mutlaka dikkat edilecek 5 hazine: (1) Deesis Mozaiği (1261) — Hz. İsa’nın yüzündeki insanî duyguyla sanat tarihinin dönüm noktası (2) İmparatoriçe Zoe Mozaiği (11. yy) — kocaları değiştikçe kocasının yüzü mozaikte 3 kez kazınıp yenilenmiş! (3) Komnenos Mozaiği (1122) — Meryem Ana & Bebek İsa (4) 1.100 yıllık Viking Grafitisi — mermer korkuluğa Bizans’ın Viking muhafızının kazıdığı ‘Halfdan’ imzası! (5) 7,5 m çaplı dev hat levhaları ve kubbe altındaki 4 Serafim Meleği.",
             todo: "Üst galeriden altın mozaikleri ve dev kubbeyi görün, ardından aradaki parktan Sultanahmet Camii ile fotoğraf çekin.",
             route: "Düz yürüme 4 dk", mode: "walking", mapQuery: "Hagia Sophia Grand Mosque, Sultanahmet, Fatih, Istanbul"
           },
@@ -1244,7 +1295,8 @@ const DATA = {
             id: "t8-3", time: "12:35 – 13:15", tag: "Yeraltı Harikası", tagType: "sight",
             title: "Yerebatan Sarnıcı (40 dk)",
             short: "Işıklı 336 Roma mermer sütunu ve Medusa başlarıyla büyülü yeraltı sarnıcı",
-            meaning: "532 yılında Büyük Saray’a su sağlamak için inşa edilmiş dev yeraltı su sarayı; içi sıcaktır.",
+            meaning: "MS 532 yapımı (1.494 yaşında!) Yerebatan Sarnıcı, İmparator Justinianus’un Büyük Saray’a 80.000 ton su depolamak için yaptırdığı yeraltı sarayı — 9 metrelik 336 Roma mermer sütunu var.",
+            watch: "İçeride mutlaka gör (2 efsane detay): (1) En dipteki ters ve yan yerleştirilmiş 2 dev Medusa Başı — hem sütun yüksekliğini tutturmak hem de Medusa’nın lanetli bakışını kırmak için ters/yan konduğuna inanılır (2) Ağlayan Sütun — gözyaşı desenli ve sürekli nemli duran sütun, yapımda ölen işçilerin anısına yapıldığı söylenir.",
             todo: "En dipteki ters ve yan Medusa sütun başlarını mutlaka görün.",
             route: "Düz yürüme 3 dk", mode: "walking", mapQuery: "Basilica Cistern, Yerebatan Caddesi, Fatih, Istanbul"
           },
@@ -1252,7 +1304,8 @@ const DATA = {
             id: "t8-4", time: "13:20 – 14:10", tag: "Öğle · 1920", tagType: "food",
             title: "Öğle: Tarihi Sultanahmet Köftecisi (1920)",
             short: "100 yılı aşkın efsane ızgara köfteci — Yerebatan’dan sadece 2 dk düz yürüyüş",
-            meaning: "Hem yerlilerin hem gezginlerin sevdiği, temiz, hızlı ve tam yol üstündeki klasik.",
+            meaning: "1920’den beri (106 yaşında!) 4 kuşaktır aynı aile ve aynı reçeteyle hizmet veren Sultanahmet klasiği.",
+            watch: "Dikkat edilecek detay: Hızlı klasik servis; masadaki ev yapımı acı biber sosuyla köfte ve piyazı mutlaka deneyin.",
             todo: "45 dk’da keyifle yiyip 5 dk yürüyerek martı terasına geçiyoruz.",
             eat: "Sultanahmet Köfte, tahinli/sirkeli Piyaz, mercimek çorbası ve sıcak İrmik Helvası",
             route: "Düz yürüme 2 dk", mode: "walking", mapQuery: "Tarihi Sultanahmet Koftecisi Selim Usta, Divanyolu, Fatih, Istanbul"
@@ -1270,7 +1323,8 @@ const DATA = {
             id: "t8-6", time: "16:00 – 18:45", tag: "Asya Kıtası", tagType: "coffee",
             title: "Asya Yakası Vapuru: Kadıköy & Moda",
             short: "16:00 vapuruyla Kız Kulesi yanından geçiş, Kadıköy çarşısı, Moda kahvesi ve ışıklı Bahariye",
-            meaning: "Gerçek İstanbulluların yaşadığı canlı, genç ve kafelerle dolu Asya yakası.",
+            meaning: "Avrupa’dan Asya’ya geçerken yanından süzüleceğiniz Kız Kulesi’nin 2.500 yıllık tarihi var (MÖ 410’dan beri Boğaz’ın simgesi; efsaneye göre yılan sokmasından korunmak için prensesin saklandığı kule).",
+            watch: "Dikkat edilecek detay: Vapurun sol güvertesinden Kız Kulesi ve Kadıköy’e yanaşırken tarihi Alman yapımı Haydarpaşa Garı.",
             todo: "Vapur güvertesinden Kız Kulesi’ni çekin; Moda’da Story Coffee veya Fazıl Bey’de kahve içip ışıklı Bahariye’yi yürüyün.",
             eat: "Story Coffee’de filtre/latte veya tarihi Fazıl Bey’de sakızlı Türk kahvesi + lokum",
             route: "T1 Eminönü (5 dk) → 16:00 Vapuru (20 dk)", mode: "transit", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
@@ -1474,6 +1528,7 @@ function renderDayView() {
 
           <div class="guide-box">
             <div class="gb-row"><b>${u.hMeaning}</b>${s.meaning}</div>
+            ${s.watch ? `<div class="gb-row gb-watch"><b>${u.hWatch}</b>${s.watch}</div>` : ""}
             <div class="gb-row"><b>${u.hTodo}</b>${s.todo}</div>
             ${s.eat ? `<div class="gb-row gb-eat"><b>${u.hEat}</b>${s.eat}</div>` : ""}
             <div class="gb-footer">
