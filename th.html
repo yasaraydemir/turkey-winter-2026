@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,15 +31,18 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-  html, body {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
     font-family: "Noto Sans Thai", "Sarabun", "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    min-height: 100%;
+    min-height: 100dvh;
     width: 100%;
-    max-width: 100vw;
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
     line-height: 1.5;
   }
 
@@ -47,110 +50,138 @@
     position: sticky; top: 0; z-index: 100;
     background: linear-gradient(135deg, #14213d 0%, #1d2f52 100%);
     color: #fff;
-    padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 9px) 12px 0;
     box-shadow: 0 4px 18px rgba(20, 33, 61, 0.24);
   }
 
-  .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  .brand h1 { font-size: 15.5px; font-weight: 800; line-height: 1.25; }
-  .brand p { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .brand { min-width: 0; flex: 1; }
+  .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand p { font-size: 10.8px; color: #cbd5e1; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .top-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
   .pill-btn {
     background: rgba(255,255,255,0.13); color: #fff; border: 1px solid rgba(255,255,255,0.22);
     border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    text-decoration: none; white-space: nowrap;
+    text-decoration: none; white-space: nowrap; min-height: 32px; display: inline-flex; align-items: center;
   }
   .pill-btn:active { opacity: 0.78; }
   .pill-btn.active { background: #d97706; border-color: #d97706; }
   .pill-btn.lang-btn { background: #f59e0b; color: #14213d; border-color: #f59e0b; }
 
   .tabs-wrap {
-    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 11px;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 9px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x;
   }
   .tabs-wrap::-webkit-scrollbar { display: none; }
 
   .day-tab {
     flex: 0 0 auto; background: rgba(255,255,255,0.1); color: #dbe3ef;
-    border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
-    padding: 7px 10px; text-align: center; cursor: pointer; min-width: 68px;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 11px;
+    padding: 6px 10px; text-align: center; cursor: pointer; min-width: 62px;
   }
-  .day-tab .dt-date { display: block; font-size: 12px; font-weight: 800; }
-  .day-tab .dt-city { display: block; font-size: 10px; color: #cbd5e1; margin-top: 1px; white-space: nowrap; }
+  .day-tab .dt-date { display: block; font-size: 11.8px; font-weight: 800; }
+  .day-tab .dt-city { display: block; font-size: 9.8px; color: #cbd5e1; margin-top: 1px; white-space: nowrap; }
   .day-tab.active { background: #fff; color: var(--navy); border-color: #fff; }
   .day-tab.active .dt-city { color: var(--gold); font-weight: 700; }
   .day-tab.completed:not(.active) { background: rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.55); color: #a7f3d0; }
 
-  .container { max-width: 640px; margin: 0 auto; padding: 13px 13px calc(env(safe-area-inset-bottom, 0px) + 86px); }
+  .container { max-width: 640px; margin: 0 auto; padding: 12px 12px calc(env(safe-area-inset-bottom, 0px) + 84px); }
 
   .day-header-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 13px 15px; margin-bottom: 12px;
+    border-radius: var(--radius); padding: 12px 13px; margin-bottom: 11px;
   }
   .dh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .dh-title { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.3; }
-  .dh-sub { font-size: 12.2px; color: var(--muted); margin-top: 3px; }
-  .dh-count { background: #f4efe6; color: var(--navy); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-  .progress-track { height: 7px; background: #ece5d8; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .dh-title { font-size: 15.2px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .dh-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .dh-count { background: #f4efe6; color: var(--navy); font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+  .progress-track { height: 6px; background: #ece5d8; border-radius: 999px; overflow: hidden; margin-top: 9px; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, #b98229, #d97706); border-radius: 999px; transition: width 0.25s ease; }
 
   .next-card {
     background: linear-gradient(145deg, #14213d 0%, #243b6b 100%);
-    color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 15px;
-    box-shadow: 0 10px 24px rgba(20,33,61,0.2);
+    color: #fff; border-radius: 17px; padding: 14px; margin-bottom: 13px;
+    box-shadow: 0 8px 20px rgba(20,33,61,0.18);
   }
   .next-card.critical { background: linear-gradient(145deg, #7f1d1d 0%, #991b1b 100%); }
-  .next-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .next-badge { font-size: 11px; font-weight: 800; background: rgba(251,191,36,0.22); color: #fde68a; padding: 4px 10px; border-radius: 999px; }
+  .next-card.is-collapsed { padding: 10px 13px; }
+  .next-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .next-card.is-collapsed .next-eyebrow { margin-bottom: 0; }
+  .next-eyebrow-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .next-badge { font-size: 10.8px; font-weight: 800; background: rgba(251,191,36,0.22); color: #fde68a; padding: 3px 9px; border-radius: 999px; }
+  .next-badge.preview { background: rgba(56,189,248,0.22); color: #bae6fd; }
   .next-card.critical .next-badge { background: rgba(255,255,255,0.22); color: #fff; }
-  .next-time { font-size: 13px; font-weight: 800; }
-  .next-title { font-size: 17.5px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
-  .next-note { font-size: 13px; color: #dbeafe; margin-bottom: 10px; line-height: 1.5; }
+  .next-time { font-size: 12.5px; font-weight: 800; }
+  .hero-toggle-btn {
+    background: rgba(255,255,255,0.14); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .next-collapsed-title { font-size: 13px; font-weight: 700; color: #f8fafc; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .next-nav-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 9px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .hero-step-btn {
+    background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 9px; padding: 6px 10px; font-size: 11.8px; font-weight: 800; cursor: pointer;
+    min-height: 34px; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .hero-step-btn:disabled { opacity: 0.35; cursor: default; }
+  .hero-step-pos { font-size: 11.8px; font-weight: 800; color: #dbeafe; text-align: center; }
+  .next-title { font-size: 16.5px; font-weight: 800; line-height: 1.3; margin-bottom: 5px; overflow-wrap: anywhere; }
+  .next-note { font-size: 12.6px; color: #dbeafe; margin-bottom: 9px; line-height: 1.48; }
   .next-card.critical .next-note { color: #fee2e2; }
-  .next-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .next-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
   .btn-big {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 46px; border-radius: 12px; font-size: 13px; font-weight: 800;
-    text-decoration: none; border: none; cursor: pointer; padding: 9px 10px; text-align: center;
+    min-height: 44px; border-radius: 11px; font-size: 12.8px; font-weight: 800;
+    text-decoration: none; border: none; cursor: pointer; padding: 8px 10px; text-align: center;
   }
   .btn-read { background: #f59e0b; color: #14213d; }
   .btn-done { background: #fff; color: var(--navy); }
+  .btn-done.is-already-done { background: #10b981; color: #fff; }
+  .next-extra-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .btn-map-sm-dark {
-    display: inline-flex; align-items: center; gap: 5px; margin-top: 9px;
-    font-size: 12px; font-weight: 700; color: #f8fafc;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.8px; font-weight: 700; color: #f8fafc;
     background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 9px; padding: 6px 11px; text-decoration: none;
+    border-radius: 9px; padding: 6px 10px; text-decoration: none; cursor: pointer; min-height: 34px; max-width: 100%;
   }
 
   .all-done-card {
     background: linear-gradient(135deg, #065f46, #047857);
-    color: #fff; border-radius: 18px; padding: 18px 15px; margin-bottom: 15px; text-align: center;
+    color: #fff; border-radius: 17px; padding: 16px 14px; margin-bottom: 13px; text-align: center;
   }
-  .all-done-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
-  .all-done-card p { font-size: 13px; color: #d1fae5; margin-bottom: 12px; }
-  .btn-next-day { background: #fff; color: #065f46; border: none; border-radius: 11px; padding: 11px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .all-done-card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 5px; }
+  .all-done-card p { font-size: 12.8px; color: #d1fae5; margin-bottom: 11px; }
+  .btn-next-day { background: #fff; color: #065f46; border: none; border-radius: 11px; padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer; }
 
   .sec-label {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 12px; font-weight: 800; color: var(--muted); margin: 4px 2px 10px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-size: 11.8px; font-weight: 800; color: var(--muted); margin: 4px 2px 10px;
   }
-  .hint-pill { font-size: 11px; font-weight: 700; color: var(--gold); background: var(--gold-bg); border: 1px solid #fde68a; padding: 2px 8px; border-radius: 999px; }
+  .sec-chip-btn {
+    font-size: 11.2px; font-weight: 800; color: var(--navy); background: #fff;
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  }
 
-  .steps-list { display: flex; flex-direction: column; gap: 11px; }
+  .steps-list { display: flex; flex-direction: column; gap: 10px; }
 
   .step-card {
     background: var(--surface); border: 1.5px solid var(--border);
-    border-radius: var(--radius); padding: 13px 13px 13px 11px;
+    border-radius: var(--radius); padding: 12px 12px 12px 10px;
     display: flex; gap: 10px; align-items: flex-start;
     box-shadow: 0 2px 6px rgba(20,33,61,0.03);
+    scroll-margin-top: 124px;
   }
   .step-card.is-next { border-color: var(--gold); box-shadow: 0 5px 16px rgba(185,130,41,0.14); }
+  .step-card.is-preview:not(.is-next) { border-color: #2563eb; box-shadow: 0 5px 16px rgba(37,99,235,0.12); }
   .step-card.is-critical:not(.is-done) { border-color: var(--red-border); background: #fffafa; }
-  .step-card.is-done { background: #faf8f5; opacity: 0.64; }
+  .step-card.is-done { background: #faf8f5; opacity: 0.68; }
 
   .check-btn {
-    flex: 0 0 36px; height: 36px; border-radius: 10px; border: 2px solid #d6cdbc;
+    flex: 0 0 38px; height: 38px; border-radius: 10px; border: 2px solid #d6cdbc;
     background: #fff; display: flex; align-items: center; justify-content: center;
     cursor: pointer; margin-top: 2px; font-size: 17px; font-weight: 900; color: transparent;
   }
@@ -161,7 +192,7 @@
   .step-tap { cursor: pointer; }
 
   .step-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
-  .step-time { font-size: 12.5px; font-weight: 800; color: var(--gold); }
+  .step-time { font-size: 12.2px; font-weight: 800; color: var(--gold); }
   .step-card.is-critical:not(.is-done) .step-time { color: var(--red); }
 
   .tag { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
@@ -172,10 +203,10 @@
   .tag-next { background: var(--navy); color: #fff; }
 
   .step-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .step-title { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.32; margin-bottom: 3px; }
+  .step-title { font-size: 14.8px; font-weight: 800; color: var(--navy); line-height: 1.32; margin-bottom: 3px; overflow-wrap: anywhere; }
   .step-card.is-done .step-title { text-decoration: line-through; color: var(--muted); }
   .chev { font-size: 12px; color: #94a3b8; font-weight: 800; flex-shrink: 0; padding-top: 3px; }
-  .step-short { font-size: 12.8px; color: #475569; line-height: 1.48; }
+  .step-short { font-size: 12.6px; color: #475569; line-height: 1.48; overflow-wrap: anywhere; }
 
   .guide-box {
     display: none;
@@ -187,7 +218,7 @@
   }
   .step-card.is-open .guide-box { display: block; }
 
-  .gb-row { font-size: 13px; color: #263142; line-height: 1.55; margin-bottom: 9px; }
+  .gb-row { font-size: 12.8px; color: #263142; line-height: 1.55; margin-bottom: 9px; overflow-wrap: anywhere; }
   .gb-row:last-child { margin-bottom: 0; }
   .gb-row b { display: block; font-size: 12px; color: var(--navy); margin-bottom: 2px; }
 
@@ -206,10 +237,10 @@
     display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding-top: 8px;
     border-top: 1px dashed #e5dac7; align-items: center; justify-content: space-between;
   }
-  .gb-transit { font-size: 11.8px; font-weight: 700; color: #475569; }
+  .gb-transit { font-size: 11.8px; font-weight: 700; color: #475569; overflow-wrap: anywhere; }
 
   .btn-map {
-    display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; min-height: 36px;
     border-radius: 9px; font-size: 12px; font-weight: 800; text-decoration: none; color: #fff;
   }
   .bm-walk { background: var(--walk); }
@@ -219,15 +250,23 @@
   .tap-hint-bar {
     display: inline-flex; align-items: center; gap: 5px; margin-top: 7px;
     font-size: 11.5px; font-weight: 700; color: var(--navy);
-    background: #f3efe6; padding: 4px 10px; border-radius: 8px; cursor: pointer; border: none;
+    background: #f3efe6; padding: 5px 10px; border-radius: 8px; cursor: pointer; border: none;
   }
+
+  .day-footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .day-nav-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--navy);
+    border-radius: 12px; padding: 11px 10px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; text-align: center; min-height: 44px;
+  }
+  .day-nav-btn:disabled { opacity: 0.4; cursor: default; }
 
   .info-card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
+    border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
   }
-  .info-card h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
-  .info-item { font-size: 13px; color: #334155; padding: 6px 0; border-bottom: 1px dashed #ece5d8; line-height: 1.5; }
+  .info-card h3 { font-size: 14.8px; font-weight: 800; color: var(--navy); margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+  .info-item { font-size: 12.8px; color: #334155; padding: 6px 0; border-bottom: 1px dashed #ece5d8; line-height: 1.5; overflow-wrap: anywhere; }
   .info-item:last-child { border-bottom: none; padding-bottom: 0; }
   .info-item b { color: var(--navy); }
 
@@ -235,13 +274,26 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
     background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
     border-top: 1px solid var(--border);
-    padding: 9px 14px calc(env(safe-area-inset-bottom, 0px) + 9px);
+    padding: 8px 10px calc(env(safe-area-inset-bottom, 0px) + 8px);
     display: flex; justify-content: center;
   }
-  .bottom-inner { width: 100%; max-width: 640px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .bottom-status { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .bottom-inner { width: 100%; max-width: 640px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .bottom-status { font-size: 11.5px; color: var(--muted); font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bottom-status b { color: var(--navy); }
-  .btn-jump { background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .bottom-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .btn-icon-bar {
+    background: #f4efe6; color: var(--navy); border: 1px solid var(--border);
+    border-radius: 10px; min-width: 38px; height: 38px; font-size: 14px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-icon-bar:disabled { opacity: 0.35; cursor: default; }
+  .btn-jump { background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 0 12px; height: 38px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+
+  @media (max-width: 370px) {
+    .next-actions { grid-template-columns: 1fr; }
+    .brand p { display: none; }
+    .pill-btn { padding: 5px 8px; font-size: 11px; }
+  }
 </style>
 </head>
 <body>
@@ -265,7 +317,12 @@
 <div class="bottom-bar">
   <div class="bottom-inner">
     <div class="bottom-status" id="bottomStatus">...</div>
-    <button class="btn-jump" id="btnJumpNext" onclick="scrollToNext()">↓</button>
+    <div class="bottom-controls">
+      <button class="btn-icon-bar" id="btnPrevDay" aria-label="Previous Day" onclick="stepDay(-1)">◀</button>
+      <button class="btn-icon-bar" id="btnTop" aria-label="Top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+      <button class="btn-jump" id="btnJumpNext" onclick="scrollToNext()">↓</button>
+      <button class="btn-icon-bar" id="btnNextDay" aria-label="Next Day" onclick="stepDay(1)">▶</button>
+    </div>
   </div>
 </div>
 
@@ -278,8 +335,20 @@ const UI = {
     infoBtn: "✈ เที่ยวบิน",
     nextCrit: "⚠ เวลาสำคัญ · จุดถัดไป",
     nextNorm: "▶ จุดถัดไปของเรา",
+    previewBadge: (i, n) => `👀 กำลังดู · ${i}/${n}`,
+    prevStep: "◀ ก่อนหน้า",
+    nextStepBtn: "ถัดไป ▶",
+    freeBrowse: (i, n) => `${i} / ${n} · เลื่อนดูอิสระ`,
+    backNext: "↺ กลับจุดถัดไป",
+    collapseHero: "ย่อ ▲",
+    expandHero: "เปิด ▼",
+    expandAll: "เปิดทั้งหมด ▼",
+    collapseAll: "ปิดทั้งหมด ▲",
     btnRead: "📖 อ่านรายละเอียด",
     btnDone: "✓ ไปแล้ว · ถัดไป",
+    btnUndoDone: "✓ ไปแล้ว (ยกเลิก)",
+    firstDay: "วันแรก",
+    lastDay: "วันสุดท้าย",
     allDoneTitle: (d) => `✓ เที่ยวครบแล้วสำหรับวันที่ ${d}`,
     allDoneSub: "พักผ่อนให้เต็มที่สำหรับวันพรุ่งนี้นะครับ",
     nextDayBtn: (d, c) => `ดูแผนวันพรุ่งนี้ (${d} · ${c}) →`,
@@ -310,8 +379,20 @@ const UI = {
     infoBtn: "✈ Uçuş & Otel",
     nextCrit: "⚠ SABİT SAAT · SIRADAKİ",
     nextNorm: "▶ SIRADAKİ DURAĞIMIZ",
+    previewBadge: (i, n) => `👀 İNCELENEN · ${i}/${n}`,
+    prevStep: "◀ Önceki",
+    nextStepBtn: "Sonraki ▶",
+    freeBrowse: (i, n) => `${i} / ${n} · Serbest Gez`,
+    backNext: "↺ Sıradakine Dön",
+    collapseHero: "Küçült ▲",
+    expandHero: "Aç ▼",
+    expandAll: "Tümünü Aç ▼",
+    collapseAll: "Tümünü Kapat ▲",
     btnRead: "📖 Detayı Oku",
     btnDone: "✓ Yaptık · Geç",
+    btnUndoDone: "✓ Yapıldı (Geri Al)",
+    firstDay: "İlk Gün",
+    lastDay: "Son Gün",
     allDoneTitle: (d) => `✓ ${d} Tamamlandı`,
     allDoneSub: "Yarınki gün için güzelce dinlenin.",
     nextDayBtn: (d, c) => `Yarınki Planı Gör (${d} · ${c}) →`,
@@ -423,7 +504,7 @@ const DATA = {
             route: "ขับรถ ~8 นาที", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
           },
           {
-            id: "t2-5", time: "15:00 – 16:00", tag: "จุดถ่ายรูปแสงเย็น", tagType: "sight",
+            id: "t2-5", time: "15:00 – 16:35", tag: "จุดถ่ายรูปแสงเย็น", tagType: "sight",
             title: "หุบเขาเดฟเรนต์ (Devrent) & จุดชมวิว Love Valley",
             short: "แวะถ่ายรูปหินรูปอูฐ (15 นาที) และวิวหุบเขาแห่งความรักช่วงแสงบ่ายทอง (20 นาที)",
             meaning: "Devrent คือหุบเขาแห่งจินตนาการที่หินถูกกัดเซาะคล้ายรูปสัตว์โดยธรรมชาติ ส่วน Love Valley โดดเด่นด้วยเสาหินสูงตระหง่านกลางหุบเขา",
@@ -528,7 +609,7 @@ const DATA = {
             short: "ลิ้มลอง ‘พิเดลีเคิฟเต’ มีตบอลย่างบนแป้งพิต้าราดซอสมะเขือเทศและเนยร้อน สูตรดังประจำบูร์ซา",
             meaning: "เมนูซิกเนเจอร์ท้องถิ่นของบูร์ซาที่คนพื้นเมืองกินกันมานาน รสชาติเข้มข้น กินง่ายมาก",
             todo: "นั่งทานในย่านตลาดประวัติศาสตร์ Kayhan ใช้เวลา ~50 นาที",
-            eat: "Pideli Köfte (มีตบอลย่างบนแป้งพิต้า ราดซอสมะเขือเทศ เนยละลาย ทานคู่โยเกิร์ตสด) และน้ำองุ่น Şıra หรือ Ayran",
+            eat: "Pideli Köfte (มีตบอลเนื้อวัวย่างบนแป้งพิต้า ราดซอสมะเขือเทศ เนยละลาย ทานคู่โยเกิร์ตสด) และน้ำองุ่น Şıra หรือ Ayran",
             route: "ขับรถ ~5 นาที", mode: "driving", mapQuery: "Tarihi Idris Pideli Kofte, Kayhan Carsisi, Bursa"
           },
           {
@@ -554,10 +635,10 @@ const DATA = {
             title: "มัสยิดใหญ่ Ulu Cami (30 นาที) & ตลาดผ้าไหม Koza Han (40 นาที)",
             short: "ชมมัสยิด 20 โดมที่มีน้ำพุอยู่กลางอาคาร แล้วเดิน 2 นาทีไปจิบชาร้อนในลานตลาดไหมโบราณ",
             meaning: "มัสยิดใหญ่ Ulu Cami สร้างปี ค.ศ. 1399 (อายุ 627 ปี) จากคำสัญญาของสุลต่านบาเยซิดที่ 1 ที่จะสร้าง 20 มัสยิดแต่รวบเป็น 20 โดมใต้หลังคาเดียว ส่วน Koza Han สร้างปี 1491 (อายุ 535 ปี) เป็นตลาดค้าไหมสายไหมโบราณ 95 ห้อง (สมเด็จพระราชินีนาถเอลิซาเบธที่ 2 เคยเสด็จมาเลือกซื้อผ้าไหมที่นี่ในปี 2008!)",
-            watch: "3 จุดห้ามพลาดใน Ulu Cami: (1) น้ำพุหินอ่อนกลางมัสยิดใต้โดมเปิดรับแสงธรรมชาติ (หาดูยากมากในโลก!) (2) ป้ายอักษรวิจิตรขนาดยักษ์ 192 ชิ้นบนเสาและผนัง (3) ธรรมาสน์ไม้สัก/วอลนัท (Minber) ปี 1399 ประกอบจากไม้กว่า 6,666 ชิ้น ‘โดยไม่ใช้ตะปูหรือกาวแม้แต่ตัวเดียว’ และด้านข้างแกะสลักลวดลายคล้ายระบบสุริยะและดาวเคราะห์!",
+            watch: "3 จุดห้ามพลาดใน Ulu Cami: (1) น้ำพุหินอ่อนกลางมัสยิดใต้โดมเปิดรับแสงธรรมชาติ (หาดูยากมากในโลก!) (2) ป้ายอักษรวิจิตรขนาดยักษ์ 192 ชิ้นบนเสาและผนัง (3) แท่นเทศน์มินบัรไม้วอลนัท (Minber) ปี 1399 ประกอบจากไม้กว่า 6,666 ชิ้น ‘โดยไม่ใช้ตะปูหรือกาวแม้แต่ตัวเดียว’ และด้านข้างแกะสลักลวดลายคล้ายระบบสุริยะและดาวเคราะห์!",
             todo: "เดินเลือกผ้าพันคอผ้าไหมแท้ของบูร์ซา และนั่งจิบชาร้อนกลางลานหินประวัติศาสตร์ (เตรียมผ้าคลุมผมสำหรับเข้ามัสยิด)",
             eat: "ชาร้อนตุรกี (Çay), กาแฟตุรกี หรือเครื่องดื่มนมร้อน Salep ในลาน Koza Han",
-            route: "ขับรถ ~6 นาที · Ulu Cami → Koza Han เดิน 2 นาที", mode: "walking", mapQuery: "Koza Han, Bursa"
+            route: "ขับรถ ~6 นาที · Ulu Cami → Koza Han เดิน 2 นาที", mode: "driving", mapQuery: "Bursa Grand Mosque, Ulu Cami, Bursa"
           },
           {
             id: "t4-7", time: "16:25 – 16:55", tag: "จุดชมวิวเมือง", tagType: "sight",
@@ -570,25 +651,25 @@ const DATA = {
           },
           {
             id: "t4-8", time: "17:10 – 22:00", tag: "อิสเคนเดอร์ & น้ำพุร้อน", tagType: "food",
-            title: "มื้อค่ำ: อิสเคนเดอร์เคบับแท้ → แช่น้ำพุร้อนที่ Almira Hotel",
+            title: "มื้อค่ำ: อิสเคนเดอร์เคบับแท้ (Hüseyin Usta / Cemal & Cemil) → แช่น้ำพุร้อนที่ Almira Hotel",
             short: "17:10 ทาน İskender Kebab ต้นตำรับบูร์ซา → 18:45 กลับเข้าห้องและแช่บ่อน้ำพุร้อนฟรีถึง 22:00",
             meaning: "İskender Kebab ถือกำเนิดขึ้นที่เมืองบูร์ซาในปี ค.ศ. 1867 (อายุ 159 ปี) เมื่อเชฟ İskender Efendi คิดค้นการย่างเนื้อเสียบเหล็กแนวตั้ง (Döner) เป็นครั้งแรกของโลก จากนั้นแช่น้ำพุร้อนธรรมชาติที่บูร์ซามีชื่อเสียงมาตั้งแต่ยุคโรมัน",
             watch: "ไฮไลต์: พนักงานจะราด ‘เนยละลายเดือดๆ’ ลงบนเนื้อและแป้งพิต้าให้เห็นตรงหน้าโต๊ะ และช่วงค่ำลงแช่บ่อน้ำแร่ร้อนในร่มฟรีที่ Almira Hotel (เปิดถึง 22:00)",
             todo: "หลังมื้อค่ำพักย่อย ~45 นาทีแล้วลงแช่น้ำพุร้อน ซาวน่า หรือฮัมมัม (มีทั้งสระรวมและ Ladies Spa แยกสำหรับผู้หญิง · อย่าลืมชุดว่ายน้ำและหมวกว่ายน้ำ!)",
-            eat: "Bursa İskender Kebab (เนื้อย่างสไลซ์บางบนแป้งพิต้า ราดซอสมะเขือเทศและเนยร้อนๆ ฉู่ฉ่าที่โต๊ะ ทานคู่โยเกิร์ตสด) + น้ำองุ่น Şıra",
-            route: "ขับรถ ~8 นาที → กลับ Almira Hotel", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa"
+            eat: "Bursa İskender Kebab (เนื้อวัว/แกะย่างสไลซ์บางบนแป้งพิต้า ราดซอสมะเขือเทศและเนยร้อนๆ ฉู่ฉ่าที่โต๊ะ ทานคู่โยเกิร์ตสด) + น้ำองุ่น Şıra",
+            route: "ขับรถ ~8 นาที → กลับ Almira Hotel", mode: "driving", mapQuery: "Kebapci Huseyin Usta, Bursa"
           }
         ]
       },
       {
         id: "d5", shortDate: "31 ธ.ค.", city: "อูลูดาก์ · ปีใหม่",
         title: "วันที่ 5 · ภูเขาหิมะอูลูดาก์ & เคานต์ดาวน์ปีใหม่",
-        subtitle: "ออกเช้า 08:00 · ขึ้นกระเช้า 09:00 · เล่นหิมะ · ลงกระเช้าเร็ว 14:00 กลับฉลองปีใหม่",
+        subtitle: "อาหารเช้า 07:15 · ออก 08:15 · ขึ้นกระเช้า 09:00 · เล่นหิมะ · ลงกระเช้าเร็ว 14:00 กลับฉลองปีใหม่",
         steps: [
           {
-            id: "t5-1", time: "08:00 – 10:10", tag: "กระเช้าขึ้นภูเขา", tagType: "sight",
-            title: "ออกเช้า → กระเช้า Bursa Teleferik รอบแรก 09:00 สู่โซน 2",
-            short: "ออกโรงแรม 08:00–08:15 ขึ้นกระเช้ารอบแรก 09:00 แบบไม่ต้องต่อคิว สู่ยอดหิมะ 1,810 เมตร",
+            id: "t5-1", time: "07:15 – 10:10", tag: "กระเช้าขึ้นภูเขา", tagType: "sight",
+            title: "อาหารเช้า 07:15 → กระเช้า Bursa Teleferik รอบแรก 09:00 สู่โซน 2",
+            short: "อาหารเช้าและเช็กเอาต์ 07:15 ออกโรงแรม 08:15 ขึ้นกระเช้ารอบแรก 09:00 แบบไม่ต้องต่อคิว สู่ยอดหิมะ 1,810 เมตร",
             meaning: "ภูเขาอูลูดาก์ (สูง 2,543 ม.) ในสมัยโบราณมีชื่อว่า ‘Mysian Olympus’ ซึ่งตามตำนานกรีกโบราณเชื่อว่าเหล่าเทพเจ้าเฝ้ามองสงครามเมืองทรอยจากยอดเขานี้! ส่วนกระเช้า Bursa Teleferik ยาวถึง 9 กม. ติดอันดับยาวที่สุดในโลก",
             watch: "จุดสังเกต: วิวเมืองบูร์ซาด้านล่างค่อยๆ เปลี่ยนเป็นป่าสนหิมะขาวโพลนตลอด 25 นาทีบนกระเช้า",
             todo: "แต่งตัวจัดเต็มกันหนาว รองเท้ากันลื่น ถุงมือ แว่นกันแดด (แสงสะท้อนหิมะจ้า) จิบชาร้อนชมหิมะแรกที่โซน 2",
@@ -607,8 +688,8 @@ const DATA = {
             title: "ป่าสนหิมะ Sarıalan (1,635 ม.) & มื้อเที่ยงร้าน Taşkonak",
             short: "เดินเล่นถ่ายรูปท่ามกลางป่าสนปกคลุมหิมะและบ้านไม้แสนสงบ พร้อมมื้อเที่ยงปิ้งย่างอุ่นๆ",
             meaning: "จุดที่เงียบสงบและโรแมนติกที่สุดบนเขาอูลูดาก์ เต็มไปด้วยต้นสนสูงปกคลุมด้วยหิมะขาว",
-            todo: "ทานมื้อกลางวันอุ่นๆ แล้วเตรียมตัวขึ้นกระเช้าลงเวลา 14:00 ตรง",
-            eat: "เนื้อ/ไก่ย่างเตาถ่าน, มีตบอลย่าง, Sucuk Ekmek (ไส้กรอกตุรกีย่างขนมปัง) และซุปร้อน",
+            todo: "ทานมื้อกลางวันอุ่นๆ แล้วไปรอที่สถานีกระเช้าเวลา 13:45 เพื่อลงรอบ 14:00 ตรง",
+            eat: "เนื้อ/ไก่ย่างเตาถ่าน, มีตบอลย่าง, Sucuk Ekmek (ขนมปังไส้กรอกเนื้อตุรกีย่าง) และซุปร้อน",
             route: "กระเช้าลง 1 สถานี ~15 นาที", mode: "walking", mapQuery: "Sarialan Taskonak Kir Lokantasi, Uludag, Bursa"
           },
           {
@@ -632,7 +713,7 @@ const DATA = {
             short: "เริ่มเช้าแรกของปี 2027 ด้วยชุดอาหารเช้าตุรกีริมทะเลมาร์มารา",
             meaning: "วัฒนธรรมอาหารเช้าตุรกี (Serpme Kahvaltı) คือการนั่งทานร่วมกันแบบอบอุ่นพร้อมอาหารจานเล็กเต็มโต๊ะ",
             todo: "นั่งโซนกระจกชมวิวทะเล ทานช้าๆ สบายๆ รับเช้าปีใหม่",
-            eat: "ซิมิทกรอบ, แป้งทอด Pişi, เมเนเมน (ไข่คนมะเขือเทศ), น้ำผึ้ง-ครีม Kaymak, ชีสท้องถิ่น และชาร้อนเติมไม่อั้น",
+            eat: "ขนมปังงาตุรกี Simit กรอบ, แป้งทอด Pişi, เมเนเมน (ไข่คนมะเขือเทศ), น้ำผึ้ง-ครีม Kaymak, ชีสท้องถิ่น และชาร้อนเติมไม่อั้น",
             route: "ขับรถ ~10 นาที", mode: "driving", mapQuery: "Villa Restaurant, Mimarsinan, Silivri, Istanbul"
           },
           {
@@ -702,7 +783,7 @@ const DATA = {
             meaning: "หอคอยกาลาตา (Galata Tower) สร้างปี ค.ศ. 1348 (อายุ 678 ปี) สูง 67 เมตร โดยชาวเจนัวในชื่อ ‘หอคอยแห่งพระคริสต์’ ตามตำนานปี 1632 นักประดิษฐ์ Hezarfen Ahmed Çelebi เคยสวมปีกจำลองกระโดดจากยอดหอนี้ร่อนข้ามช่องแคบบอสฟอรัสไปฝั่งเอเชียได้สำเร็จ!",
             watch: "จุดสังเกต: ยอดหลังคาทรงกรวยของหอคอยกาลาตาจากจัตุรัสหน้าหอ + ซอยร่มสีสันสดใส Hoca Tahsin และวิวอ่าวโกลเดนฮอร์นที่ร้านหนังสือท่าเรือ",
             todo: "ถ่ายรูปหน้าหอคอยกาลาตา → ซอยร่ม Hoca Tahsin → ร้านหนังสือวิวอ่าวโกลเดนฮอร์น (ต้องถึงท่าเรือ Eminönü ภายใน 14:20!)",
-            route: "เดินลงเนินสบายๆ 5 + 5 + 4 นาที", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
+            route: "เดินลงเนินสบายๆ 5 + 5 + 4 นาที", mode: "walking", mapQuery: "Galata Tower, Beyoglu, Istanbul"
           },
           {
             id: "t7-5", time: "14:40 – 16:40", tag: "ล่องเรือ 2 ชม. · รอบเดียว/วัน", tagType: "imp", critical: true,
@@ -736,9 +817,9 @@ const DATA = {
             title: "มื้อค่ำ: Hacı Abdullah (1888) → เข้าพัก Elite World Taksim",
             short: "ตรงจากออร์ตาคอยมาทานอาหารวังออตโตมันดั้งเดิม แล้วเดิน 8 นาทีเข้าพักที่โรงแรม",
             meaning: "Hacı Abdullah ก่อตั้งในปี ค.ศ. 1888 (อายุ 138 ปี) ด้วยใบอนุญาตอย่างเป็นทางการจากสุลต่านอับดุลฮามิดที่ 2 เป็นร้านอาหารตำรับชาววังออตโตมันที่เก่าแก่และน่าเชื่อถือที่สุดแห่งหนึ่งของอิสตันบูล",
-            watch: "จุดสังเกต: โหลผลไม้เชื่อมดอง (Komposto) หลากสีเรียงเต็มชั้นและตู้โชว์อาหารตุ๋นชาววังที่เดินชี้เลือกได้ทันที",
+            watch: "จุดสังเกต: โหลผลไม้เชื่อมในน้ำเชื่อม (Komposto) หลากสีเรียงเต็มชั้นและตู้โชว์อาหารตุ๋นชาววังที่เดินชี้เลือกได้ทันที",
             todo: "สามารถเดินดูอาหารจากตู้กระจกหน้าร้านแล้วชี้เลือกได้เลย ทานเสร็จเดินกลับโรงแรมแค่ 8 นาที",
-            eat: "Hünkar Beğendi (เนื้อตุ๋นบนมะเขือม่วงบดครีมชีส — ห้ามพลาด!), ขาแกะ/เนื้ออบนุ่ม, ข้าวหมกถั่ว (İç Pilav), ผลไม้เชื่อมคอมโปโต และขนมฟักทอง/ควินซ์",
+            eat: "Hünkar Beğendi (เนื้อตุ๋นบนมะเขือม่วงย่างบดซอสครีมและชีส — ห้ามพลาด!), ขาแกะ/เนื้ออบนุ่ม, ข้าวหมกถั่ว (İç Pilav), ผลไม้เชื่อมคอมโปสโต (Komposto) และขนมฟักทอง/ควินซ์",
             route: "แท็กซี่ใหญ่ ~18 นาที → เดินกลับโรงแรม 8 นาที", mode: "driving", mapQuery: "Haci Abdullah Lokantasi, Atif Yilmaz Caddesi, Beyoglu, Istanbul"
           }
         ]
@@ -746,14 +827,14 @@ const DATA = {
       {
         id: "d8", shortDate: "3 ม.ค.", city: "อิสตันบูล 2",
         title: "วันที่ 8 · เมืองเก่า · Seven Hills นกนางนวล · ฝั่งเอเชีย & มื้ออำลา",
-        subtitle: "Topkapı · ฮาเกียโซเฟีย · อุโมงค์น้ำ · โกฟเต้ 1920 · Seven Hills · คาดิคอย · Ali Ocakbaşı",
+        subtitle: "ทอปกาปี · ฮาเกียโซเฟีย · อ่างเก็บน้ำใต้ดิน · เคิฟเต 1920 · Seven Hills · คาดิคอย · Ali Ocakbaşı",
         steps: [
           {
             id: "t8-1", time: "08:00 – 11:30", tag: "พระราชวังออตโตมัน", tagType: "sight",
-            title: "อาหารเช้า → พระราชวังทอปกาปึ & ฮาเร็ม (Topkapı Palace)",
+            title: "อาหารเช้า → พระราชวังทอปกาปี & ฮาเร็ม (Topkapı Palace)",
             short: "นั่งรถรางไปถึงตอนเปิด 09:00 หลีกเลี่ยงคิว ชมลานทั้ง 4 ฮาเร็ม ห้องสมบัติ และวิวบอสฟอรัส",
-            meaning: "พระราชวังทอปกาปึสร้างปี ค.ศ. 1460–1478 (อายุ ~550 ปี) เป็นที่ประทับหลักและศูนย์กลางปกครองของสุลต่านออตโตมัน 25 พระองค์ยาวนานเกือบ 400 ปี ประกอบด้วย 4 ลานกว้างและห้องหับหลายร้อยห้อง",
-            watch: "4 จุดห้ามพลาดด้านใน: (1) โซนฮาเร็ม (กว่า 300 ห้อง — ชม ‘ถนนทองคำ’ และห้องโถงสุลต่านปูกระเบื้องอิซนิก) (2) ห้องสมบัติ — เพชร Spoonmaker’s Diamond ขนาด 86 กะรัต และกริชประดับมรกต Topkapı Dagger (3) ห้องพระบรมสารีริกธาตุและของศักดิ์สิทธิ์ (4) ศาลารับลมสีทอง (İftariye) ในลานที่ 4 วิวช่องแคบสวยที่สุด!",
+            meaning: "พระราชวังทอปกาปีสร้างปี ค.ศ. 1460–1478 (อายุ ~550 ปี) เป็นที่ประทับหลักและศูนย์กลางปกครองของสุลต่านออตโตมัน 25 พระองค์ยาวนานเกือบ 400 ปี ประกอบด้วย 4 ลานกว้างและห้องหับหลายร้อยห้อง",
+            watch: "4 จุดห้ามพลาดด้านใน: (1) โซนฮาเร็ม (กว่า 300 ห้อง — ชม ‘ถนนทองคำ’ และห้องโถงสุลต่านปูกระเบื้องอิซนิก) (2) ห้องสมบัติ — เพชร Spoonmaker’s Diamond ขนาด 86 กะรัต และกริชประดับมรกต Topkapı Dagger (3) ห้องวัตถุศักดิ์สิทธิ์ทางศาสนาอิสลาม (Sacred Relics) (4) ศาลารับลมสีทอง (İftariye) ในลานที่ 4 วิวช่องแคบสวยที่สุด!",
             todo: "ห้ามพลาดโซนฮาเร็มที่ตกแต่งกระเบื้องวิจิตร ห้องสมบัติ (เพชร Spoonmaker’s Diamond) และระเบียงวิวช่องแคบในลานที่ 4",
             route: "F1 Kabataş + รถราง T1 (7 ป้าย · ~22 นาที)", mode: "transit", mapQuery: "Topkapi Palace Museum, Fatih, Istanbul"
           },
@@ -782,7 +863,7 @@ const DATA = {
             meaning: "เปิดให้บริการตั้งแต่ปี ค.ศ. 1920 (อายุ 106 ปี!) สืบทอดสูตรมีตบอลย่างดั้งเดิมมาแล้ว 4 รุ่นในครอบครัวเดียวกัน เป็นร้านประวัติศาสตร์คู่ย่านสุลต่านอาห์เมต",
             watch: "จุดสังเกต: ตกแต่งเรียบง่ายคลาสสิกและเสิร์ฟเร็วมาก ทานคู่พริกบดซอสเผ็ดประจำร้าน (Acı Sos) จะยิ่งอร่อย",
             todo: "อิ่มอร่อยใน 45 นาที แล้วเดินต่ออีก 5 นาทีไปถ่ายรูปกับนกนางนวล",
-            eat: "Sultanahmet Köfte (มีตบอลเนื้อย่างฉ่ำๆ), Piyaz (สลัดถั่วขาวน้ำสลัดงา-น้ำส้มสายชู), ซุปถั่วเลนทิล และขนมหวาน İrmik Helvası (ขนมเซโมลินาอุ่นๆ)",
+            eat: "Sultanahmet Köfte (มีตบอลเนื้อวัวย่างฉ่ำๆ), Piyaz (สลัดถั่วขาวน้ำสลัดงา-น้ำส้มสายชู), ซุปถั่วเลนทิล และขนมหวาน İrmik Helvası (ขนมเซโมลินาอุ่นๆ)",
             route: "เดินราบ 2 นาที", mode: "walking", mapQuery: "Tarihi Sultanahmet Koftecisi Selim Usta, Divanyolu, Fatih, Istanbul"
           },
           {
@@ -795,23 +876,23 @@ const DATA = {
             route: "เดินราบ 5 นาที", mode: "walking", mapQuery: "Seven Hills Restaurant, Tevkifhane Sokak, Sultanahmet, Istanbul"
           },
           {
-            id: "t8-6", time: "16:00 – 18:45", tag: "ข้ามทวีปสู่เอเชีย", tagType: "coffee",
+            id: "t8-6", time: "16:00 – 19:00", tag: "ข้ามทวีปสู่เอเชีย", tagType: "coffee",
             title: "เรือเฟอร์รี่สู่ฝั่งเอเชีย คาดิคอย (Kadıköy) & ย่านโมดา (Moda)",
             short: "นั่งเรือรอบ 16:00 ผ่านหอคอยไมเดน เดินตลาดท้องถิ่น จิบกาแฟย่านโมดา และเดินถนน Bahariye ยามค่ำ",
             meaning: "ระหว่างล่องเรือข้ามจากยุโรปสู่เอเชียจะผ่าน ‘หอคอยไมเดน’ (Maiden’s Tower) เกาะเล็กกลางน้ำที่มีประวัติศาสตร์ยาวนานกว่า 2,500 ปี (ตั้งแต่ 410 ปีก่อนคริสตกาล) พร้อมตำนานเจ้าหญิงที่ถูกซ่อนในหอคอยเพื่อหนีคำทำนายงูกัด",
             watch: "จุดสังเกต: ถ่ายรูปหอคอยไมเดนจากกาบเรือฝั่งซ้าย และอาคารสถานีรถไฟโบราณ Haydarpaşa สไตล์เยอรมันเมื่อเรือเข้าเทียบท่า Kadıköy",
             todo: "นั่งดาดฟ้าเรือถ่ายรูป Maiden’s Tower ฝั่งเอเชียแวะ Story Coffee หรือ Fazıl Bey แล้วเดินถนน Bahariye ประดับไฟ",
             eat: "กาแฟดริป/ลาเต้ที่ Story Coffee หรือกาแฟตุรกีกลิ่นมาสติกที่ร้านเก่าแก่ Fazıl Bey พร้อมขนมเตอร์กิชดีไลต์",
-            route: "T1 ไป Eminönü (5 นาที) → เรือ 16:00 (20 นาที)", mode: "transit", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
+            route: "T1 ไป Eminönü (3 ป้าย · 6 นาที) → เรือ 16:00 (20 นาที)", mode: "transit", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
           },
           {
-            id: "t8-7", time: "19:00 – 22:00", tag: "เรือกลับ & มื้ออำลา · มิชลิน", tagType: "imp", critical: true,
-            title: "เรือกลับ 19:00 → มื้อค่ำอำลา: Ali Ocakbaşı Karaköy",
-            short: "นั่งเรือ 19:00 กลับคาราคอย (20 นาที) เดิน 3 นาทีสู่มื้อค่ำอำลาวิวช่องแคบบอสฟอรัส (Michelin Bib Gourmand)",
+            id: "t8-7", time: "19:20 – 22:00", tag: "เรือกลับ & มื้ออำลา · มิชลิน", tagType: "imp", critical: true,
+            title: "เรือกลับ 19:20 → มื้อค่ำอำลา: Ali Ocakbaşı Karaköy",
+            short: "นั่งเรือรอบ 19:20 กลับคาราคอย (ถึง 19:45) เดิน 3 นาทีสู่มื้อค่ำอำลา 20:00 วิวช่องแคบบอสฟอรัส (Michelin Bib Gourmand)",
             meaning: "ร้านย่างถ่านระดับ Michelin Bib Gourmand บนชั้น 4 ที่มองเห็นแสงไฟเมืองเก่าและช่องแคบบอสฟอรัสชัดเจน",
-            todo: "ขึ้นเรือรอบ 19:00 ตรง (เรือรอบสุดท้าย 20:20–20:30!) หลังมื้อค่ำกลับโรงแรมด้วย T1+F1 (~15 น.) หรือแท็กซี่ใหญ่ (~10 น.)",
-            eat: "Şaşlık (เนื้อหมักนุ่มย่างเตาถ่าน), Küşleme / Çöp Şiş, ไก่ย่างเสียบไม้, อะดานาเคบับ, ฮัมมูส, สลัด Gavurdağı และปิดท้ายด้วย Künefe ร้อนๆ",
-            route: "เรือ 19:00 → เดินราบ 3 นาทีจากท่าคาราคอย", mode: "walking", mapQuery: "Ali Ocakbasi Karakoy, Grifin Han, Beyoglu, Istanbul"
+            todo: "ขึ้นเรือรอบ 19:20 ตรง (ถึงคาราคอย 19:45 · รอบถัดไป 19:40 · รอบสุดท้าย 20:30!) หลังมื้อค่ำกลับโรงแรมด้วย T1+F1 (~15 น.) หรือแท็กซี่ใหญ่ (~10 น.)",
+            eat: "Şaşlık (เนื้อวัวหมักนุ่มย่างเตาถ่าน), Küşleme (สันในแกะย่าง) / Çöp Şiş, ไก่ย่างเสียบไม้, อะดานาเคบับ (เนื้อแกะ/วัว), ฮัมมูส, สลัด Gavurdağı และปิดท้ายด้วย Künefe ร้อนๆ",
+            route: "เรือ 19:20 (ถึง 19:45) → เดินราบ 3 นาทีจากท่าคาราคอย", mode: "walking", mapQuery: "Ali Ocakbasi Karakoy, Grifin Han, Beyoglu, Istanbul"
           }
         ]
       },
@@ -824,7 +905,7 @@ const DATA = {
             id: "t9-1", time: "09:00 – 12:00", tag: "เช็กเอาต์", tagType: "sight",
             title: "อาหารเช้า เก็บกระเป๋า & เช็กเอาต์จาก Elite World Taksim",
             short: "ทานอาหารเช้าแบบสบายๆ จัดกระเป๋าและของฝากให้เรียบร้อย เช็กเอาต์ก่อน 12:00",
-            meaning: "ปิดทริปตุรกีฤดูหนาว 11 วันอย่างเต็มอิ่มและปลอดภัย",
+            meaning: "ปิดทริปตุรกีฤดูหนาว 9 วันในตุรกี (รวมวันบินไป-กลับ 11 วัน) อย่างเต็มอิ่มและปลอดภัย",
             todo: "ตรวจเช็กพาสปอร์ต ของฝาก และใบเสร็จ Tax Free (ถ้ามี)",
             route: "Elite World İstanbul Taksim", mode: "walking", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
           },
@@ -850,7 +931,7 @@ const DATA = {
       <div class="info-card">
         <h3>🏨 โรงแรมที่พักตลอดทริป</h3>
         <div class="info-item"><b>27–29 ธ.ค. (2 คืน):</b> Henna Hotel, Göreme (คัปปาโดเกีย)</div>
-        <div class="info-item"><b>29 ธ.ค. &amp; 31 ธ.ค.–1 ม.ค.:</b> Silivri Park Hotel (ซิลิฟริ)</div>
+        <div class="info-item"><b>29 ธ.ค. &amp; 31 ธ.ค.–1 ม.ค. (รวม 3 คืน):</b> Silivri Park Hotel (ซิลิฟริ)</div>
         <div class="info-item"><b>30 ธ.ค. (1 คืน):</b> Almira Hotel Thermal Spa, Bursa (บูร์ซา · มีบ่อน้ำพุร้อนฟรี!)</div>
         <div class="info-item"><b>2–4 ม.ค. (2 คืน):</b> Elite World İstanbul Taksim (อิสตันบูล)</div>
       </div>
@@ -948,7 +1029,7 @@ const DATA = {
             route: "Araçla ~8 dk", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
           },
           {
-            id: "t2-5", time: "15:00 – 16:00", tag: "Altın Saat", tagType: "sight",
+            id: "t2-5", time: "15:00 – 16:35", tag: "Altın Saat", tagType: "sight",
             title: "Devrent (Hayal) Vadisi & Aşk Vadisi (Love Valley)",
             short: "Deve kayası fotoğraf durağı (15 dk) ve ikindi güneşinde Aşk Vadisi seyri (20 dk)",
             meaning: "Devrent doğal rüzgar erozyonuyla hayvan şekillerine benzeyen kayalar, Love Valley ise dev konik peri bacalarıyla ünlü.",
@@ -1082,7 +1163,7 @@ const DATA = {
             watch: "Ulu Cami’de mutlaka gör: (1) Caminin tam ortasında açık gökyüzü kubbesi altında mermer şadırvan (dünyada çok nadir!) (2) Duvarlardaki 192 dev hat levhası (3) 1399 yapımı ceviz minber: 6.666 parça ahşap ‘tek çivi ve tutkal olmadan’ geçme tekniğiyle yapılmış, yan yüzünde Güneş Sistemi ve gezegen kabartmaları oyulmuştur!",
             todo: "Gerçek Bursa ipek şallarına bakın ve avluda sıcak çay/salep için (cami için başörtüsü).",
             eat: "Koza Han avlusunda Türk çayı, Türk kahvesi veya sıcak kış salebi",
-            route: "Araçla ~6 dk · Ulu Cami → Koza Han yürüyerek 2 dk", mode: "walking", mapQuery: "Koza Han, Bursa"
+            route: "Araçla ~6 dk · Ulu Cami → Koza Han yürüyerek 2 dk", mode: "driving", mapQuery: "Bursa Grand Mosque, Ulu Cami, Bursa"
           },
           {
             id: "t4-7", time: "16:25 – 16:55", tag: "Şehir Manzarası", tagType: "sight",
@@ -1095,25 +1176,25 @@ const DATA = {
           },
           {
             id: "t4-8", time: "17:10 – 22:00", tag: "İskender & Termal", tagType: "food",
-            title: "Akşam: Gerçek Bursa İskender → Almira Hotel Termal Spa",
+            title: "Akşam: Gerçek Bursa İskender (Hüseyin Usta / Cemal & Cemil) → Almira Hotel Termal Spa",
             short: "17:10 orijinal Bursa İskender → 18:45 otele kesin dönüş & 22:00’ye kadar ücretsiz termal havuz",
             meaning: "İskender Kebabı 1867’de (159 yıl önce) Bursa’da İskender Efendi’nin yatay kebabı dikey şişe (döner) çevirmesiyle icat edildi. Ardından Roma döneminden beri şifasıyla ünlü Bursa doğal termal suları!",
             watch: "Dikkat edilecek detay: Masada cızırdayarak dökülen kızgın tereyağı + akşam Almira Hotel’in ücretsiz kapalı termal havuzu, hamamı ve saunası (22:00’ye kadar).",
             todo: "Yemekten ~45 dk dinlenip kapalı termal havuz, sauna veya hamama girin (karma havuz + ayrı Ladies Spa · mayo ve bone unutmayın!).",
             eat: "Orijinal Bursa İskender (pide üstü yaprak döner, domates sos, masada kızgın tereyağı ve taze yoğurt) + üzüm şırası",
-            route: "Araçla ~8 dk → Almira Hotel", mode: "driving", mapQuery: "Almira Hotel Thermal Spa, Bursa"
+            route: "Araçla ~8 dk → Almira Hotel", mode: "driving", mapQuery: "Kebapci Huseyin Usta, Bursa"
           }
         ]
       },
       {
         id: "d5", shortDate: "31 Ara", city: "Uludağ · Yılbaşı",
         title: "Gün 5 · Uludağ Kar Macerası & Yılbaşı Gecesi",
-        subtitle: "08:00 erken çıkış · 09:00 teleferik · kar eğlencesi · 14:00 erken iniş",
+        subtitle: "07:15 kahvaltı · 08:15 çıkış · 09:00 teleferik · kar eğlencesi · 14:00 erken iniş",
         steps: [
           {
-            id: "t5-1", time: "08:00 – 10:10", tag: "Teleferik", tagType: "sight",
-            title: "Erken Çıkış → 09:00 İlk Teleferik ile 2. Bölge (1.810 m)",
-            short: "08:00–08:15 çıkış, 09:00 ilk kabinle sıfır kuyrukta zirveye çıkış",
+            id: "t5-1", time: "07:15 – 10:10", tag: "Teleferik", tagType: "sight",
+            title: "07:15 Kahvaltı & Çıkış → 09:00 İlk Teleferik ile 2. Bölge (1.810 m)",
+            short: "07:15 kahvaltı & check-out, 08:15 hareket, 09:00 ilk kabinle sıfır kuyrukta zirveye çıkış",
             meaning: "Uludağ (2.543 m), antik çağda ‘Mysia Olimposu’ olarak bilinirdi — mitolojide tanrıların Truva Savaşı’nı bu dağdan izlediğine inanılır! Bursa Teleferik ise 9 km uzunluğuyla dünyanın en uzun kesintisiz hatlarından.",
             watch: "Dikkat edilecek detay: 25 dakikalık kabin yolculuğunda şehir manzarasının bir anda bembeyaz karlı çam ormanına dönüşmesi.",
             todo: "Su geçirmez kaymaz bot, eldiven, güneş gözlüğü (kar parlaması) takın; 2. Bölge’de ilk kar + sıcak çay.",
@@ -1132,7 +1213,7 @@ const DATA = {
             title: "Sarıalan Çam Ormanı (1.635 m) & Taşkonak Öğle Yemeği",
             short: "Karlı çam ağaçları ve ahşap evler arasında yürüyüş + sıcak ızgara öğle yemeği",
             meaning: "Uludağ’ın en sakin ve masalsı karlı çam ormanı bölgesi.",
-            todo: "Sıcak yemekten sonra tam 14:00’te iniş teleferiğine biniyoruz.",
+            todo: "Sıcak yemekten sonra 13:45’te iniş istasyonunda hazır olup 14:00 kabinine biniyoruz.",
             eat: "Kömür ızgara et/tavuk, köfte, sucuk ekmek ve sıcak çorba",
             route: "Teleferikle 1 durak aşağı ~15 dk", mode: "walking", mapQuery: "Sarialan Taskonak Kir Lokantasi, Uludag, Bursa"
           },
@@ -1227,7 +1308,7 @@ const DATA = {
             meaning: "Galata Kulesi 1348’de (678 yaşında) Cenevizliler tarafından 67 m yüksekliğinde ‘İsa Kulesi’ adıyla yapıldı. 1632’de Hezarfen Ahmed Çelebi’nin kendi yaptığı kanatlarla bu kuleden atlayıp Boğaz’ı uçarak Üsküdar’a geçtiği efsanevi kule!",
             watch: "Dikkat edilecek detay: Koni çatılı tarihi taş kule + Karaköy Hoca Tahsin renkli şemsiyeli sokak ve Karaköy iskelesinden Haliç manzarası.",
             todo: "Galata meydanı → Hoca Tahsin Şemsiyeli Sokak → Haliç manzaralı kitapçı (14:20’de Eminönü gişesinde olmalıyız!).",
-            route: "Yokuş aşağı rahat yürüme 5 + 5 + 4 dk", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
+            route: "Yokuş aşağı rahat yürüme 5 + 5 + 4 dk", mode: "walking", mapQuery: "Galata Tower, Beyoglu, Istanbul"
           },
           {
             id: "t7-5", time: "14:40 – 16:40", tag: "2 Sa Tekne · Günde 1 Sefer", tagType: "imp", critical: true,
@@ -1320,23 +1401,23 @@ const DATA = {
             route: "Düz yürüme 5 dk", mode: "walking", mapQuery: "Seven Hills Restaurant, Tevkifhane Sokak, Sultanahmet, Istanbul"
           },
           {
-            id: "t8-6", time: "16:00 – 18:45", tag: "Asya Kıtası", tagType: "coffee",
+            id: "t8-6", time: "16:00 – 19:00", tag: "Asya Kıtası", tagType: "coffee",
             title: "Asya Yakası Vapuru: Kadıköy & Moda",
             short: "16:00 vapuruyla Kız Kulesi yanından geçiş, Kadıköy çarşısı, Moda kahvesi ve ışıklı Bahariye",
             meaning: "Avrupa’dan Asya’ya geçerken yanından süzüleceğiniz Kız Kulesi’nin 2.500 yıllık tarihi var (MÖ 410’dan beri Boğaz’ın simgesi; efsaneye göre yılan sokmasından korunmak için prensesin saklandığı kule).",
             watch: "Dikkat edilecek detay: Vapurun sol güvertesinden Kız Kulesi ve Kadıköy’e yanaşırken tarihi Alman yapımı Haydarpaşa Garı.",
             todo: "Vapur güvertesinden Kız Kulesi’ni çekin; Moda’da Story Coffee veya Fazıl Bey’de kahve içip ışıklı Bahariye’yi yürüyün.",
             eat: "Story Coffee’de filtre/latte veya tarihi Fazıl Bey’de sakızlı Türk kahvesi + lokum",
-            route: "T1 Eminönü (5 dk) → 16:00 Vapuru (20 dk)", mode: "transit", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
+            route: "T1 Eminönü (3 durak · 6 dk) → 16:00 Vapuru (20 dk)", mode: "transit", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
           },
           {
-            id: "t8-7", time: "19:00 – 22:00", tag: "Dönüş Vapuru & Veda · Michelin", tagType: "imp", critical: true,
-            title: "19:00 Dönüş Vapuru → Veda Yemeği: Ali Ocakbaşı Karaköy",
-            short: "19:00 Karaköy vapuru (20 dk) → 3 dk yürüyüşle Boğaz manzaralı Michelin Bib Gourmand veda yemeği",
+            id: "t8-7", time: "19:20 – 22:00", tag: "Dönüş Vapuru & Veda · Michelin", tagType: "imp", critical: true,
+            title: "19:20 Dönüş Vapuru → Veda Yemeği: Ali Ocakbaşı Karaköy",
+            short: "19:20 Karaköy vapuru (19:45 varış) → 3 dk yürüyüşle 20:00 Boğaz manzaralı Michelin Bib Gourmand veda yemeği",
             meaning: "4. kattan ışıklandırılmış Tarihi Yarımada ve Boğaz manzarasına bakan ödüllü modern ocakbaşı.",
-            todo: "19:00 vapurunu kaçırmayın (son vapurlar 20:20–20:30!). Yemek sonrası T1+F1 (~15 dk) veya Büyük Taksi (~10 dk) ile otele dönüş.",
+            todo: "19:20 vapuruna binin (19:45 Karaköy iniş · yedek 19:40 · son vapur 20:30!). Yemek sonrası T1+F1 (~15 dk) veya Büyük Taksi (~10 dk) ile otele dönüş.",
             eat: "Şaşlık, Küşleme / Çöp Şiş, Tavuk Şiş, Adana Kebap, Humus, Gavurdağı Salatası ve sıcak Künefe",
-            route: "19:00 Vapuru → Karaköy İskelesi’nden düz 3 dk", mode: "walking", mapQuery: "Ali Ocakbasi Karakoy, Grifin Han, Beyoglu, Istanbul"
+            route: "19:20 Vapuru (19:45 varış) → Karaköy İskelesi’nden düz 3 dk", mode: "walking", mapQuery: "Ali Ocakbasi Karakoy, Grifin Han, Beyoglu, Istanbul"
           }
         ]
       },
@@ -1349,7 +1430,7 @@ const DATA = {
             id: "t9-1", time: "09:00 – 12:00", tag: "Check-Out", tagType: "sight",
             title: "Kahvaltı, Valiz Toplama & Elite World Taksim Check-Out",
             short: "Rahat son kahvaltı, valizlerin ve hediyeliklerin hazırlanması, 12:00 öncesi çıkış",
-            meaning: "11 günlük kış Türkiye gezisinin huzurlu final sabahı.",
+            meaning: "Türkiye’de 9 gün (gidiş-dönüş uçuşlarla toplam 11 gün) süren kış gezisinin huzurlu final sabahı.",
             todo: "Pasaport, hediyelikler ve varsa Tax Free fişlerini kontrol edin.",
             route: "Elite World İstanbul Taksim", mode: "walking", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
           },
@@ -1375,7 +1456,7 @@ const DATA = {
       <div class="info-card">
         <h3>🏨 Konaklama Otelleri</h3>
         <div class="info-item"><b>27–29 Ara (2 Gece):</b> Henna Hotel, Göreme (Kapadokya)</div>
-        <div class="info-item"><b>29 Ara &amp; 31 Ara–1 Oca:</b> Silivri Park Hotel (Silivri)</div>
+        <div class="info-item"><b>29 Ara &amp; 31 Ara–1 Oca (Toplam 3 Gece):</b> Silivri Park Hotel (Silivri)</div>
         <div class="info-item"><b>30 Ara (1 Gece):</b> Almira Hotel Thermal Spa, Bursa (Ücretsiz termal havuz!)</div>
         <div class="info-item"><b>2–4 Oca (2 Gece):</b> Elite World İstanbul Taksim (İstanbul)</div>
       </div>
@@ -1393,18 +1474,22 @@ const DATA = {
 const STORAGE_KEY = "turkey_trip_th_done_v1";
 const DAY_KEY = "turkey_trip_th_day_v1";
 const LANG_KEY = "turkey_trip_th_lang_v1";
+const HERO_COLLAPSED_KEY = "turkey_trip_th_hero_collapsed_v1";
 
 const urlLang = new URLSearchParams(window.location.search).get("lang");
 let lang = (urlLang === "tr" || urlLang === "th") ? urlLang : (localStorage.getItem(LANG_KEY) || "th");
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 let openMap = {};
 let activeDayId = localStorage.getItem(DAY_KEY) || "d1";
+let heroCollapsed = localStorage.getItem(HERO_COLLAPSED_KEY) === "1";
+let previewStepId = null;
 let infoView = false;
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
   localStorage.setItem(DAY_KEY, activeDayId);
   localStorage.setItem(LANG_KEY, lang);
+  localStorage.setItem(HERO_COLLAPSED_KEY, heroCollapsed ? "1" : "0");
 }
 
 function mapsUrl(query, mode) {
@@ -1437,9 +1522,18 @@ function renderHeader() {
   infoBtn.classList.toggle("active", infoView);
 }
 
-function renderTabs() {
+function centerActiveTab(smooth) {
+  const wrap = document.getElementById("dayTabs");
+  const activeBtn = wrap && wrap.querySelector(".day-tab.active");
+  if (!wrap || !activeBtn) return;
+  const left = activeBtn.offsetLeft - (wrap.clientWidth - activeBtn.offsetWidth) / 2;
+  wrap.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "auto" });
+}
+
+function renderTabs(centerTab) {
   const days = getDays();
   const wrap = document.getElementById("dayTabs");
+  const prevScrollLeft = wrap.scrollLeft;
   wrap.innerHTML = days.map(d => {
     const st = getDayStats(d);
     const isAct = !infoView && d.id === activeDayId;
@@ -1451,8 +1545,17 @@ function renderTabs() {
       </button>
     `;
   }).join("");
-  const activeBtn = wrap.querySelector(".day-tab.active");
-  if (activeBtn) activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  if (centerTab) centerActiveTab(true);
+  else wrap.scrollLeft = prevScrollLeft;
+}
+
+function updateBottomDayBtns() {
+  const days = getDays();
+  const dayIdx = days.findIndex(d => d.id === activeDayId);
+  const p = document.getElementById("btnPrevDay");
+  const n = document.getElementById("btnNextDay");
+  if (p) p.disabled = infoView || dayIdx <= 0;
+  if (n) n.disabled = infoView || dayIdx >= days.length - 1;
 }
 
 function renderInfoView() {
@@ -1461,7 +1564,16 @@ function renderInfoView() {
   document.getElementById("bottomStatus").innerHTML = u.infoBottom;
   const jBtn = document.getElementById("btnJumpNext");
   jBtn.textContent = u.backPlan;
-  jBtn.onclick = () => { infoView = false; render(); };
+  jBtn.onclick = () => { infoView = false; render(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  updateBottomDayBtns();
+}
+
+function getHeroStep(day, nextStep) {
+  if (previewStepId) {
+    const found = day.steps.find(s => s.id === previewStepId);
+    if (found) return found;
+  }
+  return nextStep || day.steps[0];
 }
 
 function renderDayView() {
@@ -1471,27 +1583,15 @@ function renderDayView() {
   const day = days[dayIdx] || days[0];
   const st = getDayStats(day);
   const nextStep = day.steps.find(s => !doneMap[s.id]);
+  const heroStep = getHeroStep(day, nextStep);
+  const heroIdx = day.steps.findIndex(s => s.id === heroStep.id);
+  const isPreview = !nextStep || heroStep.id !== nextStep.id;
+  const heroIsDone = !!doneMap[heroStep.id];
+  const allOpen = day.steps.every(s => !!openMap[s.id]);
   const main = document.getElementById("appMain");
 
   let heroHtml = "";
-  if (nextStep) {
-    const ml = mapLabel(nextStep.mode);
-    heroHtml = `
-      <section class="next-card ${nextStep.critical ? "critical" : ""}">
-        <div class="next-eyebrow">
-          <span class="next-badge">${nextStep.critical ? u.nextCrit : u.nextNorm}</span>
-          <span class="next-time">${nextStep.time}</span>
-        </div>
-        <div class="next-title">${nextStep.title}</div>
-        <div class="next-note">${nextStep.short}</div>
-        <div class="next-actions">
-          <button class="btn-big btn-read" onclick="openAndScroll('${nextStep.id}')">${u.btnRead}</button>
-          <button class="btn-big btn-done" onclick="markDone('${nextStep.id}')">${u.btnDone}</button>
-        </div>
-        <a class="btn-map-sm-dark" href="${mapsUrl(nextStep.mapQuery, nextStep.mode)}" target="_blank" rel="noopener">${ml.txt} (${nextStep.route})</a>
-      </section>
-    `;
-  } else {
+  if (!nextStep && !previewStepId) {
     const hasNext = dayIdx < days.length - 1;
     const nd = hasNext ? days[dayIdx + 1] : null;
     heroHtml = `
@@ -1501,15 +1601,54 @@ function renderDayView() {
         ${hasNext ? `<button class="btn-next-day" onclick="selectDay('${nd.id}')">${u.nextDayBtn(nd.shortDate, nd.city)}</button>` : ""}
       </section>
     `;
+  } else if (heroStep) {
+    const ml = mapLabel(heroStep.mode);
+    const badgeText = isPreview
+      ? u.previewBadge(heroIdx + 1, day.steps.length)
+      : (heroStep.critical ? u.nextCrit : u.nextNorm);
+    const backNextBtn = (isPreview && nextStep)
+      ? `<button class="btn-map-sm-dark" onclick="resetHeroPreview()">${u.backNext}</button>` : "";
+
+    heroHtml = `
+      <section class="next-card ${heroStep.critical ? "critical" : ""} ${heroCollapsed ? "is-collapsed" : ""}">
+        <div class="next-eyebrow">
+          <span class="next-badge ${isPreview ? "preview" : ""}">${badgeText}</span>
+          <div class="next-eyebrow-right">
+            <span class="next-time">${heroStep.time}</span>
+            <button class="hero-toggle-btn" onclick="toggleHeroCollapse()">${heroCollapsed ? u.expandHero : u.collapseHero}</button>
+          </div>
+        </div>
+        ${heroCollapsed ? `
+          <div class="next-collapsed-title" onclick="toggleHeroCollapse()" style="cursor:pointer;">${heroIdx + 1}. ${heroStep.title}</div>
+        ` : `
+          <div class="next-nav-row">
+            <button class="hero-step-btn" onclick="browseHeroStep(-1)" ${heroIdx <= 0 ? "disabled" : ""}>${u.prevStep}</button>
+            <span class="hero-step-pos">${u.freeBrowse(heroIdx + 1, day.steps.length)}</span>
+            <button class="hero-step-btn" onclick="browseHeroStep(1)" ${heroIdx >= day.steps.length - 1 ? "disabled" : ""}>${u.nextStepBtn}</button>
+          </div>
+          <div class="next-title">${heroStep.title}</div>
+          <div class="next-note">${heroStep.short}</div>
+          <div class="next-actions">
+            <button class="btn-big btn-read" onclick="openAndScroll('${heroStep.id}')">${u.btnRead}</button>
+            <button class="btn-big btn-done ${heroIsDone ? "is-already-done" : ""}" onclick="toggleHeroDone('${heroStep.id}')">${heroIsDone ? u.btnUndoDone : u.btnDone}</button>
+          </div>
+          <div class="next-extra-row">
+            <a class="btn-map-sm-dark" href="${mapsUrl(heroStep.mapQuery, heroStep.mode)}" target="_blank" rel="noopener">${ml.txt} (${heroStep.route})</a>
+            ${backNextBtn}
+          </div>
+        `}
+      </section>
+    `;
   }
 
   const stepsHtml = day.steps.map((s, idx) => {
     const isDone = !!doneMap[s.id];
     const isNext = nextStep && nextStep.id === s.id;
+    const isPrev = isPreview && heroStep && heroStep.id === s.id;
     const isOpen = !!openMap[s.id];
     const ml = mapLabel(s.mode);
     return `
-      <article id="step-${s.id}" class="step-card ${isDone ? "is-done" : ""} ${isNext ? "is-next" : ""} ${s.critical ? "is-critical" : ""} ${isOpen ? "is-open" : ""}">
+      <article id="step-${s.id}" data-has-eat="${s.eat ? "1" : "0"}" class="step-card ${isDone ? "is-done" : ""} ${isNext ? "is-next" : ""} ${isPrev ? "is-preview" : ""} ${s.critical ? "is-critical" : ""} ${isOpen ? "is-open" : ""}">
         <button class="check-btn" aria-label="check" onclick="toggleStep('${s.id}')">✓</button>
         <div class="step-body">
           <div class="step-tap" onclick="toggleOpen('${s.id}')">
@@ -1541,6 +1680,9 @@ function renderDayView() {
     `;
   }).join("");
 
+  const prevDay = dayIdx > 0 ? days[dayIdx - 1] : null;
+  const nextDay = dayIdx < days.length - 1 ? days[dayIdx + 1] : null;
+
   main.innerHTML = `
     <section class="day-header-card">
       <div class="dh-top">
@@ -1551,46 +1693,164 @@ function renderDayView() {
     </section>
     ${heroHtml}
     <div class="sec-label">
-      <span>${u.secLabel}</span>
-      <span class="hint-pill">${u.hintPill}</span>
+      <span>${u.secLabel} (${day.steps.length})</span>
+      <button class="sec-chip-btn" onclick="toggleAllOpen('${day.id}')">${allOpen ? u.collapseAll : u.expandAll}</button>
     </div>
     <section class="steps-list">${stepsHtml}</section>
+    <div class="day-footer-nav">
+      <button class="day-nav-btn" ${prevDay ? `onclick="selectDay('${prevDay.id}')"` : "disabled"}>${prevDay ? `◀ ${prevDay.shortDate} · ${prevDay.city}` : u.firstDay}</button>
+      <button class="day-nav-btn" ${nextDay ? `onclick="selectDay('${nextDay.id}')"` : "disabled"}>${nextDay ? `${nextDay.shortDate} · ${nextDay.city} ▶` : u.lastDay}</button>
+    </div>
   `;
 
   document.getElementById("bottomStatus").innerHTML = u.bottomDone(st.done, st.total);
   const jBtn = document.getElementById("btnJumpNext");
   if (nextStep) { jBtn.textContent = u.jumpNext; jBtn.onclick = scrollToNext; }
-  else if (dayIdx < days.length - 1) { jBtn.textContent = u.jumpNextDay; jBtn.onclick = () => selectDay(days[dayIdx + 1].id); }
+  else if (nextDay) { jBtn.textContent = u.jumpNextDay; jBtn.onclick = () => selectDay(nextDay.id); }
   else { jBtn.textContent = u.jumpTop; jBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" }); }
+  updateBottomDayBtns();
 }
 
-function render() { renderHeader(); renderTabs(); if (infoView) renderInfoView(); else renderDayView(); }
-function toggleLang() { lang = lang === "th" ? "tr" : "th"; saveState(); render(); }
-function selectDay(id) { infoView = false; activeDayId = id; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-function toggleInfoView() { infoView = !infoView; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-function toggleStep(id) { doneMap[id] = !doneMap[id]; if (!doneMap[id]) delete doneMap[id]; saveState(); render(); }
-function toggleOpen(id) { openMap[id] = !openMap[id]; render(); }
-function markDone(id) { doneMap[id] = true; saveState(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function render(centerTab) {
+  renderHeader();
+  renderTabs(!!centerTab);
+  if (infoView) renderInfoView();
+  else renderDayView();
+}
+
+function toggleLang() {
+  const y = window.scrollY;
+  lang = lang === "th" ? "tr" : "th";
+  saveState();
+  render(false);
+  window.scrollTo(0, y);
+}
+
+function selectDay(id) {
+  infoView = false;
+  activeDayId = id;
+  previewStepId = null;
+  saveState();
+  render(true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function stepDay(delta) {
+  const days = getDays();
+  const idx = days.findIndex(d => d.id === activeDayId);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < days.length) selectDay(days[nextIdx].id);
+}
+
+function toggleInfoView() {
+  infoView = !infoView;
+  render(false);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleHeroCollapse() {
+  heroCollapsed = !heroCollapsed;
+  saveState();
+  const y = window.scrollY;
+  render(false);
+  window.scrollTo(0, y);
+}
+
+function browseHeroStep(delta) {
+  const days = getDays();
+  const day = days.find(d => d.id === activeDayId) || days[0];
+  const nextStep = day.steps.find(s => !doneMap[s.id]);
+  const cur = getHeroStep(day, nextStep);
+  const idx = day.steps.findIndex(s => s.id === cur.id);
+  const targetIdx = idx + delta;
+  if (targetIdx < 0 || targetIdx >= day.steps.length) return;
+  previewStepId = day.steps[targetIdx].id;
+  const y = window.scrollY;
+  render(false);
+  window.scrollTo(0, y);
+}
+
+function resetHeroPreview() {
+  previewStepId = null;
+  const y = window.scrollY;
+  render(false);
+  window.scrollTo(0, y);
+}
+
+function toggleStep(id) {
+  const y = window.scrollY;
+  doneMap[id] = !doneMap[id];
+  if (!doneMap[id]) delete doneMap[id];
+  saveState();
+  render(false);
+  window.scrollTo(0, y);
+}
+
+function toggleHeroDone(id) {
+  const wasDone = !!doneMap[id];
+  if (wasDone) {
+    delete doneMap[id];
+  } else {
+    doneMap[id] = true;
+    previewStepId = null;
+  }
+  saveState();
+  const y = window.scrollY;
+  render(false);
+  window.scrollTo(0, y);
+}
+
+function toggleOpen(id) {
+  openMap[id] = !openMap[id];
+  const card = document.getElementById("step-" + id);
+  if (!card) return;
+  const u = UI[lang];
+  const hasEat = card.getAttribute("data-has-eat") === "1";
+  card.classList.toggle("is-open", !!openMap[id]);
+  const chev = card.querySelector(".chev");
+  if (chev) chev.textContent = openMap[id] ? "▲" : "▼";
+  const hint = card.querySelector(".tap-hint-bar");
+  if (hint) hint.textContent = openMap[id] ? u.hideDetail : (hasEat ? u.tapFood : u.tapSight);
+}
+
+function toggleAllOpen(dayId) {
+  const day = getDays().find(d => d.id === dayId);
+  if (!day) return;
+  const allOpen = day.steps.every(s => !!openMap[s.id]);
+  day.steps.forEach(s => { openMap[s.id] = !allOpen; });
+  const y = window.scrollY;
+  render(false);
+  window.scrollTo(0, y);
+}
+
 function openAndScroll(id) {
   openMap[id] = true;
-  render();
-  const el = document.getElementById("step-" + id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  const card = document.getElementById("step-" + id);
+  if (card) {
+    const u = UI[lang];
+    card.classList.add("is-open");
+    const chev = card.querySelector(".chev");
+    if (chev) chev.textContent = "▲";
+    const hint = card.querySelector(".tap-hint-bar");
+    if (hint) hint.textContent = u.hideDetail;
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
+
 function scrollToNext() {
   const day = getDays().find(d => d.id === activeDayId);
   if (!day) return;
   const nextStep = day.steps.find(s => !doneMap[s.id]);
   if (!nextStep) return;
   const el = document.getElementById("step-" + nextStep.id);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
   if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 }
-render();
+render(true);
 </script>
 </body>
 </html>
