@@ -1,7 +1,7 @@
 // Network-First Service Worker:
 // - Online: fetches fresh updates immediately (with 3.5s timeout on weak signal) and refreshes cache
 // - Offline: serves cached pages & assets seamlessly in valleys, mountains, flights, or tunnels
-const CACHE_NAME = 'turkey-trip-v2026-12-26b';
+const CACHE_NAME = 'turkey-trip-v2026-12-26c';
 const PRECACHE_URLS = [
   './',
   './index.html',

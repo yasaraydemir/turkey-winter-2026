@@ -937,7 +937,7 @@ const DAYS = [
   {
     id: "d8", shortDate: "3 Oca", city: "İstanbul 2",
     title: "Gün 8 · Topkapı, Ayasofya, Seven Hills & Kadıköy",
-    subtitle: "13:20 Sultanahmet Köftecisi · 14:20 Seven Hills Kahve · 20:00 Ali Ocakbaşı",
+    subtitle: "13:20 Sultanahmet Köftecisi · 14:20 Seven Hills Kahve · 20:30 Ali Ocakbaşı ✓",
     steps: [
       {
         id: "d8-1", time: "07:45 – 11:30", title: "Otel Kahvaltı → Topkapı Sarayı & Harem (~2,5 sa)",
@@ -997,23 +997,23 @@ const DAYS = [
         route: "Sultanahmet T1 → Kabataş yönü 3 durak (~20 dk toplam) → 15:55 / 16:15 Vapur", mode: "transit", mapQuery: "Eminonu Kadikoy Vapur Iskelesi, Fatih, Istanbul"
       },
       {
-        id: "d8-8", time: "16:25 – 19:00", title: "Kadıköy Çarşı → Fazıl Bey → Story Coffee (Moda)",
-        desc: "İskeleden inince yürüme rotası seni Balıkçılar Çarşısı & Fazıl Bey içinden geçirip Moda Story Coffee’ye götürür (~1,1 km · 15–18 dk).",
+        id: "d8-8", time: "16:25 – 19:40", title: "Kadıköy Çarşı → Fazıl Bey → Story Coffee (Moda)",
+        desc: "İskeleden inince yürüme rotası seni Balıkçılar Çarşısı & Fazıl Bey içinden geçirip Moda Story Coffee’ye götürür (~1,1 km · 15–18 dk · 3 sa 15 dk rahat zaman!).",
         meaning: "Turistik Sultanahmet’ten tamamen farklı; genç, canlı ve gerçek İstanbulluların yaşadığı mahalle.",
         todo: "Yürüme butonu doğrudan Çarşı + Fazıl Bey → Story Coffee rotasını açar. Grup yorgunsa iskele karşısı İskele Cami’den T3 tramvaya binip (10 dk’da bir, aynı İstanbulkart) Moda İlkokulu’nda in (2 dk Story Coffee) ya da sadece 5 dk düz yürüyüp Fazıl Bey’de otur.",
         eat: "Story Coffee’de üçüncü nesil kahve veya Fazıl Bey’de sakızlı/klasik Türk kahvesi + lokum.",
         route: "Yürüme · ~15–18 dk (Çarşı → Fazıl Bey → Moda)", mode: "walking", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul", mapWaypoints: "Fazil Beyin Turk Kahvesi, Kadikoy, Istanbul"
       },
       {
-        id: "d8-9", time: "19:20", title: "T3 Tramvayla İskele → 19:20 Kadıköy → Karaköy Vapuru",
-        desc: "Moda durağından T3 tramvayla 4 durak (6–7 dk) İDO’ya inip iskeleye geç (doluysa 10–12 dk yokuş aşağı yürü). 20:00 Ali Ocakbaşı için hedef 19:20 (19:45 Karaköy + 8–10 dk yürüme → 19:55 masada). Kaçarsa 19:40 var (20:05 Karaköy → 20:15 masada). Seferler: 18:40 · 19:00 · 19:20 · 19:40 (yedek) · 20:00 · 20:30.",
-        meaning: "19:20 vapuru 19:45’te Karaköy’de olur ve 8–10 dk yürüyüşle 20:00 Ali Ocakbaşı rezervasyonuna tam vaktinde oturursunuz. Kaçarsa 19:40 vapuruyla 20:15’te kapıdasınız (restoranı 15 dk gecikeceğiz diye aramak yeter).",
-        todo: "18:50’de Moda Caddesi T3 durağında ol (Bahariye’den değil!). 4 durak sonra İDO’da in, 2 dk yürüyerek Karaköy iskelesine geç (19:00’ı geçerse tramvay bekleme, yokuş aşağı yürü).",
-        route: "T3 Tramvay (Moda Cad. → İDO 4 durak, 7 dk) + 2 dk yürüyüş", mode: "transit", mapQuery: "Sehir Hatlari Kadikoy Karakoy Eminonu Iskelesi, Kadikoy, Istanbul", critical: true
+        id: "d8-9", time: "20:00", title: "T3 Tramvayla İskele → 20:00 Kadıköy → Karaköy Vapuru",
+        desc: "Moda durağından T3 tramvayla 4 durak (6–7 dk) İDO’ya inip iskeleye geç (doluysa 10–12 dk yokuş aşağı yürü). 20:30 Ali Ocakbaşı için hedef 20:00 (20:25 Karaköy + 8–10 dk yürüme → 20:33 masada). Erken istersen 19:40, geç kalırsan 20:30 var (20:30 sonrası Karaköy 01:00’e kadar her 30 dk!).",
+        meaning: "20:00 vapuru 20:25’te Karaköy’de olur ve 8–10 dk yürüyüşle 20:30 Ali Ocakbaşı rezervasyonuna tam vaktinde oturursunuz (erken gelmek isterseniz 19:40 vapuru → 20:05 Karaköy).",
+        todo: "19:30’da Moda T3 durağında ol (Bahariye’den değil!). 4 durak sonra İDO’da in, 2 dk yürüyerek Karaköy iskelesine geç (19:40’ı geçerse tramvay bekleme, yokuş aşağı yürü).",
+        route: "T3 Tramvay (Moda → İDO 4 durak, 7 dk) + 2 dk yürüyüş", mode: "transit", mapQuery: "Sehir Hatlari Kadikoy Karakoy Eminonu Iskelesi, Kadikoy, Istanbul", critical: true
       },
       {
-        id: "d8-10", time: "20:00 – 22:00", title: "Veda Yemeği: Ali Ocakbaşı Karaköy (Michelin)",
-        desc: "Karaköy İskelesi’nden 8–10 dk düz yürüyüş (~650 m · Grifin Han Kat 4) — Boğaz & Yarımada manzaralı veda.",
+        id: "d8-10", time: "20:30 – 22:30", title: "Veda Yemeği: Ali Ocakbaşı Karaköy ✓ ONAYLI (Michelin)",
+        desc: "Karaköy İskelesi’nden 8–10 dk düz yürüyüş (~650 m · Grifin Han Kat 4 · 23:00 kapanış) — Boğaz & Yarımada manzaralı veda.",
         meaning: "Michelin Bib Gourmand ödüllü, üst kat cam kenarından ışıklandırılmış Tarihi Yarımada’ya bakan modern ocakbaşı.",
         todo: "Tersane Caddesi / Kardeşim Sokak yönüne 8–10 dk düz yürüyerek Grifin Han 4. kata çıkın; Boğaz manzaralı masada son akşamı kutlayın.",
         eat: "Şaşlık, Küşleme / Çöp Şiş, Adana Kebap, Tavuk Şiş, Fıstıklı Kebap, Humus, Gavurdağı Salatası, Babagannuş ve Sıcak Künefe/Katmer.",
@@ -1021,10 +1021,10 @@ const DAYS = [
         phone: "+902122931011", phoneLabel: "Ali Ocakbaşı"
       },
       {
-        id: "d8-11", time: "22:00", title: "Elite World Taksim’e Dönüş",
+        id: "d8-11", time: "22:30", title: "Elite World Taksim’e Dönüş",
         desc: "1 Büyük Taksi (~10–12 dk, en hızlı) veya T1 Karaköy→Kabataş (3 durak) + F1 Taksim (kapıdan kapıya ~25–30 dk).",
         meaning: "Son gece — yarın öğlen Bangkok dönüşü var.",
-        todo: "Gece 22:00’de 1 Büyük Taksi çok daha hızlı ve yorucu değil. Otelde valizleri büyük ölçüde toplayın ki sabah rahat kahvaltı yapın.",
+        todo: "Gece 22:30’da 1 Büyük Taksi çok daha hızlı ve yorucu değil. Otelde valizleri büyük ölçüde toplayın ki sabah rahat kahvaltı yapın.",
         route: "1 Büyük Taksi (~10–12 dk) veya T1+F1 (~25–30 dk)", mode: "transit", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
       }
     ]
@@ -1062,7 +1062,7 @@ const CRITICAL_CUTOFFS = [
   { dt: "2 Oca · 19:00", txt: "Kapalıçarşı Kapanış (Pazar kapalı, Cumartesi 16:50–17:40 tek şans · Hacı Abdullah hedef 19:45)" },
   { dt: "3 Oca · 08:15", txt: "Elite World Taksim Çıkış (F1 + T1 7. durak Sultanahmet → 09:00 Topkapı açılışı)" },
   { dt: "3 Oca · 14:20", txt: "Seven Hills Rooftop Sadece Kahve (WA yazılı 'no minimum spend / coffee only' teyidi sakla)" },
-  { dt: "3 Oca · 19:20", txt: "Kadıköy → Karaköy Dönüş Vapuru (19:20 hedef → 19:45 Karaköy + 8–10 dk yürüyüş = 19:55 Ali Ocakbaşı · yedek 19:40 → 20:15 · 20:30 sonrası 01:00’e kadar her 30 dk)" },
+  { dt: "3 Oca · 20:00", txt: "Kadıköy → Karaköy Dönüş Vapuru (20:00 hedef → 20:25 Karaköy + 8–10 dk yürüyüş = 20:33 Ali Ocakbaşı ✓ ONAYLI · erken 19:40 · geç 20:30 · 20:30 sonrası 01:00’e kadar her 30 dk)" },
   { dt: "4 Oca · 12:15", txt: "Taksim → IST Transfer (16:30 Bangkok uçağı · 5 Oca 05:20 BKK)" }
 ];
 
@@ -1085,7 +1085,7 @@ const CONTACTS = [
   { name: "Fıccın Asmalımescit (2 Oca 11:45)", sub: "Kallavi Sokak · Sıcak iç salon", tel: "+902122933786" },
   { name: "Hacı Abdullah (2 Oca 19:45)", sub: "Taksim / İstiklal · 1888 Osmanlı Mutfağı (22:30 kapanış)", tel: "+902122938561" },
   { name: "Seven Hills Rooftop (3 Oca 14:20)", sub: "Sadece kahve & martı terası (WhatsApp yazılı teyit)", wa: "905345223793", tel: "+902125169499" },
-  { name: "Ali Ocakbaşı Karaköy (3 Oca 20:00)", sub: "Grifin Han Kat 4 · İskeleden 8–10 dk düz yürüyüş", tel: "+902122931011" }
+  { name: "Ali Ocakbaşı Karaköy (3 Oca 20:30)", sub: "✓ ONAYLI · Grifin Han Kat 4 · İskeleden 8–10 dk düz yürüyüş", tel: "+902122931011" }
 ];
 
 const STORAGE_KEY = "turkey_trip_done_v1";
