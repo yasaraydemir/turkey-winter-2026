@@ -105,14 +105,13 @@
     color: #fff; border-radius: 17px; padding: 14px; margin-bottom: 13px;
     box-shadow: 0 8px 20px rgba(20,33,61,0.18);
   }
-  .next-card.critical { background: linear-gradient(145deg, #7f1d1d 0%, #991b1b 100%); }
   .next-card.is-collapsed { padding: 10px 13px; }
   .next-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
   .next-card.is-collapsed .next-eyebrow { margin-bottom: 0; }
   .next-eyebrow-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
   .next-badge { font-size: 10.8px; font-weight: 800; background: rgba(251,191,36,0.22); color: #fde68a; padding: 3px 9px; border-radius: 999px; }
   .next-badge.preview { background: rgba(56,189,248,0.22); color: #bae6fd; }
-  .next-card.critical .next-badge { background: rgba(255,255,255,0.22); color: #fff; }
+  .next-badge.fixed { background: #dc2626; color: #fff; }
   .next-time { font-size: 12.5px; font-weight: 800; }
   .hero-toggle-btn {
     background: rgba(255,255,255,0.14); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);
@@ -132,7 +131,6 @@
   .hero-step-pos { font-size: 11.8px; font-weight: 800; color: #dbeafe; text-align: center; }
   .next-title { font-size: 16.5px; font-weight: 800; line-height: 1.3; margin-bottom: 5px; overflow-wrap: anywhere; }
   .next-note { font-size: 12.6px; color: #dbeafe; margin-bottom: 9px; line-height: 1.48; }
-  .next-card.critical .next-note { color: #fee2e2; }
   .next-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
   .btn-big {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -179,27 +177,11 @@
   .step-card.is-next { border-color: var(--gold); box-shadow: 0 5px 16px rgba(185,130,41,0.14); }
   .step-card.is-preview:not(.is-next) { border-color: #2563eb; box-shadow: 0 5px 16px rgba(37,99,235,0.12); }
 
-  /* Kritik (çok önemli) kart: baştan sona belirgin kırmızı */
+  /* Sabit saatli kart: misafir için sade beyaz kart, sadece kırmızı Fixed Time rozeti */
   .step-card.is-critical:not(.is-done) {
-    background: linear-gradient(145deg, #b91c1c 0%, #dc2626 100%);
-    border-color: #991b1b;
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(220,38,38,0.28);
+    border-color: var(--border);
+    background: var(--surface);
   }
-  .step-card.is-critical:not(.is-done) .check-btn {
-    background: rgba(255,255,255,0.18);
-    border-color: rgba(255,255,255,0.85);
-    color: transparent;
-  }
-  .step-card.is-critical:not(.is-done) .step-time { color: #fef08a; }
-  .step-card.is-critical:not(.is-done) .step-title { color: #fff; }
-  .step-card.is-critical:not(.is-done) .step-short { color: #fee2e2; }
-  .step-card.is-critical:not(.is-done) .chev { color: #fecaca; }
-  .step-card.is-critical:not(.is-done) .tag { background: rgba(255,255,255,0.22); color: #fff; }
-  .step-card.is-critical:not(.is-done) .tag-imp { background: #fef08a; color: #7f1d1d; }
-  .step-card.is-critical:not(.is-done) .tag-next { background: #fff; color: #991b1b; }
-  .step-card.is-critical:not(.is-done) .tap-hint-bar { background: rgba(255,255,255,0.22); color: #fff; }
-  .step-card.is-critical:not(.is-done) .guide-box { background: rgba(255,255,255,0.96); border-color: #fecaca; color: #263142; }
 
   /* Tamamlanan (tik atılan) kart: baştan sona yemyeşil */
   .step-card.is-done {
@@ -218,7 +200,7 @@
   .step-card.is-done .step-title { color: #fff; text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.7); }
   .step-card.is-done .step-short { color: #ecfdf5; }
   .step-card.is-done .chev { color: #dcfce7; }
-  .step-card.is-done .tag { background: rgba(255,255,255,0.22); color: #fff; }
+  .step-card.is-done .tag { background: rgba(255,255,255,0.22); color: #fff; border-color: transparent; }
   .step-card.is-done .tap-hint-bar { background: rgba(255,255,255,0.22); color: #fff; }
   .step-card.is-done .guide-box { background: rgba(255,255,255,0.96); border-color: #bbf7d0; color: #263142; }
 
@@ -227,7 +209,7 @@
     background: #fff; display: flex; align-items: center; justify-content: center;
     cursor: pointer; margin-top: 2px; font-size: 17px; font-weight: 900; color: transparent;
   }
-  .step-card.is-next:not(.is-critical):not(.is-done) .check-btn { border-color: var(--gold); }
+  .step-card.is-next:not(.is-done) .check-btn { border-color: var(--gold); }
 
   .step-body { flex: 1; min-width: 0; }
   .step-tap { cursor: pointer; }
@@ -239,7 +221,8 @@
   .tag-sight { background: #ecfdf5; color: #047857; }
   .tag-food { background: #fff7ed; color: #c2410c; }
   .tag-coffee { background: #f5f3ff; color: #6d28d9; }
-  .tag-imp { background: var(--red); color: #fff; }
+  .tag-imp { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .tag-fixed { background: #dc2626; color: #fff; padding: 3px 9px; box-shadow: 0 1px 4px rgba(220,38,38,0.25); }
   .tag-next { background: var(--navy); color: #fff; }
 
   .step-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -372,8 +355,9 @@ const UI = {
     brandSub: "แตะแต่ละจุดเพื่ออ่านประวัติ · มุมถ่ายรูป · เมนูแนะนำ",
     langToggle: "🇹🇷 Türkçe",
     infoBtn: "✈ เที่ยวบิน",
-    nextCrit: "⚠ เวลาสำคัญ · จุดถัดไป",
+    nextCrit: "⏰ Fixed Time · ตรงเวลา",
     nextNorm: "▶ จุดถัดไปของเรา",
+    fixedTime: "⏰ Fixed Time · ตรงเวลา",
     previewBadge: (i, n) => `👀 กำลังดู · ${i}/${n}`,
     prevStep: "◀ ก่อนหน้า",
     nextStepBtn: "ถัดไป ▶",
@@ -416,8 +400,9 @@ const UI = {
     brandSub: "Tayca rehberin birebir Türkçe kontrol görünümü",
     langToggle: "🇹🇭 ไทย",
     infoBtn: "✈ Uçuş & Otel",
-    nextCrit: "⚠ SABİT SAAT · SIRADAKİ",
+    nextCrit: "⏰ Fixed Time · Sabit Saat",
     nextNorm: "▶ SIRADAKİ DURAĞIMIZ",
+    fixedTime: "⏰ Fixed Time · Sabit Saat",
     previewBadge: (i, n) => `👀 İNCELENEN · ${i}/${n}`,
     prevStep: "◀ Önceki",
     nextStepBtn: "Sonraki ▶",
@@ -677,7 +662,7 @@ const DATA = {
             watch: "3 จุดห้ามพลาดใน Ulu Cami: (1) น้ำพุหินอ่อนกลางมัสยิดใต้โดมเปิดรับแสงธรรมชาติ (หาดูยากมากในโลก!) (2) ป้ายอักษรวิจิตรขนาดยักษ์ 192 ชิ้นบนเสาและผนัง (3) แท่นเทศน์มินบัรไม้วอลนัท (Minber) ปี 1399 ประกอบจากไม้กว่า 6,666 ชิ้น ‘โดยไม่ใช้ตะปูหรือกาวแม้แต่ตัวเดียว’ และด้านข้างแกะสลักลวดลายคล้ายระบบสุริยะและดาวเคราะห์!",
             todo: "จอดรถไว้แถว Ulu Cami ครั้งเดียวแล้วเดินเที่ยว Koza Han และ Tophane เลือกผ้าพันคอผ้าไหมแท้และจิบชาร้อนกลางลานหิน (เตรียมผ้าคลุมผมเข้ามัสยิด)",
             eat: "ชาร้อนตุรกี (Çay), กาแฟตุรกี หรือเครื่องดื่มนมร้อน Salep ในลาน Koza Han",
-            route: "ขับรถ ~6–8 นาที · Ulu Cami → Koza Han เดิน 2–3 นาที", mode: "driving", mapQuery: "Bursa Grand Mosque, Ulu Cami, Bursa"
+            route: "ขับรถ ~6–8 นาที (จอดที่ลานจอดเทศบาล Çarşıbaşı) · เดิน 4 นาทีถึง Ulu Cami → Koza Han เดิน 2–3 นาที", mode: "driving", mapQuery: "Carsibasi Kapali Otoparki, Cemal Nadir Caddesi, Osmangazi, Bursa"
           },
           {
             id: "t4-7", time: "16:25 – 16:55", tag: "จุดชมวิวเมือง", tagType: "sight",
@@ -686,7 +671,7 @@ const DATA = {
             meaning: "ที่ประทับสุสานของสุลต่าน Osman Gazi ผู้ก่อตั้งจักรวรรดิออตโตมันอันยิ่งใหญ่ยาวนาน 600 ปี และสุลต่าน Orhan Gazi ผู้พิชิตบูร์ซา (ตั้งบนพื้นที่อารามไบแซนไทน์โบราณ) ข้างกันคือหอนาฬิกา Tophane สูง 6 ชั้น สร้างปี 1905",
             watch: "จุดสังเกต: โลงพระศพประดับผ้าคลุมปักดิ้นทองของสุลต่านผู้ก่อตั้ง และระเบียงป้อมหินที่มองเห็นวิวเมืองบูร์ซาได้กว้างที่สุด",
             todo: "จอดรถไว้แถว Ulu Cami แล้วเดินขึ้นเนิน 10–12 นาที (บน Tophane หาที่จอดยาก) ถ่ายรูปหอนาฬิกาและวิวเมืองบูร์ซาช่วงแสงเย็น",
-            route: "เดินขึ้นเนิน 10–12 นาที (~700 ม. · จอดรถไว้แถว Ulu Cami)", mode: "walking", mapQuery: "Tophane Clock Tower, Bursa"
+            route: "เดินขึ้นเนิน 10–12 นาที (~700 ม. · จอดรถไว้ที่ลานจอดเทศบาล Çarşıbaşı)", mode: "walking", mapQuery: "Tophane Clock Tower, Bursa"
           },
           {
             id: "t4-8", time: "17:10 – 22:00", tag: "อิสเคนเดอร์ & น้ำพุร้อน", tagType: "food",
@@ -1202,7 +1187,7 @@ const DATA = {
             watch: "Ulu Cami’de mutlaka gör: (1) Caminin tam ortasında açık gökyüzü kubbesi altında mermer şadırvan (dünyada çok nadir!) (2) Duvarlardaki 192 dev hat levhası (3) 1399 yapımı ceviz minber: 6.666 parça ahşap ‘tek çivi ve tutkal olmadan’ geçme tekniğiyle yapılmış, yan yüzünde Güneş Sistemi ve gezegen kabartmaları oyulmuştur!",
             todo: "Aracı Ulu Cami yakınına 1 kez bırakıp Koza Han ve Tophane’yi yürüyün. İpek şallara bakın ve avluda sıcak çay/salep için (cami için başörtüsü).",
             eat: "Koza Han avlusunda Türk çayı, Türk kahvesi veya sıcak kış salebi",
-            route: "Araçla ~6–8 dk · Ulu Cami → Koza Han yürüme 2–3 dk", mode: "driving", mapQuery: "Bursa Grand Mosque, Ulu Cami, Bursa"
+            route: "Araçla ~6–8 dk (Çarşıbaşı Belediye Otoparkı) · Ulu Cami’ye 4 dk yürüme → Koza Han 2–3 dk", mode: "driving", mapQuery: "Carsibasi Kapali Otoparki, Cemal Nadir Caddesi, Osmangazi, Bursa"
           },
           {
             id: "t4-7", time: "16:25 – 16:55", tag: "Şehir Manzarası", tagType: "sight",
@@ -1211,7 +1196,7 @@ const DATA = {
             meaning: "600 yıllık imparatorluğu kuran Osman Gazi ve Bursa fatihi Orhan Gazi’nin türbeleri (eski Bizans Gümüşlü Kümbet alanı üzerinde). Yanındaki 6 katlı Tophane Saat Kulesi 1905 yapımı.",
             watch: "Dikkat edilecek detay: Kurucu padişah sandukaları ve sur terasından tüm Bursa ovası panoraması.",
             todo: "Aracı Ulu Cami’de bırakıp 10–12 dk yürüyerek çıkın (Tophane’de park zor). Saat Kulesi ve Bursa ovası manzaralı akşamüstü fotoğrafları.",
-            route: "Yokuş yukarı yürüme 10–12 dk (~700 m · araç Ulu Cami’de)", mode: "walking", mapQuery: "Tophane Clock Tower, Bursa"
+            route: "Yokuş yukarı yürüme 10–12 dk (~700 m · araç Çarşıbaşı Belediye Otoparkı’nda)", mode: "walking", mapQuery: "Tophane Clock Tower, Bursa"
           },
           {
             id: "t4-8", time: "17:10 – 22:00", tag: "İskender & Termal", tagType: "food",
@@ -1516,7 +1501,7 @@ const LANG_KEY = "turkey_trip_th_lang_v1";
 const HERO_COLLAPSED_KEY = "turkey_trip_th_hero_collapsed_v1";
 
 const urlLang = new URLSearchParams(window.location.search).get("lang");
-let lang = (urlLang === "tr" || urlLang === "th") ? urlLang : (localStorage.getItem(LANG_KEY) || "th");
+let lang = (urlLang === "tr") ? "tr" : "th";
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 let openMap = {};
 let activeDayId = localStorage.getItem(DAY_KEY) || "d1";
@@ -1527,7 +1512,6 @@ let infoView = false;
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
   localStorage.setItem(DAY_KEY, activeDayId);
-  localStorage.setItem(LANG_KEY, lang);
   localStorage.setItem(HERO_COLLAPSED_KEY, heroCollapsed ? "1" : "0");
 }
 
@@ -1651,9 +1635,9 @@ function renderDayView() {
       ? `<button class="btn-map-sm-dark" onclick="resetHeroPreview()">${u.backNext}</button>` : "";
 
     heroHtml = `
-      <section class="next-card ${heroStep.critical ? "critical" : ""} ${heroCollapsed ? "is-collapsed" : ""}">
+      <section class="next-card ${heroCollapsed ? "is-collapsed" : ""}">
         <div class="next-eyebrow">
-          <span class="next-badge ${isPreview ? "preview" : ""}">${badgeText}</span>
+          <span class="next-badge ${isPreview ? "preview" : (heroStep.critical ? "fixed" : "")}">${badgeText}</span>
           <div class="next-eyebrow-right">
             <span class="next-time">${heroStep.time}</span>
             <button class="hero-toggle-btn" onclick="toggleHeroCollapse()">${heroCollapsed ? u.expandHero : u.collapseHero}</button>
@@ -1695,6 +1679,7 @@ function renderDayView() {
           <div class="step-tap" onclick="toggleOpen('${s.id}')">
             <div class="step-meta">
               <span class="step-time">${idx + 1}. ${s.time}</span>
+              ${s.critical ? `<span class="tag tag-fixed">${u.fixedTime}</span>` : ""}
               <span class="tag tag-${s.tagType}">${s.tag}</span>
               ${isNext ? `<span class="tag tag-next">${u.nextChip}</span>` : ""}
             </div>
@@ -1762,7 +1747,12 @@ function render(centerTab) {
 function toggleLang() {
   const y = window.scrollY;
   lang = lang === "th" ? "tr" : "th";
-  saveState();
+  try {
+    const u = new URL(window.location.href);
+    if (lang === "tr") u.searchParams.set("lang", "tr");
+    else u.searchParams.delete("lang");
+    window.history.replaceState(null, "", u.toString());
+  } catch {}
   render(false);
   window.scrollTo(0, y);
 }
