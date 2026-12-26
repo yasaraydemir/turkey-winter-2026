@@ -460,11 +460,12 @@ const DAYS = [
         phone: "+903842162230", phoneLabel: "AVIS NAV", critical: true
       },
       {
-        id: "d1-4", time: "16:15 – 17:45", title: "Henna Hotel Göreme Check-In",
-        desc: "Odalara yerleşme, kalın giyinme ve ertesi sabah klasik araç teyidi.",
+        id: "d1-4", time: "16:15 – 17:45", title: "Henna Hotel Check-In & YARIN İÇİN KLASİK ARABA TUT!",
+        desc: "Odalara yerleşme, kalın giyinme — CHECK-İN SIRASINDA yarın sabah (28 Ara 06:30) için klasik araba turunu mutlaka tut / kesinleştir!",
         meaning: "Göreme merkezdeki taş/mağara mimarili butik otel — tüm vadilere 5–10 dk mesafede.",
-        todo: "Klasik araç şoförünün 06:30 alım saatini ve 28 Ara hava durumunu kontrol et.",
-        route: "Kiralık Araç · ~45 dk", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+        todo: "ÖNEMLİ HATIRLATMA: Otele giriş yaparken resepsiyonla veya kayıtlı numaradan yarın sabah 06:30 klasik araba turunu (4 misafir + şoför, sen Bayon’la takip) hemen tut ve 28 Ara rüzgar/balon durumunu sor.",
+        route: "Kiralık Araç · ~45 dk", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir",
+        phone: "+905549281915", phoneLabel: "Klasik Araç Tut", critical: true
       },
       {
         id: "d1-5", time: "17:55 – 18:25", title: "Işıklı Uçhisar Kalesi (Gece Fotoğrafı)",
@@ -495,7 +496,7 @@ const DAYS = [
   {
     id: "d2", shortDate: "28 Ara", city: "Kapadokya",
     title: "Gün 2 · Klasik Araç, Vadiler & Kaira Rooftop",
-    subtitle: "Göreme · Paşabağ · Çavuşin · Avanos · Aşk Vadisi · Kaira",
+    subtitle: "Göreme · Çavuşin · Paşabağ · Devrent · Avanos · Aşk Vadisi · Kaira",
     steps: [
       {
         id: "d2-1", time: "06:30 – 09:15", title: "2 Saat Gün Doğumu Klasik Araç Turu & Kahvaltı",
@@ -514,49 +515,49 @@ const DAYS = [
         route: "Kiralık Araç · ~5 dk", mode: "driving", mapQuery: "Goreme Open Air Museum, Goreme, Nevsehir"
       },
       {
-        id: "d2-3", time: "11:00 – 11:45", title: "Paşabağ (Rahipler Vadisi · 45 dk)",
+        id: "d2-3", time: "10:55 – 11:25", title: "Çavuşin Eski Köy (30 dk · Yol Üstü)",
+        desc: "Göreme’den Paşabağ yönüne giderken tam yol üstünde kayaya oyulmuş tarihi köy.",
+        meaning: "5. yüzyıldan (1.500+ yıllık) Vaftizci Yahya Kilisesi’ne sahip Kapadokya’nın en eski kaya köylerinden; 1950’lerde kaya düşme riskiyle halk aşağı taşınmış.",
+        todo: "Zikzak yapmadan Paşabağ öncesi uğrayıp düz alandan dev kaya cephesini ve Vaftizci Yahya Kilisesi’ni fotoğraflayın.",
+        route: "Kiralık Araç · ~8 dk (~6 km)", mode: "driving", mapQuery: "Cavusin Old Village, Avanos, Nevsehir"
+      },
+      {
+        id: "d2-4", time: "11:30 – 12:15", title: "Paşabağ (Rahipler Vadisi · 45 dk)",
         desc: "Kapadokya’nın en uzun ve en belirgin mantar başlı peri bacaları.",
         meaning: "Milyonlarca yıl önce üstteki sert bazalt şapkaların alttaki yumuşak volkanik tüfü korumasıyla oluşmuş 15–20 metrelik mantar peri bacaları.",
             watch: "Dikkat edilecek detay: Paşabağ ortasındaki üç başlı dev peri bacasının içinde 5. yy’da münzevi yaşam süren Aziz Simeon’un 3 katlı kaya hücresi bulunur.",
         todo: "Üst teras patikasına çıkıp peri bacalarının tepesinden geniş açı fotoğraf çekin.",
-        route: "Kiralık Araç · ~12 dk", mode: "driving", mapQuery: "Pasabag Monks Valley, Avanos, Nevsehir"
+        route: "Kiralık Araç · ~5 dk (~3 km)", mode: "driving", mapQuery: "Pasabag Monks Valley, Avanos, Nevsehir"
       },
       {
-        id: "d2-4", time: "11:50 – 12:25", title: "Çavuşin Eski Köy (30 dk)",
-        desc: "Kaya yamacına oyulmuş tarihi köy ve kalıntılar.",
-        meaning: "5. yüzyıldan (1.500+ yıllık) Vaftizci Yahya Kilisesi’ne sahip Kapadokya’nın en eski kaya köylerinden; 1950’lerde kaya düşme riskiyle halk aşağı taşınmış.",
-        todo: "Düz alandan dev kaya cephesini ve Vaftizci Yahya Kilisesi görünümünü fotoğraflayın.",
-        route: "Kiralık Araç · ~3 dk", mode: "driving", mapQuery: "Cavusin Old Village, Avanos, Nevsehir"
+        id: "d2-5", time: "12:20 – 12:40", title: "Devrent (Hayal) Vadisi (15 dk · Yol Üstü)",
+        desc: "Paşabağ’dan hemen 5 dk ileride deve ve hayvan figürlerine benzeyen doğal kaya oluşumları.",
+        meaning: "İnsan eli değmeden rüzgar ve erozyonla şekillenmiş doğal ‘hayal gücü’ vadisi.",
+        todo: "Meşhur Deve Kayası önünde 15 dk hızlı fotoğraf molası verip direkt Avanos’a inin (sıfır geri dönüş).",
+        route: "Kiralık Araç · ~5 dk (~3,5 km)", mode: "driving", mapQuery: "Devrent Valley, Avanos, Nevsehir"
       },
       {
-        id: "d2-5", time: "12:45 – 14:45", title: "Avanos: Bizim Ev Restaurant & Çömlek Atölyesi",
+        id: "d2-6", time: "12:50 – 14:50", title: "Avanos: Bizim Ev Restaurant & Çömlek Atölyesi",
         desc: "Öğle yemeği + Kızılırmak kenarında geleneksel çömlek yapımı deneyimi.",
         meaning: "Avanos, MÖ 2000 Hitit döneminden beri tam 4.000 yıldır kesintisiz çömlekçilik merkezi. Türkiye’nin en uzun nehri Kızılırmak’ın demir oksitli kırmızı kili kullanılır.",
             watch: "Dikkat edilecek detay: Elektrikli değil, ustaların ayakla çevirdiği geleneksel çarkta canlı çömlek şekillendirmesi ve testi kebabı çömlekleri.",
         todo: "Yemek sonrası çömlek atölyesinde (30 dk) ayakla dönen çarkta canlı çömlek yapımını izleyin / deneyin.",
         eat: "Avanos usulü ev mantısı, güveçte dana/tavuk testi kebabı, yaprak sarma ve tandır çorbası.",
-        route: "Kiralık Araç · ~8 dk", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
+        route: "Kiralık Araç · ~10 dk (~7 km)", mode: "driving", mapQuery: "Bizim Ev Restaurant, Avanos, Nevsehir"
       },
       {
-        id: "d2-6", time: "15:00 – 15:25", title: "Devrent (Hayal) Vadisi (15 dk)",
-        desc: "Deve ve hayvan figürlerine benzeyen doğal kaya oluşumları.",
-        meaning: "İnsan eli değmeden rüzgar ve erozyonla şekillenmiş doğal ‘hayal gücü’ vadisi.",
-        todo: "Meşhur Deve Kayası önünde 15 dk hızlı eğlenceli fotoğraf molası.",
-        route: "Kiralık Araç · ~10 dk", mode: "driving", mapQuery: "Devrent Valley, Avanos, Nevsehir"
-      },
-      {
-        id: "d2-7", time: "15:35 – 16:00", title: "Aşk Vadisi (Love Valley) Panoramik Seyir",
-        desc: "Altın saat ışığında dev sütun peri bacalarına tepeden bakış (20 dk).",
+        id: "d2-7", time: "15:10 – 15:45", title: "Aşk Vadisi (Love Valley) Panoramik Seyir",
+        desc: "Avanos’tan Göreme’ye dönüş yolu üstünde altın saat ışığında dev peri bacaları seyri.",
         meaning: "40 metreye ulaşan konik volkanik sütunlarıyla Kapadokya’nın en fotojenik vadilerinden.",
         todo: "Vadi içine inmeden üst seyir terasından ikindi güneşinde çekim yapın.",
-        route: "Kiralık Araç · ~10 dk", mode: "driving", mapQuery: "Love Valley Viewpoint, Goreme, Nevsehir"
+        route: "Kiralık Araç · ~12–15 dk", mode: "driving", mapQuery: "Love Valley Viewpoint, Goreme, Nevsehir"
       },
       {
-        id: "d2-8", time: "16:05 – 16:35", title: "Henna Hotel 30 dk Dinlenme & Hazırlık",
+        id: "d2-8", time: "15:55 – 16:35", title: "Henna Hotel Dinlenme & Hazırlık",
         desc: "Akşam yemeği öncesi otele dönüp ısınma ve üst değiştirme.",
         meaning: "Kaira Rooftop şık bir teras olduğu için kısa tazelenme molası.",
-        todo: "16:40’ta yürüyerek Kaira’ya çıkın (4 dk).",
-        route: "Kiralık Araç · ~5 dk", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir"
+        todo: "16:35’te yürüyerek Kaira’ya çıkın (~5–8 dk hafif yokuş).",
+        route: "Kiralık Araç · ~6–8 dk", mode: "driving", mapQuery: "Henna Hotel, Goreme, Nevsehir"
       },
       {
         id: "d2-9", time: "16:45 – 20:30", title: "Gün Batımı & Akşam Yemeği: Kaira Rooftop",
@@ -564,7 +565,7 @@ const DAYS = [
         meaning: "Göreme kasabası ve peri bacalarının ışıkları yanarken izlenebilen en popüler teras mekanı.",
         todo: "16:45’te oturup gün batımını yakalayın, ardından canlı müzikle rahat akşam yemeği.",
         eat: "Izgara et/tavuk çeşitleri, mezeler, fırın yemekleri, kokteyl veya sıcak şarap/çay.",
-        route: "Yürüme · 4 dk", mode: "walking", mapQuery: "Kaira Rooftop Bar Restaurant, Goreme, Nevsehir",
+        route: "Yürüme · 5–8 dk (~400 m hafif yokuş)", mode: "walking", mapQuery: "Kaira Rooftop Bar Restaurant, Goreme, Nevsehir",
         phone: "+905323802850", phoneLabel: "Kaira Rooftop"
       }
     ]
@@ -585,8 +586,8 @@ const DAYS = [
         id: "d3-2", time: "09:05 – 09:40", title: "Aydın Kırağı (Göreme Tepesi) & Çarşı Sokakları",
         desc: "360° ücretsiz Göreme ve peri bacaları seyir tepesi + renkli çarşı vitrinleri.",
         meaning: "Göreme kasabasını, peri bacalarını ve Uçhisar’ı tek kadrajda veren yüksek seyir sırtı.",
-        todo: "Tepeden 360° manzara çekimi yapın, ardından aşağıda çarşı sokaklarında hızlı dış çekim.",
-        route: "Kiralık Araç · ~3 dk", mode: "driving", mapQuery: "Aydin Kiragi Sunset Point, Goreme, Nevsehir"
+        todo: "Otelden normalde 6–8 dk yürüme mesafesi ama check-out yapıldığı için valizlerle araçla tepeye çıkıp park edin; 360° çekim sonrası aşağıda çarşı vitrinlerinden hızlı fotoğraf alın.",
+        route: "Kiralık Araç · ~3 dk (valizli check-out; yürüme 6–8 dk)", mode: "driving", mapQuery: "Aydin Kiragi Sunset Point, Goreme, Nevsehir"
       },
       {
         id: "d3-3", time: "09:50 – 10:15", title: "Güvercinlik Vadisi (Pigeon Valley · 20 dk)",
@@ -670,27 +671,27 @@ const DAYS = [
       },
       {
         id: "d4-4", time: "13:50 – 14:15", title: "Irgandı Çarşılı Köprü (★ 4.4 · 25 dk)",
-        desc: "1442 yapımı, dünyada üzerinde çarşı olan 4 köprüden biri.",
+        desc: "1442 yapımı, dünyada üzerinde çarşı olan 4 köprüden biri — aracı Kayhan’da bırakıp yürüyün.",
         meaning: "1442 yılında (584 yaşında!) II. Murad döneminde yapılmış — dünyada üzerinde çarşı bulunan sadece 4 köprüden biri (Floransa Ponte Vecchio, Venedik Rialto, Bulgaristan Lofça ve Bursa Irgandı).",
             watch: "Dikkat edilecek detay: Taş kemer üzerindeki sarı ahşap çarşı sırası ve üstteki ebru/hat sanatı atölyeleri.",
-        todo: "Köprünün yanından ikonik sarı ahşap görünümü fotoğraflayıp üstündeki hat/ebru atölyelerine bakın.",
-        route: "Araçla ~3 dk / Yürüme 8 dk", mode: "driving", mapQuery: "Irgandi Bridge, Bursa"
+        todo: "Aracı oynatmadan yürüyerek gelin (park aramak 15–20 dk kaybettirir). Köprüyü yandan fotoğraflayıp üstündeki atölyelere bakın.",
+        route: "Yürüme · 5–7 dk düz (~450 m · araç Kayhan’da)", mode: "walking", mapQuery: "Irgandi Bridge, Bursa"
       },
       {
         id: "d4-5", time: "14:20 – 14:55", title: "Yeşil Türbe & Yeşil Cami (35 dk)",
-        desc: "17:00 kapanmadan turkuaz İznik çinili ikonik türbe ve cami.",
+        desc: "17:00 kapanmadan turkuaz İznik çinili ikonik türbe ve cami — Irgandı’dan yürüyerek devam.",
         meaning: "1421 yılında (605 yaşında) Çelebi Mehmed tarafından yaptırılan, erken Osmanlı İznik çini ve seramik sanatının zirvesi.",
             watch: "Dikkat edilecek detay: Sekizgen turkuaz çini dış cephe ve içerideki 10 metrelik görkemli çini mihrap.",
-        todo: "Türbenin sekizgen turkuaz dış cephesi ve içindeki çini mihrabı mutlaka görün.",
-        route: "Araçla ~3 dk / Yürüme 7 dk", mode: "driving", mapQuery: "Green Tomb, Yesil, Bursa"
+        todo: "Türbenin sekizgen turkuaz dış cephesi ve içindeki çini mihrabı mutlaka görün; ardından araca dönüp Ulu Cami’ye geçin.",
+        route: "Yürüme · 8–10 dk hafif yokuş (~650 m)", mode: "walking", mapQuery: "Green Tomb, Yesil, Bursa"
       },
       {
         id: "d4-6", time: "15:05 – 15:35", title: "Bursa Ulu Cami (30 dk)",
         desc: "1399 yapımı 20 kubbeli tarihi cami.",
         meaning: "Ulu Cami 1399 yapımı (627 yaşında): Yıldırım Bayezid ‘20 cami yaptıracağım’ adağını tek çatı altında 20 kubbeyle tutmuştur.",
             watch: "Ulu Cami’de mutlaka gör: (1) Caminin tam ortasında açık gökyüzü kubbesi altında mermer şadırvan (dünyada çok nadir!) (2) Duvarlardaki 192 dev hat levhası (3) 1399 yapımı ceviz minber: 6.666 parça ahşap ‘tek çivi ve tutkal olmadan’ geçme tekniğiyle yapılmış, yan yüzünde Güneş Sistemi ve gezegen kabartmaları oyulmuştur!",
-        todo: "İçerideki mermer şadırvanın üstündeki açık kubbe ışığını ve dev hat yazılarını inceleyin (başörtüsü/çorap). Aracı Ulu Cami/Tophane yakınına 1 kez bırakıp Koza Han ve Tophane’yi yürüyün.",
-        route: "Araçla ~6 dk", mode: "driving", mapQuery: "Bursa Grand Mosque, Ulu Cami, Bursa"
+        todo: "İçerideki mermer şadırvanın üstündeki açık kubbe ışığını ve dev hat yazılarını inceleyin (başörtüsü/çorap). Aracı Ulu Cami/Heykel otoparkına 1 kez bırakıp Koza Han ve Tophane’yi yürüyün.",
+        route: "Araçla ~6–8 dk (Ulu Cami yakınına park)", mode: "driving", mapQuery: "Bursa Grand Mosque, Ulu Cami, Bursa"
       },
       {
         id: "d4-7", time: "15:35 – 16:15", title: "Koza Han (İpek Çarşısı & Çay · 40 dk)",
@@ -698,24 +699,24 @@ const DAYS = [
         meaning: "1491 yapımı (535 yaşında) 95 odalı tarihi İpek Yolu hanı — Osmanlı’da ipek kozası ticaretinin kalbi (Kraliçe II. Elizabeth 2008’de ipek şalını buradan aldı!).",
         todo: "Üst katta ipek eşarp/şallara bakın, tarihi avluda sıcak Türk çayı/salep için.",
         eat: "Tarihi avluda sıcak Türk çayı, Türk kahvesi veya kış salebi (yakında kestane şekeri de alabilirsiniz).",
-        route: "Yürüme · 2 dk", mode: "walking", mapQuery: "Koza Han, Bursa"
+        route: "Yürüme · 2–3 dk (~250 m)", mode: "walking", mapQuery: "Koza Han, Bursa"
       },
       {
         id: "d4-8", time: "16:25 – 16:55", title: "Tophane Saat Kulesi & Osman Gazi Türbesi",
-        desc: "Osmanlı kurucularının türbeleri ve Bursa şehir manzarası (30 dk).",
+        desc: "Osmanlı kurucularının türbeleri ve Bursa şehir manzarası (30 dk · Koza Han’dan yürüyerek).",
         meaning: "600 yıllık imparatorluğu kuran Osman Gazi ve Bursa fatihi Orhan Gazi’nin türbeleri (eski Bizans Gümüşlü Kümbet alanı üzerinde). Yanındaki 6 katlı Tophane Saat Kulesi 1905 yapımı.",
             watch: "Dikkat edilecek detay: Kurucu padişah sandukaları ve sur terasından tüm Bursa ovası panoraması.",
-        todo: "Türbeleri ziyaret edip Saat Kulesi terasından akşamüstü Bursa ovası fotoğrafı çekin.",
-        route: "Araçla ~3 dk / Yürüme 10 dk", mode: "driving", mapQuery: "Tophane Clock Tower, Bursa"
+        todo: "Aracı Ulu Cami’de bırakıp yürüyerek çıkın (Tophane’de park zor). Türbeleri gezip Saat Kulesi terasından akşamüstü Bursa ovasını çekin.",
+        route: "Yürüme · 10–12 dk yokuş yukarı (~700 m)", mode: "walking", mapQuery: "Tophane Clock Tower, Bursa"
       },
       {
         id: "d4-9", time: "17:10 – 18:30", title: "Akşam Yemeği: Gerçek Bursa İskender",
-        desc: "Kebapçı Hüseyin Usta (gitmeden et teyidi) veya Almira’ya 3 dk yürüme Cemal & Cemil Usta.",
+        desc: "Kebapçı Hüseyin Usta (Ulu Cami yakını · gitmeden et teyidi) veya Almira’ya 4–5 dk yürüme Cemal & Cemil Usta.",
         meaning: "İskender Kebabı 1867’de (159 yıl önce) Bursa’da İskender Efendi’nin yatay kebabı dikey şişe (döner) çevirmesiyle icat edildi.",
             watch: "Dikkat edilecek detay: Masada cızırdayarak dökülen kızgın tereyağı ve pide üstü yaprak döner.",
-        todo: "Hüseyin Usta et bitince erken kapatabilir; çıkmadan ara, bittiyse Cemal & Cemil Usta’ya geç.",
+        todo: "Hüseyin Usta et bitince erken kapatabilir; çıkmadan ara. Cemal & Cemil Usta seçilirse önce aracı Almira’ya bırakıp 4–5 dk yürüyerek gidebilirsiniz.",
         eat: "Orijinal Bursa İskender (bol tereyağlı & yoğurtlu) + yanında mutlaka Bursa üzüm şırası ve isterseniz kestaneli tatlı.",
-        route: "Araçla · ~8 dk", mode: "driving", mapQuery: "Kebapci Huseyin Usta, Bursa"
+        route: "Araçla ~6–8 dk (Cemal & Cemil seçilirse Almira’dan 4–5 dk yürüme)", mode: "driving", mapQuery: "Kebapci Huseyin Usta, Bursa"
       },
       {
         id: "d4-10", time: "18:45 – 22:00", title: "Almira Hotel Kesin Dönüş & Termal Spa",
@@ -742,26 +743,26 @@ const DAYS = [
       },
       {
         id: "d5-2", time: "09:00 – 10:10", title: "2. Bölge Kurbağakaya (1.810 m) & BURFAŞ Çay",
-        desc: "Teleferikle zirveye varış, ilk kar fotoğrafları ve sıcak çay.",
+        desc: "Teleferikle zirveye varış (~25 dk), ilk kar fotoğrafları ve sıcak çay.",
         meaning: "Uludağ’ın en yüksek ve en temiz karlı oteller bölgesi — Taylandlı misafirler için gerçek kış kar deneyimi.",
-        todo: "Güneş gözlüğü (kar parlaması), su geçirmez bot ve eldiven şart.",
+        todo: "Güneş gözlüğü (kar parlaması), su geçirmez bot ve eldiven şart. Teleferik direkt 2. Bölge istasyonuna çıkar.",
         eat: "BURFAŞ tesisinde manzaraya karşı sıcak salep veya demli çay.",
-        route: "Teleferik · ~25 dk", mode: "walking", mapQuery: "Uludag 2. Gelisim Bolgesi, Kurbagakaya, Bursa"
+        route: "Teleferik Kabini · ~25 dk (direkt istasyon)", mode: "transit", mapQuery: "Uludag 2. Gelisim Bolgesi, Kurbagakaya, Bursa"
       },
       {
-        id: "d5-3", time: "10:15 – 12:15", title: "1. Bölge Oteller Meydanı — Kızak & Telesiyej",
+        id: "d5-3", time: "10:15 – 11:55", title: "1. Bölge Oteller Meydanı — Kızak & Telesiyej",
         desc: "Kar kızağı, kartopu ve isteyenler için açık hava Karkay Telesiyej.",
-        meaning: "Uludağ’ın en hareketli kar eğlence meydanı.",
-        todo: "Kızak kiralayıp kayın, bol kar fotoğrafı çekin. 12:00’de 2. Bölge’den teleferikle 1 durak aşağı inin.",
-        route: "Dağ Minibüsü / Taksi · ~4 dk", mode: "driving", mapQuery: "Uludag 1. Bolge Oteller Meydani, Bursa"
+        meaning: "Uludağ’ın en hareketli kar eğlence meydanı (~1.800 m).",
+        todo: "Kızak kiralayıp kayın, bol kar fotoğrafı çekin. 11:55’te minibüsle 2. Bölge teleferik istasyonuna dönüp (~5–8 dk) teleferikle 1 durak aşağı Sarıalan’a inin (~12–15 dk).",
+        route: "Dağ Minibüsü / Taksi · ~4–5 dk", mode: "driving", mapQuery: "Uludag 1. Bolge Oteller Meydani, Bursa"
       },
       {
-        id: "d5-4", time: "12:15 – 14:00", title: "Sarıalan Çam Ormanı (1.635 m) & Taşkonak Öğle Yemeği",
+        id: "d5-4", time: "12:25 – 14:00", title: "Sarıalan Çam Ormanı (1.635 m) & Taşkonak Öğle Yemeği",
         desc: "Karlı çam ağaçları ve ahşap evler arasında yürüyüş + sıcak ızgara öğle yemeği.",
         meaning: "Oteller bölgesinden daha sakin, masalsı karlı çam ormanı.",
-        todo: "Yemeği 13:40’ta bitirip 13:45’te iniş istasyonunda olun (2. Bölge’den dolu gelen kabinler yüzünden sıra olabilir, hedef 14:00 iniş).",
+        todo: "Sarıalan Teleferik İstasyonu’ndan yürüyerek 4–5 dk Taşkonak’a geçin. Yemeği 13:40’ta bitirip 13:45’te iniş istasyonunda olun (hedef 14:00 iniş).",
         eat: "Sarıalan Taşkonak’ta kiremitte/mangalda sucuk ekmek, köfte, kuzu pirzola ve sıcak yayla çorbası.",
-        route: "Teleferik (1 durak aşağı) · ~15 dk", mode: "walking", mapQuery: "Sarialan Taskonak Kir Lokantasi, Uludag, Bursa"
+        route: "2. Bölge’den Teleferik (1 durak aşağı) → İstasyon’dan yürüme ~4–5 dk", mode: "walking", mapQuery: "Sarialan Taskonak Kir Lokantasi, Uludag, Bursa"
       },
       {
         id: "d5-5", time: "14:00 – 18:00", title: "14:00 ERKEN İniş → 14:45 Silivri Dönüş",
@@ -839,12 +840,12 @@ const DAYS = [
         route: "Özel Van · ~1,5 saat", mode: "driving", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu", critical: true
       },
       {
-        id: "d7-2", time: "11:00 – 11:40", title: "İstiklal Caddesi & St. Antuan Kilisesi",
+        id: "d7-2", time: "10:45 – 11:40", title: "İstiklal Caddesi & St. Antuan Kilisesi",
         desc: "Nostaljik tramvaylı tarihi cadde ve İstanbul’un en büyük Katolik kilisesi.",
         meaning: "St. Antuan Kilisesi 1912 yapımı (114 yaşında), İstanbul’un en büyük Katolik kilisesi. Venedik neogotik kırmızı tuğla mimarisiyle dikkat çeker — Papa XXIII. Ioannes burada 10 yıl vaaz vermiştir!",
             watch: "Dikkat edilecek detay: Kemerli kırmızı tuğla avlu, vitray pencereler ve İstiklal’in kalabalığı içindeki huzurlu iç mekan.",
-        todo: "Kilise avlusunda ve iç mekanda ücretsiz ziyaret + İstiklal kırmızı tramvay fotoğrafı.",
-        route: "Yürüme · ~10 dk düz", mode: "walking", mapQuery: "Church of St. Anthony of Padua, Istiklal Caddesi, Beyoglu"
+        todo: "Valizleri bırakıp 10:45 gibi çıkın (~1,3 km düz yürüyüş, Cumartesi kalabalığında 15–20 dk). Kilise avlusunu gezip kırmızı tramvayla fotoğraf çekin.",
+        route: "Yürüme · ~15–18 dk düz (~1,3 km)", mode: "walking", mapQuery: "Church of St. Anthony of Padua, Istiklal Caddesi, Beyoglu"
       },
       {
         id: "d7-3", time: "11:45 – 12:40", title: "Öğle Yemeği: Fıccın (Asmalımescit)",
@@ -864,67 +865,67 @@ const DAYS = [
         route: "Yürüme · 3 dk", mode: "walking", mapQuery: "Minoa Pera, Mesrutiyet Caddesi 99, Beyoglu"
       },
       {
-        id: "d7-5", time: "13:30 – 13:45", title: "Galata Kulesi Meydanı (10 dk)",
+        id: "d7-5", time: "13:25 – 13:40", title: "Galata Kulesi Meydanı (10 dk)",
         desc: "Yokuş aşağı yürüyüşle 1348 yapımı Ceneviz kulesi önünde fotoğraf.",
         meaning: "Galata Kulesi 1348’de (678 yaşında) Cenevizliler tarafından 67 m yüksekliğinde ‘İsa Kulesi’ adıyla yapıldı. 1632’de Hezarfen Ahmed Çelebi’nin kendi yaptığı kanatlarla bu kuleden atlayıp Boğaz’ı uçarak Üsküdar’a geçtiği efsanevi kule!",
             watch: "Dikkat edilecek detay: Koni çatılı tarihi taş kule ve Büyük Hendek Sokak’tan ikonik dikey kadraj.",
         todo: "Kuyruğa girip çıkmadan meydandan ve Büyük Hendek Sokak açısından ikonik kareyi alın.",
-        route: "Yürüme · 5 dk yokuş aşağı", mode: "walking", mapQuery: "Galata Tower, Beyoglu, Istanbul"
+        route: "Yürüme · 8–10 dk (~550 m)", mode: "walking", mapQuery: "Galata Tower, Beyoglu, Istanbul"
       },
       {
-        id: "d7-6", time: "13:50 – 14:00", title: "Karaköy Şemsiyeli Sokak (Hoca Tahsin Sok.)",
+        id: "d7-6", time: "13:45 – 13:55", title: "Karaköy Şemsiyeli Sokak (Hoca Tahsin Sok.)",
         desc: "Galataport arkası renkli şemsiyeli sokakta 10 dk fotoğraf.",
         meaning: "Karaköy’ün en renkli sokak sanatı ve kafe sokağı.",
-        todo: "Hızlı fotoğraf molası; 14:00’te İstanbul Kitapçısı’na geç.",
-        route: "Yürüme · 5 dk yokuş aşağı", mode: "walking", mapQuery: "Hoca Tahsin Sokak, Kemankes Karamustafapasa, Karakoy, Istanbul"
+        todo: "Merdiven/yokuş aşağı rahat iniş; hızlı fotoğraf molası sonrası 13:55’te İstanbul Kitapçısı’na geçin.",
+        route: "Yürüme · 7–9 dk yokuş/merdiven aşağı (~450 m)", mode: "walking", mapQuery: "Hoca Tahsin Sokak, Kemankes Karamustafapasa, Karakoy, Istanbul"
       },
       {
-        id: "d7-7", time: "14:00 – 14:15", title: "İstanbul Kitapçısı – Karaköy İskelesi",
+        id: "d7-7", time: "14:00 – 14:10", title: "İstanbul Kitapçısı – Karaköy İskelesi",
         desc: "Haliç ve Tarihi Yarımada manzaralı İBB sahil kitapçısı.",
         meaning: "Deniz sıfır tarihi iskele binasının üst katında kitap & İstanbul temalı hediyelikler.",
-        todo: "Kısa gezip 14:15’te Eminönü gişesine geçin — 14:40 teknesini kaçırmayın!",
-        route: "Yürüme · 4 dk düz", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
+        todo: "En geç 14:10’da çıkıp Galata Köprüsü’nden Eminönü gişesine yürüyün — 14:40 teknesini kaçırmayın!",
+        route: "Yürüme · 4–5 dk düz", mode: "walking", mapQuery: "Istanbul Kitapcisi Karakoy Subesi, Karakoy, Istanbul"
       },
       {
         id: "d7-8", time: "14:40 – 16:40", title: "2 Saatlik Boğaz Turu (Şehir Hatları · Eminönü)",
-        desc: "GÜNDE SADECE 1 SEFER! 14:15–14:20 gişede ol (online bilet yok).",
+        desc: "GÜNDE SADECE 1 SEFER! 14:15–14:20 gişede ol (online bilet yok). Tramvaya binmeye gerek yok, köprüden yürümek daha hızlı.",
         meaning: "Avrupa ve Asya kıtalarını ayıran ~30 km’lik İstanbul Boğazı’nda 2 saat boyunca binlerce yıllık tarihe iki kıyıdan tanıklık.",
             watch: "İki kıyıda mutlaka gör: Dolmabahçe Sarayı, Ortaköy Camii, 2 kıtalararası köprü, 1452’de sadece 4 ayda inşa edilen Rumeli Hisarı, Beylerbeyi Sarayı ve Kız Kulesi.",
-        todo: "Biner binmez üst açık/yarı kapalı güverteye çıkın (atkı/bere şart), çay eşliğinde iki kıyıyı izleyin.",
-        route: "Yürüme 8 dk veya T1 (Bağcılar yönü, 1 durak, 3 dk)", mode: "transit", mapQuery: "Sehir Hatlari Eminonu Bogaz Iskelesi, Fatih, Istanbul", critical: true
+        todo: "Karaköy İskelesi’nden Galata Köprüsü’nü yürüyerek geçin (~8–10 dk düz; T1 tramvayı için yukarı çık-bekle-kart bas daha yavaş). Üst güverteye çıkıp çay eşliğinde izleyin.",
+        route: "Galata Köprüsü’nden düz yürüme · 8–10 dk (T1’e gerek yok)", mode: "walking", mapQuery: "Sehir Hatlari Eminonu Bogaz Iskelesi, Fatih, Istanbul", critical: true
       },
       {
-        id: "d7-9", time: "16:50 – 17:45", title: "Kapalıçarşı / Beyazıt (55 dk · Pazar Kapalı!)",
+        id: "d7-9", time: "16:50 – 17:40", title: "Kapalıçarşı / Beyazıt (50 dk · Pazar Kapalı!)",
         desc: "Cumartesi tek şans (19:00 kapanış). 4.000 dükkanlı tarihi kapalı çarşı.",
         meaning: "1461’de (565 yaşında!) Fatih Sultan Mehmet tarafından kurulan dünyanın en eski ve büyük kapalı alışveriş merkezi — 61 sokak, 22 kapı ve ~4.000 dükkan.",
             watch: "Dikkat edilecek detay: Ana cadde Kalpakçılar’ın Osmanlı desenli kubbeli tavanları ve rengarenk mozaik lamba koridorları.",
-        todo: "Kalpakçılar Caddesi ve renkli lamba/baharat/lokum koridorlarını gezin; Pazar kapalı olduğu için tek fırsat.",
-        route: "T1 Tramvay (Bağcılar yönü · 5 durak · ~12 dk)", mode: "transit", mapQuery: "Grand Bazaar, Beyazit, Fatih, Istanbul", critical: true
+        todo: "Kalpakçılar Caddesi ve renkli lamba/baharat/lokum koridorlarını gezin; Cumartesi Ortaköy trafiği için 17:40’ta çıkış ideal.",
+        route: "T1 Tramvay (Eminönü’nden Bağcılar yönü · 5 durak · ~12 dk)", mode: "transit", mapQuery: "Grand Bazaar, Beyazit, Fatih, Istanbul", critical: true
       },
       {
-        id: "d7-10", time: "18:20 – 19:00", title: "Ortaköy Camii Gece Fotoğrafı",
+        id: "d7-10", time: "18:35 – 19:00", title: "Ortaköy Camii Gece Fotoğrafı",
         desc: "Işıklı 15 Temmuz Köprüsü altında altın aydınlatmalı Ortaköy Camii.",
         meaning: "Büyük Mecidiye (Ortaköy) Camii 1854 yapımı (172 yaşında), Ermeni mimar Nigoğos Balyan’ın Barok şaheseri. Dev pencereleri Boğaz’ın suyundaki ışığı içeri yansıtmak için özel tasarlandı.",
             watch: "Dikkat edilecek detay: İnce Barok taş oymalar ve arkada renkli LED ışıklı 15 Temmuz Şehitler Köprüsü’nün suya yansıması.",
-        todo: "Telefonu Gece Modu’na alın, yüzleri meydan ışıklarına hafif çevirin. Cumartesi akşamı sahil trafiği yoğun olur; Büyük Taksi 5 dk’da düşmezse 2 sarı taksiye bölün.",
-        route: "T1 Kabataş son durak (9 durak, ~22 dk) + 1 Büyük Taksi veya 22/25E otobüs (~15–20 dk)", mode: "transit", mapQuery: "Buyuk Mecidiye Camii, Ortakoy, Besiktas, Istanbul"
+        todo: "Beyazıt’tan T1 (9 durak Kabataş ~25–30 dk) + Kabataş’tan Büyük Taksi (Cumartesi sahil trafiğiyle ~20–30 dk; toplam ~50–60 dk). Büyük Taksi 5 dk’da düşmezse 2 sarı taksiye bölün.",
+        route: "T1 Beyazıt→Kabataş (9 durak, ~25 dk) + Büyük Taksi (~20–30 dk)", mode: "transit", mapQuery: "Buyuk Mecidiye Camii, Ortakoy, Besiktas, Istanbul"
       },
       {
         id: "d7-11", time: "19:30 – 20:50", title: "Akşam Yemeği: Hacı Abdullah Lokantası (1888)",
         desc: "Ortaköy’den doğrudan yemeğe (otele gir-çık yok). 1888 Osmanlı saray mutfağı.",
         meaning: "1888’de (138 yaşında) II. Abdülhamid’in bizzat verdiği ruhsatla açılan İstanbul’un en eski ve köklü Osmanlı saray mutfağı lokantası.",
             watch: "Dikkat edilecek detay: Girişteki rengarenk Osmanlı komposto kavanozları ve tencere yemeklerini görerek seçebileceğiniz cam vitrin.",
-        todo: "Girişteki cam vitrinden ve menüden yemekleri görerek seçebilirsiniz — Taylandlı misafirler için çok kolay.",
+        todo: "Taksi araç kapalı Atıf Yılmaz Sokak’a giremez; Taksim/Tarlabaşı kenarında inip 5 dk yürüyün (Cumartesi trafiğiyle toplam ~25–30 dk). Girişteki cam vitrinden yemekleri görerek seçebilirsiniz.",
         eat: "Hünkar Beğendi, Kuzu İncik / Dana Rosto, İç Pilav, Zeytinyağlı Enginar/Sarma, Karışık Osmanlı Kompostosu ve Ayva/Kabak Tatlısı.",
-        route: "1 Büyük Taksi (8+1) · ~18 dk", mode: "driving", mapQuery: "Haci Abdullah Lokantasi, Atif Yilmaz Caddesi, Beyoglu, Istanbul",
+        route: "1 Büyük Taksi (8+1) + 5 dk yürüme · ~25–30 dk", mode: "driving", mapQuery: "Haci Abdullah Lokantasi, Atif Yilmaz Caddesi, Beyoglu, Istanbul",
         phone: "+902122938561", phoneLabel: "Hacı Abdullah"
       },
       {
-        id: "d7-12", time: "21:00", title: "Elite World İstanbul Taksim Check-In",
-        desc: "8 dk düz yürüyüşle otele kesin dönüş ve dinlenme.",
-        meaning: "Yarın 08:00 kahvaltı + 09:00 Topkapı açılışı için dinlenme.",
+        id: "d7-12", time: "21:05", title: "Elite World İstanbul Taksim Check-In",
+        desc: "11–13 dk düz yürüyüşle otele kesin dönüş ve dinlenme.",
+        meaning: "Yarın 08:15 çıkış (09:00 Topkapı açılışı) için dinlenme.",
         todo: "Yarın müzeler için pasaport/kimlik + cami/galeri için ince eşarp ve çorap hazırla.",
-        route: "Yürüme · 8 dk", mode: "walking", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
+        route: "Yürüme · 11–13 dk (~900 m)", mode: "walking", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
       }
     ]
   },
@@ -934,12 +935,12 @@ const DAYS = [
     subtitle: "13:20 Sultanahmet Köftecisi · 14:20 Seven Hills Kahve · 20:00 Ali Ocakbaşı",
     steps: [
       {
-        id: "d8-1", time: "08:00 – 11:30", title: "Otel Kahvaltı → Topkapı Sarayı & Harem (~2,5 sa)",
-        desc: "08:35 F1 + T1 ile tam 09:00 açılışta sıra beklemeden giriş.",
+        id: "d8-1", time: "07:45 – 11:30", title: "Otel Kahvaltı → Topkapı Sarayı & Harem (~2,5 sa)",
+        desc: "08:15 otelden çık (kapıdan kapıya ~40–45 dk) → F1 + T1 ile 7. durak Sultanahmet’te in, tam 09:00 açılışta sıra beklemeden gir.",
         meaning: "1460–1478 yapımı (~550 yaşında) Topkapı Sarayı, neredeyse 400 yıl boyunca 25 Osmanlı padişahının yaşadığı ve imparatorluğu yönettiği ana saray.",
             watch: "İçeride mutlaka gör (4 başyapıt): (1) Harem (300+ oda — Altın Yol ve İznik çinili Hünkar Sofası) (2) Hazine Dairesi — 86 karatlık Kaşıkçı Elması ve zümrütlü Topkapı Hançeri (3) Kutsal Emanetler (4) 4. Avlu’daki altın çatılı İftariye Kameriyesi’nden Boğaz panoraması!",
-        todo: "4 avluyu, Harem dairesini, Kaşıkçı Elması’nı (Hazine) ve 4. avludan Boğaz/Haliç terasını görün.",
-        route: "F1 Kabataş (2.5 dk) + T1 Bağcılar (7 durak, 18 dk)", mode: "transit", mapQuery: "Topkapi Palace Museum, Fatih, Istanbul"
+        todo: "6. durak Gülhane’de inme (dik yokuş); 7. durak SULTANAHMET’te inip Ayasofya yanından düz yürü (~8–10 dk). 4 avlu, Harem, Kaşıkçı Elması ve Boğaz terasını görün.",
+        route: "F1 Kabataş + T1 (7. durak Sultanahmet’te in · toplam ~40–45 dk)", mode: "transit", mapQuery: "Topkapi Palace Museum, Fatih, Istanbul"
       },
       {
         id: "d8-2", time: "11:35 – 12:20", title: "Ayasofya-i Kebir Camii — Üst Galeri İçi (45 dk)",
@@ -983,27 +984,27 @@ const DAYS = [
         whatsapp: "905345223793", phone: "+902125169499", phoneLabel: "Seven Hills"
       },
       {
-        id: "d8-7", time: "15:25 – 16:20", title: "16:00 Eminönü → Kadıköy Vapuru",
-        desc: "T1 ile 3 durak Eminönü (Gülhane → Sirkeci → Eminönü) → 16:00 vapuruyla Avrupa’dan Asya kıtasına geçiş (20 dk).",
+        id: "d8-7", time: "15:25 – 16:25", title: "15:55 / 16:15 Eminönü → Kadıköy Vapuru",
+        desc: "Sultanahmet T1 durağından Kabataş yönüne bin (3 durak: Gülhane → Sirkeci → Eminönü) → 15:55 veya 16:15 vapuruyla Asya kıtasına geçiş (25 dk; 20 dk’da bir).",
         meaning: "Avrupa’dan Asya’ya geçerken yanından süzüleceğiniz Kız Kulesi’nin 2.500 yıllık tarihi var (MÖ 410’dan beri Boğaz’ın simgesi; efsaneye göre yılan sokmasından korunmak için prensesin saklandığı kule).",
             watch: "Dikkat edilecek detay: Vapurun sol güvertesinden Kız Kulesi ve Kadıköy’e yanaşırken tarihi Alman yapımı Haydarpaşa Garı.",
-        todo: "Dış güverteye oturup martılara simit atın, Kız Kulesi ve Haydarpaşa Garı’nı çekin.",
-        route: "T1 Kabataş yönü (3 durak, 6 dk) → 16:00 Vapur", mode: "transit", mapQuery: "Eminonu Kadikoy Vapur Iskelesi, Fatih, Istanbul"
+        todo: "Eminönü kalkışları: 15:35 · 15:55 · 16:15 · 16:35. Dış güverteye oturup Kız Kulesi ve Haydarpaşa Garı’nı çekin.",
+        route: "Sultanahmet T1 → Kabataş yönü 3 durak (~20 dk toplam) → 15:55 / 16:15 Vapur", mode: "transit", mapQuery: "Eminonu Kadikoy Vapur Iskelesi, Fatih, Istanbul"
       },
       {
-        id: "d8-8", time: "16:25 – 19:00", title: "Kadıköy Çarşı → Story Coffee (Moda) & Bahariye",
-        desc: "Asya yakası lokal sokaklar, nitelikli kahve ve ışıklı Bahariye yürüyüşü.",
+        id: "d8-8", time: "16:25 – 19:00", title: "Kadıköy Çarşı → Fazıl Bey → Story Coffee (Moda)",
+        desc: "İskeleden inince yürüme rotası seni Balıkçılar Çarşısı & Fazıl Bey içinden geçirip Moda Story Coffee’ye götürür (~1,1 km · 15–18 dk).",
         meaning: "Turistik Sultanahmet’ten tamamen farklı; genç, canlı ve gerçek İstanbulluların yaşadığı mahalle.",
-        todo: "Balıkçılar Çarşısı’ndan yürüyüp Moda’da kahve molası verin, akşam ışıklı Bahariye’de T3 tramvayını görün.",
+        todo: "Yürüme butonu doğrudan Çarşı + Fazıl Bey → Story Coffee rotasını açar. Grup yorgunsa iskele karşısı İskele Cami’den T3 tramvaya binip (10 dk’da bir, aynı İstanbulkart) Moda İlkokulu’nda in (2 dk Story Coffee) ya da sadece 5 dk düz yürüyüp Fazıl Bey’de otur.",
         eat: "Story Coffee’de üçüncü nesil kahve veya Fazıl Bey’de sakızlı/klasik Türk kahvesi + lokum.",
-        route: "Yürüme · ~10 dk", mode: "walking", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul"
+        route: "Yürüme · ~15–18 dk (Çarşı → Fazıl Bey → Moda)", mode: "walking", mapQuery: "Story Coffee, Caferaga, Moda, Kadikoy, Istanbul", mapWaypoints: "Fazil Beyin Turk Kahvesi, Kadikoy, Istanbul"
       },
       {
-        id: "d8-9", time: "19:20", title: "19:20 Kadıköy → Karaköy Dönüş Vapuru (KRİTİK!)",
-        desc: "Hedef 19:20 seferi (19:45 Karaköy iniş → 19:48 Ali Ocakbaşı). Seferler: 18:40 · 19:00 · 19:20 · 19:40 · 20:00 · 20:30 (SON).",
-        meaning: "19:20 vapuru 19:45’te Karaköy’de olur ve 20:00 Ali Ocakbaşı rezervasyonuna sıfır bekleme ile tam oturur (kaçarsa 19:40 yedeği 20:05’te iner).",
-        todo: "19:05’te Kadıköy Karaköy/Eminönü iskelesinde turnikeden geçin.",
-        route: "Yürüme · İskele 8 dk yokuş aşağı", mode: "walking", mapQuery: "Sehir Hatlari Kadikoy Karakoy Eminonu Iskelesi, Kadikoy, Istanbul", critical: true
+        id: "d8-9", time: "19:20", title: "T3 Tramvayla İskele → 19:20 Kadıköy → Karaköy Vapuru",
+        desc: "Moda Caddesi durağından T3 tramvayla 4 durak (6–7 dk) İDO’ya inip iskeleye geç (doluysa 10–12 dk yokuş aşağı yürü). 20:00 Ali Ocakbaşı için hedef 19:20 (19:45 Karaköy → 19:48 masada). Kaçarsa 19:40 var (20:05 Karaköy → 20:08 masada). Seferler: 18:40 · 19:00 · 19:20 · 19:40 (yedek) · 20:00 · 20:30.",
+        meaning: "19:20 vapuru 19:45’te Karaköy’de olur ve 20:00 Ali Ocakbaşı rezervasyonuna sıfır bekleme ile oturur. Kaçarsa 19:40 vapuruyla 20:08’de kapıdasınız (restoranı 10 dk gecikeceğiz diye aramak yeter).",
+        todo: "18:50’de Moda Caddesi T3 durağında ol (Bahariye’den değil!). 4 durak sonra İDO’da in, 2 dk yürüyerek Karaköy iskelesine geç (19:00’ı geçerse tramvay bekleme, yokuş aşağı yürü).",
+        route: "T3 Tramvay (Moda Cad. → İDO 4 durak, 7 dk) + 2 dk yürüyüş", mode: "transit", mapQuery: "Sehir Hatlari Kadikoy Karakoy Eminonu Iskelesi, Kadikoy, Istanbul", critical: true
       },
       {
         id: "d8-10", time: "20:00 – 22:00", title: "Veda Yemeği: Ali Ocakbaşı Karaköy (Michelin)",
@@ -1016,10 +1017,10 @@ const DAYS = [
       },
       {
         id: "d8-11", time: "22:00", title: "Elite World Taksim’e Dönüş",
-        desc: "T1 (Kabataş yönü, 3 durak) + F1 Taksim (~15 dk) veya 1 Büyük Taksi (~10 dk).",
+        desc: "1 Büyük Taksi (~10–12 dk, en hızlı) veya T1 Karaköy→Kabataş (3 durak) + F1 Taksim (kapıdan kapıya ~25–30 dk).",
         meaning: "Son gece — yarın öğlen Bangkok dönüşü var.",
-        todo: "Gece valizleri büyük ölçüde toplayın ki sabah rahat kahvaltı yapın.",
-        route: "T1 Kabataş + F1 Taksim (~15 dk) / 1 Büyük Taksi", mode: "transit", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
+        todo: "Gece 22:00’de 1 Büyük Taksi çok daha hızlı ve yorucu değil. Otelde valizleri büyük ölçüde toplayın ki sabah rahat kahvaltı yapın.",
+        route: "1 Büyük Taksi (~10–12 dk) veya T1+F1 (~25–30 dk)", mode: "transit", mapQuery: "Elite World Istanbul Taksim, Talimhane, Beyoglu"
       }
     ]
   },
@@ -1048,13 +1049,15 @@ const DAYS = [
 
 const CRITICAL_CUTOFFS = [
   { dt: "27 Ara · 14:30", txt: "IST → NAV Uçuşu (Silivri’den 11:15 çık · 16:00 AVIS teslim)" },
+  { dt: "27 Ara · 16:15", txt: "Henna Hotel Check-In → YARIN SABAH (28 Ara 06:30) KLASİK ARABA TURUNU TUT / KESİNLEŞTİR!" },
   { dt: "29 Ara · 15:00", txt: "AVIS NAV İade (14:00 Ortahisar çık · TK2007 16:45, check-in 16:00 kapanır)" },
   { dt: "31 Ara · 14:00", txt: "Uludağ Erken Teleferik İnişi (07:15 kahvaltı, 08:15 çıkış · 13:45 istasyonda ol, 14:45 Bursa’dan çık)" },
   { dt: "2 Oca · 09:00", txt: "Silivri → Taksim Kesin Çıkış (14:40 Boğaz turuna yetişmek için)" },
-  { dt: "2 Oca · 14:40", txt: "2 Saat Boğaz Turu (Günde 1 sefer · 14:15–14:20 Eminönü gişede ol)" },
-  { dt: "2 Oca · 19:00", txt: "Kapalıçarşı Kapanış (Pazar kapalı, Cumartesi 16:50–17:45 tek şans)" },
+  { dt: "2 Oca · 14:40", txt: "2 Saat Boğaz Turu (Günde 1 sefer · 14:10 Karaköy’den köprüyle yürü, 14:20 Eminönü gişede ol)" },
+  { dt: "2 Oca · 19:00", txt: "Kapalıçarşı Kapanış (Pazar kapalı, Cumartesi 16:50–17:40 tek şans)" },
+  { dt: "3 Oca · 08:15", txt: "Elite World Taksim Çıkış (F1 + T1 7. durak Sultanahmet → 09:00 Topkapı açılışı)" },
   { dt: "3 Oca · 14:20", txt: "Seven Hills Rooftop Sadece Kahve (WA yazılı teyit şart)" },
-  { dt: "3 Oca · 19:20", txt: "Kadıköy → Karaköy Dönüş Vapuru (19:20 hedef → 19:45 Karaköy · yedek 19:40 · SON: 20:20 Kabataş / 20:30 Karaköy)" },
+  { dt: "3 Oca · 19:20", txt: "Kadıköy → Karaköy Dönüş Vapuru (19:20 hedef → 19:45 Karaköy · yedek 19:40 · 20:30 sonrası Karaköy seferleri 01:00’e kadar her 30 dk)" },
   { dt: "4 Oca · 12:15", txt: "Taksim → IST Transfer (16:30 Bangkok uçağı · 5 Oca 05:20 BKK)" }
 ];
 
@@ -1092,8 +1095,10 @@ function saveState() {
   localStorage.setItem(HERO_COLLAPSED_KEY, heroCollapsed ? "1" : "0");
 }
 
-function mapsUrl(query, mode) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}&travelmode=${mode}`;
+function mapsUrl(query, mode, waypoints) {
+  let url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}&travelmode=${mode}`;
+  if (waypoints) url += `&waypoints=${encodeURIComponent(waypoints)}`;
+  return url;
 }
 
 function modeMeta(mode) {
@@ -1242,7 +1247,7 @@ function renderDayView() {
           <div class="next-note">${heroStep.desc}</div>
           <div class="next-transit">${m.icon} ${heroStep.route}</div>
           <div class="next-actions">
-            <a class="btn-big ${m.btnBig}" href="${mapsUrl(heroStep.mapQuery, heroStep.mode)}" target="_blank" rel="noopener">${m.icon} ${m.btnText}</a>
+            <a class="btn-big ${m.btnBig}" href="${mapsUrl(heroStep.mapQuery, heroStep.mode, heroStep.mapWaypoints)}" target="_blank" rel="noopener">${m.icon} ${m.btnText}</a>
             <button class="btn-big btn-done-next ${heroIsDone ? "is-already-done" : ""}" onclick="toggleHeroDone('${heroStep.id}')">${heroIsDone ? "✓ Yapıldı (Geri Al)" : "✓ Yaptım, Geç"}</button>
           </div>
           <div class="next-extra-row">${detailBtn}${backNextBtn}${altDriveBtn}${callBtn}${waBtn}</div>
@@ -1284,7 +1289,7 @@ function renderDayView() {
 
           <div class="step-route-hint">→ ${s.route}</div>
           <div class="step-btns">
-            <a class="btn-sm ${m.btnSm}" href="${mapsUrl(s.mapQuery, s.mode)}" target="_blank" rel="noopener">${m.icon} Maps</a>
+            <a class="btn-sm ${m.btnSm}" href="${mapsUrl(s.mapQuery, s.mode, s.mapWaypoints)}" target="_blank" rel="noopener">${m.icon} Maps</a>
             <button class="btn-sm btn-sm-info js-toggle-btn" onclick="toggleOpen('${s.id}')">${isOpen ? "Detayı Gizle" : "📖 Rehber / Menü"}</button>
             ${s.mode === "transit" ? `<a class="btn-sm btn-sm-alt" href="${mapsUrl(s.mapQuery, "driving")}" target="_blank" rel="noopener">🚕 Araçla</a>` : ""}
             ${s.phone ? `<a class="btn-sm btn-sm-call" href="tel:${s.phone}">📞 ${s.phoneLabel || "Ara"}</a>` : ""}
