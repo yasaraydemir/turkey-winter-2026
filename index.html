@@ -118,7 +118,8 @@
   .day-tab .dt-city { display: block; font-size: 9.8px; color: #94a3b8; margin-top: 2px; white-space: nowrap; }
   .day-tab.active { background: #fff; color: var(--navy); border-color: #fff; }
   .day-tab.active .dt-city { color: #475569; font-weight: 700; }
-  .day-tab.completed:not(.active) { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.16); color: #a7f3d0; }
+  .day-tab.completed:not(.active) { border-color: #22c55e; background: #16a34a; color: #fff; }
+  .day-tab.completed:not(.active) .dt-city { color: #dcfce7; font-weight: 700; }
 
   .container {
     max-width: 640px;
@@ -233,23 +234,72 @@
   }
   .step-card.is-next { border-color: var(--navy); box-shadow: 0 4px 14px rgba(15,23,42,0.09); }
   .step-card.is-preview:not(.is-next) { border-color: #2563eb; box-shadow: 0 4px 14px rgba(37,99,235,0.12); }
-  .step-card.is-critical:not(.is-done) { border-color: var(--red-border); background: #fffafa; }
-  .step-card.is-done { background: var(--done-bg); opacity: 0.68; }
+
+  /* Kritik (çok önemli) kart: baştan sona belirgin kırmızı */
+  .step-card.is-critical:not(.is-done) {
+    background: linear-gradient(145deg, #b91c1c 0%, #dc2626 100%);
+    border-color: #991b1b;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(220,38,38,0.28);
+  }
+  .step-card.is-critical:not(.is-done) .check-btn {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.85);
+    color: transparent;
+  }
+  .step-card.is-critical:not(.is-done) .step-time { color: #fef08a; }
+  .step-card.is-critical:not(.is-done) .step-title { color: #fff; }
+  .step-card.is-critical:not(.is-done) .step-desc { color: #fee2e2; }
+  .step-card.is-critical:not(.is-done) .chev { color: #fecaca; }
+  .step-card.is-critical:not(.is-done) .mode-chip { background: rgba(255,255,255,0.2); color: #fff; }
+  .step-card.is-critical:not(.is-done) .chip-crit { background: #fef08a; color: #7f1d1d; }
+  .step-card.is-critical:not(.is-done) .chip-next { background: #fff; color: #991b1b; }
+  .step-card.is-critical:not(.is-done) .step-route-hint { background: rgba(255,255,255,0.18); color: #fff; }
+  .step-card.is-critical:not(.is-done) .guide-drawer { background: rgba(255,255,255,0.96); border-color: #fecaca; color: #334155; }
+  .step-card.is-critical:not(.is-done) .btn-sm-walk,
+  .step-card.is-critical:not(.is-done) .btn-sm-drive,
+  .step-card.is-critical:not(.is-done) .btn-sm-transit { background: #fff; color: #991b1b; border-color: #fff; }
+  .step-card.is-critical:not(.is-done) .btn-sm-info,
+  .step-card.is-critical:not(.is-done) .btn-sm-alt { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.38); }
+
+  /* Tamamlanan (tik atılan) kart: baştan sona yemyeşil */
+  .step-card.is-done {
+    background: linear-gradient(145deg, #15803d 0%, #16a34a 100%);
+    border-color: #166534;
+    color: #fff;
+    opacity: 1;
+    box-shadow: 0 5px 16px rgba(22,163,74,0.26);
+  }
+  .step-card.is-done .check-btn {
+    background: #fff;
+    border-color: #fff;
+    color: #15803d;
+  }
+  .step-card.is-done .step-time { color: #dcfce7; }
+  .step-card.is-done .step-title { color: #fff; text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.7); }
+  .step-card.is-done .step-desc { color: #ecfdf5; }
+  .step-card.is-done .chev { color: #dcfce7; }
+  .step-card.is-done .mode-chip { background: rgba(255,255,255,0.22); color: #fff; }
+  .step-card.is-done .step-route-hint { background: rgba(255,255,255,0.18); color: #fff; }
+  .step-card.is-done .guide-drawer { background: rgba(255,255,255,0.96); border-color: #bbf7d0; color: #334155; }
+  .step-card.is-done .btn-sm-walk,
+  .step-card.is-done .btn-sm-drive,
+  .step-card.is-done .btn-sm-transit { background: #fff; color: #166534; border-color: #fff; }
+  .step-card.is-done .btn-sm-info,
+  .step-card.is-done .btn-sm-alt { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.38); }
 
   .check-btn {
     flex: 0 0 40px; height: 40px; border-radius: 11px; border: 2px solid #cbd5e1;
     background: #fff; display: flex; align-items: center; justify-content: center;
     cursor: pointer; margin-top: 1px; font-size: 18px; font-weight: 900; color: transparent;
   }
-  .step-card.is-next .check-btn { border-color: var(--navy); }
-  .step-card.is-done .check-btn { background: #059669; border-color: #059669; color: #fff; }
+  .step-card.is-next:not(.is-critical):not(.is-done) .check-btn { border-color: var(--navy); }
 
   .step-body { flex: 1; min-width: 0; }
   .step-clickable { cursor: pointer; }
 
   .step-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
   .step-time { font-size: 12px; font-weight: 800; color: var(--gold); }
-  .step-card.is-critical:not(.is-done) .step-time { color: var(--red); }
 
   .mode-chip { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
   .chip-walk { background: var(--walk-bg); color: var(--walk); }
@@ -260,7 +310,6 @@
 
   .step-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .step-title { font-size: 14.5px; font-weight: 800; color: var(--navy); line-height: 1.3; margin-bottom: 4px; overflow-wrap: anywhere; }
-  .step-card.is-done .step-title { text-decoration: line-through; color: var(--muted); }
   .chev { font-size: 12px; color: #94a3b8; font-weight: 800; flex-shrink: 0; padding-top: 2px; }
 
   .step-desc { font-size: 12.4px; color: #475569; line-height: 1.44; margin-bottom: 7px; overflow-wrap: anywhere; }
